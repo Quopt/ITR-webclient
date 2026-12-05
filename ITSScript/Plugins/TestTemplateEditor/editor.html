@@ -1,0 +1,837 @@
+<!--
+ Copyright (C) 2018-2026 Quopt IT Services B.V.
+ SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Quopt-Commercial
+
+ This file is part of ITR (ITR-webclient). It is dual licensed. You may use it
+ under the terms of:
+   - the GNU Affero General Public License, version 3, as published by the
+     Free Software Foundation (see the LICENSE file), or
+   - a commercial licence agreement with Quopt IT Services B.V. (see LICENSING.md).
+
+ This program is distributed in the hope that it will be useful, but WITHOUT
+ ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for details.
+-->
+<div NoTranslate id="AdminInterfaceTestTemplateEditorHeader" class="row col-12">
+    <i class="fa fa-2x fa-arrow-circle-left" onclick="window.history.back();"></i>&nbsp;
+    <h4 id="AdminInterfaceTestTemplateEditorHeaderH4">Edit and create test definitions</h4>
+    <h4 id="AdminInterfaceCourseTemplateEditorHeaderH4">Edit and create course definitions</h4>
+</div>
+
+<div id="AdminInterfaceTestTemplateEditorSelect">
+    <div><h1 id="AdminInterfaceTestTemplateEditorSelectHeader">Select a definition or add a new one</h1></div>
+    <div>
+        <ul id="AdminInterfaceTestTemplateEditorSelectSelectList" class="list-unstyled">
+            <li id="AdminInterfaceTestTemplateEditorSelectListLoading"> list is loading ...</li>
+        </ul>
+    </div>
+    <div>
+        <button type="button" class="btn-sm btn-success" id="AdminInterfaceTestTemplateEditorAddNewTest"
+                onclick="ITSInstance.newITSTestEditorController.addNewTestDefinition(); ">
+            <i class="fa fa-sm fa-plus aria-hidden='true'"></i> Add new definition
+        </button>&nbsp;
+        <button type="button" class="btn-sm btn-success" notranslate
+                onclick="ITSInstance.newITSTestEditorController.downloadZIP();">
+            <i class="fa fa-sm fa-download aria-hidden='true'"></i> <span id="AdminInterfaceTestTemplateEditorEdit_DownloadZIP">Download all templates as ZIP</span>
+        </button>&nbsp;
+        <button type="button" class="btn-sm btn-success" notranslate
+                onclick="if ('FileReader' in window) { document.getElementById('AdminInterfaceTestTemplateEditorEdit-files-upload').click(); } else { alert('Your browser does not support this function. Please upgrade your browser.'); }">
+            <i class="fa fa-sm fa-upload aria-hidden='true'"></i> <span id="AdminInterfaceTestTemplateEditorEdit_UploadZIP">Upload ZIP</span>
+        </button>&nbsp;
+        <input type="file" onchange="ITSInstance.newITSTestEditorController.uploadZIP(event.target.files[0]);" style="visibility: hidden" id="AdminInterfaceTestTemplateEditorEdit-files-upload" accept="*.zip"/>
+
+    </div>
+</div>
+
+<div id="AdminInterfaceTestTemplateEditorEdit">
+    <!-- generic section -->
+    <div class="row col-12">
+        <i class="fa fa-2x fa-arrow-circle-left" aria-hidden="true"
+           onclick="ITSInstance.newITSTestEditorController.processBackClick();"></i>&nbsp;
+        <h4 id="AdminInterfaceTestTemplateEditorSelectHeaderEdit">Edit definition</h4>
+    </div>
+    <div class="bg-dark text-white well"><label id="AdminInterfaceTestTemplateEditorSelectHeaderEditRow">Definition
+        section</label>
+    </div>
+
+    <div class="row col-12">
+        <ul class="nav nav-tabs">
+            <li id="AdminInterfaceTestTemplateEditor_TabTestInformation_li" notranslate class="nav-item">
+                <a class="nav-link active"
+                   onclick="ITSInstance.newITSTestEditorController.showTab('AdminInterfaceTestTemplateEditor_TabTestInformation','AdminInterfaceTestTemplateEditorTabTestInformation');">
+                    <label id="AdminInterfaceTestTemplateEditor_TabTestInformation">General information</label>
+                </a>
+            </li>
+            <li id="AdminInterfaceTestTemplateEditor_TabScreens_li" notranslate class="nav-item">
+                <a class="nav-link active"
+                   onclick="ITSInstance.newITSTestEditorController.showTab('AdminInterfaceTestTemplateEditor_TabScreens','AdminInterfaceTestTemplateEditorTabScreens');">
+                    <label id="AdminInterfaceTestTemplateEditor_TabScreens">Contents</label>
+                </a>
+            </li>
+            <li id="AdminInterfaceTestTemplateEditor_TabScoring_li" notranslate class="nav-item">
+                <a class="nav-link active"
+                   onclick="ITSInstance.newITSTestEditorController.showTab('AdminInterfaceTestTemplateEditor_TabScoring','AdminInterfaceTestTemplateEditorTabScoring');">
+                    <label id="AdminInterfaceTestTemplateEditor_TabScoring">Scoring</label>
+                </a>
+            </li>
+            <li id="AdminInterfaceTestTemplateEditor_TabNorms_li" notranslate class="nav-item">
+                <a class="nav-link active"
+                   onclick="ITSInstance.newITSTestEditorController.showTab('AdminInterfaceTestTemplateEditor_TabNorms','AdminInterfaceTestTemplateEditorTabNorms');">
+                    <label id="AdminInterfaceTestTemplateEditor_TabNorms">Norms</label>
+                </a>
+            </li>
+            <li id="AdminInterfaceTestTemplateEditor_TabCatalog_li" notranslate class="nav-item">
+                <a class="nav-link active"
+                   onclick="ITSInstance.newITSTestEditorController.showTab('AdminInterfaceTestTemplateEditor_TabCatalog','AdminInterfaceTestTemplateEditorTabCatalog');">
+                    <label id="AdminInterfaceTestTemplateEditor_TabCatalog">Catalog information</label>
+                </a>
+            </li>
+            <li id="AdminInterfaceTestTemplateEditor_TabMedia_li" notranslate class="nav-item">
+                <a class="nav-link active"
+                   onclick="ITSInstance.newITSTestEditorController.showTab('AdminInterfaceTestTemplateEditor_TabMedia','AdminInterfaceTestTemplateEditorTabMedia');">
+                    <label id="AdminInterfaceTestTemplateEditor_TabMedia">Media</label>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <div id="AdminInterfaceTestTemplateEditorTabTestInformation" class="row col-12">
+        <div class="form-group row col-12"></div>
+        <div class="form-group row col-12">
+            <label class="col-sm-4 col-form-label" for="AdminInterfaceTestTemplateEditorTestActive"
+                   id="AdminInterfaceTestTemplateEditorTestActiveLabel">Content can be
+                used</label>
+            <div class="col-sm-8">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input type="checkbox" class="form-check-input"  data-field="currentTest.Active" onchange="DataBinderFrom('AdminInterfaceTestTemplateEditorTabTestInformation', ITSInstance.newITSTestEditorController );"
+                                                                       id="AdminInterfaceTestTemplateEditorTestActive"/>
+            </div>
+        </div>
+        <div class="form-group row col-12">
+            <label class="col-sm-4 col-form-label" for="AdminInterfaceTestTemplateEditorTestName"
+                   id="AdminInterfaceTestTemplateEditorTestNameLabel">Name</label>
+            <div class="col-sm-8"><input type="text" class="form-control" maxlength="50" required="true"
+                                         id="AdminInterfaceTestTemplateEditorTestName" data-field="currentTest.TestName" onkeyup="this.value = this.value.replace(/\W/g, ''); DataBinderFrom('AdminInterfaceTestTemplateEditorTabTestInformation', ITSInstance.newITSTestEditorController );"/></div>
+        </div>
+        <div id="AdminInterfaceTestTemplateEditorTestDescriptionDiv" class="form-group row col-12">
+            <label class="col-sm-4 col-form-label" id="AdminInterfaceTestTemplateEditorTestDescriptionLabel"
+                   for="AdminInterfaceTestTemplateEditorTestDescription">Description</label>
+            <div class="col-sm-8"><input type="text" class="form-control" maxlength="200"
+                                         id="AdminInterfaceTestTemplateEditorTestDescription" data-field="currentTest.Description" onkeyup="DataBinderFrom('AdminInterfaceTestTemplateEditorTabTestInformation', ITSInstance.newITSTestEditorController );"/></div>
+        </div>
+        <div class="form-group row col-12">
+            <label class="col-sm-4 col-form-label" for="AdminInterfaceTestTemplateEditor-LanguageSelect"
+                   id="AdminInterfaceTestTemplateEditor-LanguageSelectLabel">Language</label>
+            <div class="col-sm-8"><select notranslate class="form-control form-control-sm"
+                                                  id="AdminInterfaceTestTemplateEditor-LanguageSelect" onchange="ITSInstance.newITSTestEditorController.selectLanguageInEditor(this.selectedIndex);">
+            </select>
+            </div>
+        </div>
+        <div class="form-group row col-12" id="AdminInterfaceTestTemplateEditorTestCapabilitiesDiv">
+            <label class="col-sm-4 form-check-label" id="AdminInterfaceTestTemplateEditorTestCapabilities">Content capabilities</label>
+            <div class="col-sm-8 form-check">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <label class="col-sm-6 form-check-label" for="AdminInterfaceTestTemplateEditorTestCapHasScoring" id="AdminInterfaceTestTemplateEditorTestCapHasScoringLabel">Content has scoring rules</label>
+                <input  id="AdminInterfaceTestTemplateEditorTestCapHasScoring" type="checkbox" class="form-check-input col-sm-1"  data-field="currentTest.PluginData.testHasScoring" onchange="DataBinderFrom('AdminInterfaceTestTemplateEditorTabTestInformation', ITSInstance.newITSTestEditorController ); ITSInstance.newITSTestEditorController.processTestCapabilities();"/>
+            </div><div class="col-sm-4 form-check">&nbsp</div><div class="col-sm-8 form-check">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <label class="col-sm-6 form-check-label" for="AdminInterfaceTestTemplateEditorTestCapHasNorms" id="AdminInterfaceTestTemplateEditorTestCapHasNormsLabel">Content has norms</label>
+                <input  id="AdminInterfaceTestTemplateEditorTestCapHasNorms" type="checkbox" class="form-check-input col-sm-1"  data-field="currentTest.PluginData.testHasNorms" onchange="DataBinderFrom('AdminInterfaceTestTemplateEditorTabTestInformation', ITSInstance.newITSTestEditorController ); ITSInstance.newITSTestEditorController.processTestCapabilities();"/>
+            </div><div class="col-sm-4 form-check">&nbsp</div><div class="col-sm-8 form-check">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <label class="col-sm-6 form-check-label" for="AdminInterfaceTestTemplateEditorTestCapHasCatalog" id="AdminInterfaceTestTemplateEditorTestCapHasCatalogLabel">Content has catalog information</label>
+                <input  id="AdminInterfaceTestTemplateEditorTestCapHasCatalog" type="checkbox" class="form-check-input col-sm-1"  data-field="currentTest.PluginData.testHasCatalog" onchange="DataBinderFrom('AdminInterfaceTestTemplateEditorTabTestInformation', ITSInstance.newITSTestEditorController ); ITSInstance.newITSTestEditorController.processTestCapabilities();"/>
+            </div><div class="col-sm-4 form-check">&nbsp</div><div class="col-sm-8 form-check">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <label class="col-sm-6 form-check-label" for="AdminInterfaceTestTemplateEditorTestCapHasAdditionalFiles" id="AdminInterfaceTestTemplateEditorTestCapHasAdditionalFilesLabel">Content uses additional files like images</label>
+                <input  id="AdminInterfaceTestTemplateEditorTestCapHasAdditionalFiles" type="checkbox" class="form-check-input col-sm-1"  data-field="currentTest.PluginData.testHasMedia" onchange="DataBinderFrom('AdminInterfaceTestTemplateEditorTabTestInformation', ITSInstance.newITSTestEditorController ); ITSInstance.newITSTestEditorController.processTestCapabilities();"/>
+            </div>
+            <div class="col-sm-4 form-check">&nbsp</div><div class="col-sm-8 form-check">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <label class="col-sm-6 form-check-label" for="AdminInterfaceTestTemplateEditorTestCapHasMultipleScreens" id="AdminInterfaceTestTemplateEditorTestCapHasMultipleScreensLabel">Content has multiple screens</label>
+            <input  id="AdminInterfaceTestTemplateEditorTestCapHasMultipleScreens" type="checkbox" class="form-check-input col-sm-1"  data-field="currentTest.PluginData.testHasMultipleScreens" onchange="DataBinderFrom('AdminInterfaceTestTemplateEditorTabTestInformation', ITSInstance.newITSTestEditorController ); ITSInstance.newITSTestEditorController.processTestCapabilities();"/>
+        </div>
+            <div class="col-sm-4 form-check">&nbsp</div><div class="col-sm-8 form-check">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <label class="col-sm-6 form-check-label" for="AdminInterfaceTestTemplateEditorTestCapHasArchiveImages" id="AdminInterfaceTestTemplateEditorTestCapHasArchiveImagesLabel">Check content for images or data when downloading as archive</label>
+            <input  id="AdminInterfaceTestTemplateEditorTestCapHasArchiveImages" type="checkbox" class="form-check-input col-sm-1"  data-field="currentTest.PluginData.testHasArchiveImages" onchange="DataBinderFrom('AdminInterfaceTestTemplateEditorTabTestInformation', ITSInstance.newITSTestEditorController ); "/>
+        </div>
+            <div class="col-sm-4 form-check">&nbsp</div><div class="col-sm-8 form-check">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <label class="col-sm-6 form-check-label" for="AdminInterfaceTestTemplateEditorTestCapHasScreenDynamics" id="AdminInterfaceTestTemplateEditorTestCapHasScreenDynamicsLabel">Content has screen dynamics</label>
+                <input  id="AdminInterfaceTestTemplateEditorTestCapHasScreenDynamics" type="checkbox" class="form-check-input col-sm-1"  data-field="currentTest.PluginData.testHasScreenDynamics" onchange="DataBinderFrom('AdminInterfaceTestTemplateEditorTabTestInformation', ITSInstance.newITSTestEditorController ); ITSInstance.newITSTestEditorController.processTestCapabilities();"/>
+            </div><div class="col-sm-4 form-check">&nbsp</div>
+            <div class="col-sm-8 form-check">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                <label class="col-sm-6 form-check-label" for="AdminInterfaceTestTemplateEditorTestCapProtectTest" id="AdminInterfaceTestTemplateEditorTestCapProtectTestScreenLabel">Remove the scoring & norms during test taking</label>
+                <input  id="AdminInterfaceTestTemplateEditorTestCapProtectTest" type="checkbox" class="form-check-input col-sm-1"  data-field="currentTest.TestDefinitionIsProtected" onchange="DataBinderFrom('AdminInterfaceTestTemplateEditorTabTestInformation', ITSInstance.newITSTestEditorController );"/>
+            </div><div class="col-sm-4 form-check">&nbsp</div>
+            <div class="col-sm-8 form-check">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <label class="col-sm-6 form-check-label" for="AdminInterfaceTestTemplateEditorTestCapShowTestClosureScreen" id="AdminInterfaceTestTemplateEditorTestCapShowTestClosureScreenLabel">Show the closure screen after the test</label>
+            <input  id="AdminInterfaceTestTemplateEditorTestCapShowTestClosureScreen" type="checkbox" class="form-check-input col-sm-1"  data-field="currentTest.ShowTestClosureScreen" onchange="DataBinderFrom('AdminInterfaceTestTemplateEditorTabTestInformation', ITSInstance.newITSTestEditorController );"/>
+            </div>
+        </div>
+        <div id="AdminInterfaceTestTemplateEditorTestCopyrightsDiv" class="form-group row col-12">
+            <label class="col-sm-4 col-form-label" id="AdminInterfaceTestTemplateEditorTestCopyrightsLabel"
+                   for="AdminInterfaceTestTemplateEditorTestCopyrights">Copyrights</label>
+            <div class="col-sm-8"><input type="text" class="form-control" maxlength="200"  data-field="currentTest.Copyrights" onkeyup="DataBinderFrom('AdminInterfaceTestTemplateEditorTabTestInformation', ITSInstance.newITSTestEditorController );"
+                                         id="AdminInterfaceTestTemplateEditorTestCopyrights"/></div>
+        </div>
+
+        <div id="AdminInterfaceTestTemplateEditorTestCostsDiv" class="form-group row col-12">
+            <label class="col-sm-4 col-form-label" id="AdminInterfaceTestTemplateEditorTestCostsLabel"
+                                     for="AdminInterfaceTestTemplateEditorTestCosts">Content costs (in credit units)</label>
+            <div class="col-sm-8"><input type="number" class="form-control" id="AdminInterfaceTestTemplateEditorTestCosts" data-field="currentTest.Costs" onkeyup="DataBinderFrom('AdminInterfaceTestTemplateEditorTabTestInformation', ITSInstance.newITSTestEditorController );" min="0" step="1" max="9999" placeholder="">
+            </div>
+            <label class="col-sm-4 col-form-label" id="AdminInterfaceTestTemplateEditorTestCodeLabel"
+                   for="AdminInterfaceTestTemplateEditorTestCode">Invoice code</label>
+            <div class="col-sm-8"><input type="text" class="form-control" id="AdminInterfaceTestTemplateEditorTestCode" data-field="currentTest.InvoiceCode" onkeyup="DataBinderFrom('AdminInterfaceTestTemplateEditorTabTestInformation', ITSInstance.newITSTestEditorController );" maxlength="50" placeholder="">
+            </div>
+        </div>
+
+        <div id="AdminInterfaceTestTemplateEditorTestExplanationDiv" class="form-group row col-12">
+            <label class="col-sm-4 col-form-label" id="AdminInterfaceTestTemplateEditorTestExplanationLabel"
+                   for="AdminInterfaceTestTemplateEditorTestExplanation">Explanation</label>
+            <div class="col-sm-8">
+                <textarea-htmledit notranslate class="form-control"  data-field="currentTest.Explanation"
+                                   onblur="DataBinderFrom('AdminInterfaceTestTemplateEditorTabTestInformation', ITSInstance.newITSTestEditorController );"
+                                   id="AdminInterfaceTestTemplateEditorTestExplanation"></textarea-htmledit>
+            </div>
+        </div>
+        <div class="form-group row col-12">
+            <label class="col-sm-4 col-form-label" for="AdminInterfaceTestTemplateEditorTestRemarks"
+                   id="AdminInterfaceTestTemplateEditorTestRemarksLabel">Remarks (only shown
+                here)</label>
+            <div class="col-sm-8"><textarea class="form-control" rows="4"  data-field="currentTest.Remarks" onkeyup="DataBinderFrom('AdminInterfaceTestTemplateEditorTabTestInformation', ITSInstance.newITSTestEditorController );"
+                                            id="AdminInterfaceTestTemplateEditorTestRemarks"></textarea></div>
+        </div>
+    </div>
+
+    <div id="AdminInterfaceTestTemplateEditorTabScreens" NoTranslate class="row col-12  mx-0 px-0">
+        <div class="col-2" id="AdminInterfaceTestTemplateEditorTabScreensColScreenList">
+            <div class="row bg-dark text-white well">
+                <label id="AdminInterfaceTestTemplateEditorScreenHeaderText">Screen list</label>
+            </div>
+            <div NoTranslate style="overflow-y: auto; overflow-x: hidden; min-height: 16px; max-height:800px; position:relative; left:-15px;"
+                 class="row mx-0 px-0 col-12" id="AdminInterfaceTestTemplateEditorScreenHeader"></div>
+            <div class="row mx-0 px-0 col-12">
+                <button id="AdminInterfaceTestTemplateEditorAddScreenButton" type="button" class="btn-xs btn-success"
+                        onclick="ITSInstance.newITSTestEditorController.addNewScreen();"><i
+                        class="fa fa-fw fa-plus"></i> Add new screen
+                </button>
+            </div>
+        </div>
+        <div id="AdminInterfaceTestTemplateEditorScreenContents" NoTranslate class="col-6 mx-0 px-0">
+            <div class="row mx-0 px-0 col-12 bg-dark text-white well">
+                <label id="AdminInterfaceTestTemplateEditorScreenContentsHeaderText">Screen contents</label>
+                <div class="text-success" style="margin: auto 0 auto auto;">
+                    <i class="fa fa-list" onclick="ITSInstance.newITSTestEditorController.enableViewList();"></i>&nbsp;
+                    <label id="AdminInterfaceTestTemplateEditorScreenContentsHeaderListIcon" onclick="ITSInstance.newITSTestEditorController.enableViewList();">List</label>&nbsp;
+                    <i class="fa fa-eye" onclick="ITSInstance.newITSTestEditorController.enableViewPreview();"></i>&nbsp;
+                    <label id="AdminInterfaceTestTemplateEditorScreenContentsHeaderPreviewIcon" onclick="ITSInstance.newITSTestEditorController.enableViewPreview();">Preview</label>&nbsp;</div>
+            </div>
+            <div NoTranslate id="AdminInterfaceTestTemplateEditorScreenContentsHeader" class="row mx-0 px-0 col-12" style="overflow: hidden auto; min-height: 16px; max-height: 800px;"></div>
+            <div NoTranslate id="AdminInterfaceTestTemplateEditorScreenContentsHeaderPreview" class="row mx-0 px-0 col-12"></div>
+        </div>
+        <div class="col-4 mx-0 px-0 bg-light" id="AdminInterfaceTestTemplateEditorTabScreensColScreenItemSettings">
+            <div class="row mx-0 px-0 col-12 bg-dark text-white well">
+                <label id="AdminInterfaceTestTemplateEditorScreenVarText">Screen item settings</label>
+            </div>
+            <div id="AdminInterfaceTestTemplateEditorScreenVarNamePreview" NoTranslate class="row mx-0 px-0 col-12">
+            </div>
+            <div  style="overflow-y: auto; overflow-x: hidden; min-height: 16px; max-height:800px;">
+                <div id="AdminInterfaceTestTemplateEditorScreenVarName" NoTranslate class="row mx-0 px-0 col-12">
+                    <label id="AdminInterfaceTestTemplateEditorScreenVarNameText" NoTranslate>-</label>
+                </div>
+                <div id="AdminInterfaceTestTemplateEditorScreenVar" NoTranslate class="row mx-0 px-0 col-12">
+                </div>
+            </div>
+        </div>
+        <div class="col-2" id="AdminInterfaceTestTemplateEditorTabScreensColScreenListButtons">
+
+        </div>
+        <div class="row col-6 m-0 p-0">
+            <div id="AdminInterfaceTestTemplateEditorScreenContentButtons" NoTranslate class="row col-12 px-0 mx-0">
+                <div class="row col-12">
+                    <button id="AdminInterfaceTestTemplateEditorAddNewScreenComponentButton" type="button"
+                            class="btn-xs btn-success"
+                            data-toggle="modal" data-target="#AdminInterfaceTestTemplateEditorAddScreenComponent">
+                        <i class="fa fa-fw fa-plus-square"></i> Add new screen component
+                    </button>
+                    <button id="AdminInterfaceTestTemplateEditorCopyFromScreenButton" type="button"
+                            class="btn-xs btn-success"
+                            data-toggle="modal" data-target="#AdminInterfaceTestTemplateEditorCopyFrom">
+                            <i class="fa fa-fw fa-copy"></i> Copy from screen
+                    </button>
+                    <button id="AdminInterfaceTestTemplateEditorTranslateScreenButton" type="button"
+                            class="btn-xs btn-success"
+                            data-toggle="modal" data-target="#AdminInterfaceTestTemplateEditorTranslate">
+                            <i class="fa fa-fw fa-language"></i> Translate screen
+                    </button>
+                </div>
+
+                <div class="row col-12">
+                    <div class="form-check">
+                     <input id="AdminInterfaceTestTemplateEditor-uselayoutfromprevious" type="checkbox" class="form-check-input form-control-sm" data-field="currentScreen.UseLayoutsFromPreviousScreen" onchange="DataBinderFrom('AdminInterfaceTestTemplateEditorTabScreens', ITSInstance.newITSTestEditorController); ITSInstance.newITSTestEditorController.loadScreensList(); "/>
+                     <label class="form-check-label form-control-sm" for="AdminInterfaceTestTemplateEditor-uselayoutfromprevious" id="AdminInterfaceTestTemplateEditor-uselayoutfrompreviouslabel">Use layout from previous screen</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <label class="col-12 col-form-label col-form-label-sm"
+                           id="AdminInterfaceTestTemplateEditorScreenExplanationHeader"
+                           for="AdminInterfaceTestTemplateEditorScreenExplanation">Screen comments</label>
+                    <div class="col-12">
+                     <textarea-htmledit type="text" data-field="currentScreen.remarks" onblur="DataBinderFrom('AdminInterfaceTestTemplateEditorTabScreens', ITSInstance.newITSTestEditorController );"
+                                           id="AdminInterfaceTestTemplateEditorScreenExplanation"/>
+                    </div>
+                </div>
+            </div>
+            <div id="AdminInterfaceTestTemplateEditorScreenDynamicsDiv" NoTranslate class="row col-12 px-0 mx-0">
+                &nbsp;
+                <div class="bg-dark text-white well col-12 px-0 mx-0 dropdown-toggle" onclick="if ($('#AdminInterfaceTestTemplateEditorScreenDynamics_section')[0].style.visibility == 'hidden') { $('#AdminInterfaceTestTemplateEditorScreenDynamics_section')[0].style.visibility = 'visible'; $('#AdminInterfaceTestTemplateEditorScreenDynamics_section')[0].style.display = 'block'; } else { $('#AdminInterfaceTestTemplateEditorScreenDynamics_section')[0].style.visibility = 'hidden'; $('#AdminInterfaceTestTemplateEditorScreenDynamics_section')[0].style.display = 'none'; }"><label
+                       id="AdminInterfaceTestTemplateEditorScreenDynamics">Screen
+                    dynamics</label></div>
+                <div id="AdminInterfaceTestTemplateEditorScreenDynamics_section" style="visibility: hidden">
+                    <table notranslate="" class="table table-sm">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th id="AdminInterfaceTestTemplateEditorScreenDynamics_sourcecomponent" scope="col">Screen
+                                component (source)
+                            </th>
+                            <th style="width:70px;"></th>
+                            <th id="AdminInterfaceTestTemplateEditorScreenDynamics_source" scope="col">Value</th>
+                            <th id="AdminInterfaceTestTemplateEditorScreenDynamics_targetcomponent" scope="col">Screen
+                                component (target)
+                            </th>
+                            <th id="AdminInterfaceTestTemplateEditorScreenDynamics_targetvisible" scope="col">Visible
+                            </th>
+                            <th scope="col"></th>
+                        </tr>
+                        </thead>
+                        <tbody id="AdminInterfaceTestTemplateEditorScreenDynamics_tbody">
+
+                        </tbody>
+                    </table>
+                    <button id="AdminInterfaceTestTemplateEditorScreenDynamics_addNewLine" type="button" onclick="ITSInstance.newITSTestEditorController.newScreenDynamicsRule();"
+                            class="btn-xs btn-success"><i class="fa fa-fw fa-plus"></i> Add new screen dynamics rule
+                    </button>
+                    <div class="flex-row">&nbsp;
+                        <div class="bg-dark text-white well"><label
+                                id="AdminInterfaceTestTemplateEditorTabScreenPreScriptHeader">Screen pre script</label><label notranslate>(session, sessiontest, candidate, testdefinition, testtakingcontroller, itsinstance, testmode, screen)</label>
+                        </div>
+                        <div ace-edit id="AdminInterfaceTestTemplateEditorScreenDynamicsPre" notranslate data-field="currentScreen.beforeScreenScript" onkeyup="DataBinderFrom('AdminInterfaceTestTemplateEditorTabScreens', ITSInstance.newITSTestEditorController );"></div>
+                        <script>
+                            var myAdminInterfaceTestTemplateEditorComplexScoringEditorPreScreen = ace.initEditJavascript("AdminInterfaceTestTemplateEditorScreenDynamicsPre");
+                        </script>
+                        <div class="bg-dark text-white well"><label
+                                id="AdminInterfaceTestTemplateEditorTabScreenPostScriptHeader">Screen post script</label><label notranslate>(session, sessiontest, candidate, testdefinition, testtakingcontroller, itsinstance, testmode, screen)</label>
+                        </div>
+                        <div ace-edit id="AdminInterfaceTestTemplateEditorScreenDynamicsPost" notranslate data-field="currentScreen.afterScreenScript" onkeyup="DataBinderFrom('AdminInterfaceTestTemplateEditorTabScreens', ITSInstance.newITSTestEditorController );"></div>
+                        <script>
+                            var myAdminInterfaceTestTemplateEditorComplexScoringEditorPostScreen = ace.initEditJavascript("AdminInterfaceTestTemplateEditorScreenDynamicsPost");
+                        </script>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="AdminInterfaceTestTemplateEditorTabScoring" NoTranslate class="row col-12">
+        <div class="col-12">
+            <div class="bg-dark text-white well"><label id="AdminInterfaceTestTemplateEditorTabScalesListHeader">Scales</label>
+            </div>
+            <div class="row">
+                <div class="col-4">
+                    <label id="AdminInterfaceTestTemplateEditorScaleHeader"
+                           for="AdminInterfaceTestTemplateEditor-ScaleSelect">Select scale</label>
+                    <select notranslate class="form-control form-control-sm"
+                            id="AdminInterfaceTestTemplateEditor-ScaleSelect"
+                            onchange="ITSInstance.newITSTestEditorController.showScaleInEditor(this.selectedIndex);"></select>
+                    <button id="AdminInterfaceTestTemplateEditorAddScaleButton" type="button"
+                            class="btn-xs btn-success"
+                            onclick="ITSInstance.newITSTestEditorController.addNewScale();"><i
+                            class="fa fa-fw fa-plus"></i>Add
+                        new scale
+                    </button>
+                    <button id="AdminInterfaceTestTemplateEditorRemoveScaleButton" type="button"
+                            class="btn-xs btn-warning"
+                            onclick="ITSInstance.newITSTestEditorController.removeScale();"><i
+                            class="fa fa-fw fa-trash"></i>Remove scale
+                    </button>
+                </div>
+                <div class="col-8" id="AdminInterfaceTestTemplateEditorScaleDiv">&nbsp;
+                    <div class="row">
+                        <label class="col-4 col-form-label col-form-label-sm"
+                               id="AdminInterfaceTestTemplateEditorScaleActiveHeader"
+                               for="AdminInterfaceTestTemplateEditorScaleActiveCheck">Show scale as result</label>
+                        <div class="col-8">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<input type="checkbox" data-field="currentScale.showScale" onchange="DataBinderFrom('AdminInterfaceTestTemplateEditorTabScoring', ITSInstance.newITSTestEditorController );"
+                                                                                class="form-check-input form-check-input-sm"
+                                                                                id="AdminInterfaceTestTemplateEditorScaleActiveCheck"/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label class="col-4 col-form-label col-form-label-sm"
+                               id="AdminInterfaceTestTemplateEditorScaleNameHeader"
+                               for="AdminInterfaceTestTemplateEditorScaleName">Scale description</label>
+                        <div class="col-8"><input type="text" class="form-control form-control-sm" data-field="currentScale.scaleDescription" onkeyup="DataBinderFrom('AdminInterfaceTestTemplateEditorTabScoring', ITSInstance.newITSTestEditorController );"
+                                                  id="AdminInterfaceTestTemplateEditorScaleName"/></div>
+                    </div>
+                    <div class="row">
+                        <label class="col-4 col-form-label col-form-label-sm"
+                               id="AdminInterfaceTestTemplateEditorScaleVarNameHeader"
+                               for="AdminInterfaceTestTemplateEditorScaleVarName">Scale variable name</label>
+                        <div class="col-8"><input type="text" class="form-control form-control-sm" data-field="currentScale.scaleVarName" onkeyup="this.value = this.value.replace(/\W/g, ''); DataBinderFrom('AdminInterfaceTestTemplateEditorTabScoring', ITSInstance.newITSTestEditorController );"
+                                                  id="AdminInterfaceTestTemplateEditorScaleVarName"/></div>
+                    </div>
+                    <div class="row">
+                        <label class="col-4 col-form-label col-form-label-sm"
+                               id="AdminInterfaceTestTemplateEditorScaleTypeHeader"
+                               for="AdminInterfaceTestTemplateEditorScaleType">Scale type</label>
+                        <div class="col-2"><select notranslate class="form-control form-control-sm" data-field="currentScale.scaleType" onchange="DataBinderFrom('AdminInterfaceTestTemplateEditorTabScoring', ITSInstance.newITSTestEditorController );"
+                                                   id="AdminInterfaceTestTemplateEditorScaleType">
+                            <option id="AdminInterfaceTestTemplateEditorScaleType-N" selected="true" value="N">Numeric
+                            </option>
+                            <option id="AdminInterfaceTestTemplateEditorScaleType-T" value="T">Textual</option>
+                        </select>
+                        </div>
+                        <label class="col-2 col-form-label col-form-label-sm"
+                               id="AdminInterfaceTestTemplateEditorScaleMinHeader"
+                               for="AdminInterfaceTestTemplateEditorScaleMin">Minimum value</label>
+                        <div class="col-1"><input type="text" class="form-control form-control-sm" data-field="currentScale.minimumScore" onkeyup="DataBinderFrom('AdminInterfaceTestTemplateEditorTabScoring', ITSInstance.newITSTestEditorController );"
+                                                  id="AdminInterfaceTestTemplateEditorScaleMin"/></div>
+                        <label class="col-2 col-form-label col-form-label-sm"
+                               id="AdminInterfaceTestTemplateEditorScaleMaxHeader"
+                               for="AdminInterfaceTestTemplateEditorScaleMax">Maximum value</label>
+                        <div class="col-1"><input type="text" class="form-control form-control-sm" data-field="currentScale.maximumScore" onkeyup="DataBinderFrom('AdminInterfaceTestTemplateEditorTabScoring', ITSInstance.newITSTestEditorController );"
+                                                  id="AdminInterfaceTestTemplateEditorScaleMax"/></div>
+                    </div>
+                    <div class="row">
+                        <label class="col-6 col-form-label col-form-label-sm">&nbsp;</label>
+                        <label class="col-2 col-form-label col-form-label-sm"
+                               id="AdminInterfaceTestTemplateEditorScaleDefaultHeader"
+                               for="AdminInterfaceTestTemplateEditorScaleDefault">Default value</label>
+                        <div class="col-1"><input type="text" class="form-control form-control-sm" data-field="currentScale.defaultValue" onkeyup="DataBinderFrom('AdminInterfaceTestTemplateEditorTabScoring', ITSInstance.newITSTestEditorController );"
+                                                  id="AdminInterfaceTestTemplateEditorScaleDefault"/></div>
+                        <label class="col-2 col-form-label col-form-label-sm"
+                               id="AdminInterfaceTestTemplateEditorScalePrecisionHeader"
+                               for="AdminInterfaceTestTemplateEditorScalePrecision">Scale precision</label>
+                        <div class="col-1"><input type="number" id="AdminInterfaceTestTemplateEditorScalePrecision"  data-field="currentScale.scalePrecision" onkeyup="DataBinderFrom('AdminInterfaceTestTemplateEditorTabScoring', ITSInstance.newITSTestEditorController );" onchange="DataBinderFrom('AdminInterfaceTestTemplateEditorTabScoring', ITSInstance.newITSTestEditorController );"
+                                                  min="-1" step="1" max="8" placeholder="">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label class="col-4 col-form-label col-form-label-sm"
+                               id="AdminInterfaceTestTemplateEditorScaleExplanationHeader"
+                               for="AdminInterfaceTestTemplateEditorScaleExplanation">Scale explanation</label>
+                        <div class="col-8">
+                            <textarea-htmledit type="text" class="form-control form-control-sm"  data-field="currentScale.scaleExplanation" onblur="DataBinderFrom('AdminInterfaceTestTemplateEditorTabScoring', ITSInstance.newITSTestEditorController );"
+                                               id="AdminInterfaceTestTemplateEditorScaleExplanation"/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label class="col-4 col-form-label col-form-label-sm"
+                               id="AdminInterfaceTestTemplateEditorScaleRemarksHeader"
+                               for="AdminInterfaceTestTemplateEditorScaleRemarks">Remarks (only shown here)</label>
+                        <div class="col-8"><textarea rows="4" class="form-control form-control-sm" data-field="currentScale.remarks" onkeyup="DataBinderFrom('AdminInterfaceTestTemplateEditorTabScoring', ITSInstance.newITSTestEditorController );"
+                                                     id="AdminInterfaceTestTemplateEditorScaleRemarks"/></div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex-row">&nbsp;
+                <div class="bg-dark text-white well"><label
+                        id="AdminInterfaceTestTemplateEditorTabScalesScoreMatrixHeader">Scoring matrix</label></div>
+                <table notranslate id="AdminInterfaceTestTemplateEditorTabScalesScoreTable" class="table table-sm">
+                    <thead>
+                    <tr>
+                        <th scope="col">#</th>
+                        <th id="AdminInterfaceTestTemplateEditorTabScalesScoreMatrixHeaderQ" scope="col">Question</th>
+                        <th id="AdminInterfaceTestTemplateEditorTabScalesScoreMatrixHeaderA" scope="col">Answer</th>
+                        <th id="AdminInterfaceTestTemplateEditorTabScalesScoreMatrixHeaderScale" scope="col">Scale</th>
+                        <th id="AdminInterfaceTestTemplateEditorTabScalesScoreMatrixHeaderScore" scope="col">Score</th>
+                        <th scope="col"></th>
+                    </tr>
+                    </thead>
+                    <tbody id="AdminInterfaceTestTemplateEditorTabScalesScoreTable_tbody">
+
+                    </tbody>
+                </table>
+                <button id="AdminInterfaceTestTemplateEditorAddScoreMatrixButton" type="button"
+                        class="btn-xs btn-success"
+                        onclick="ITSInstance.newITSTestEditorController.addNewScaleScoreMatrix();"><i
+                        class="fa fa-fw fa-plus"></i>Add new scoring line
+                </button>
+            </div>
+            <div class="flex-row" notranslate id="AdminInterfaceTestTemplateEditorTabScalesComplexScoringDiv">&nbsp;
+                <div class="bg-dark text-white well"><label
+                        id="AdminInterfaceTestTemplateEditorTabScalesComplexScoringHeader">Complex scoring
+                    script</label><label notranslate>(session, sessiontest, candidate, testdefinition, scores, scales, itsinstance)</label>
+                </div>
+
+                <div ace-edit id="AdminInterfaceTestTemplateEditorComplexScoringEditor" notranslate data-field="currentTest.ScoringScript" onkeyup="DataBinderFrom('AdminInterfaceTestTemplateEditorTabScoring', ITSInstance.newITSTestEditorController );"></div>
+                <script>
+                    var myAdminInterfaceTestTemplateEditorComplexScoringEditor = ace.initEditJavascript("AdminInterfaceTestTemplateEditorComplexScoringEditor");
+                </script>
+            </div>
+        </div>
+    </div>
+
+    <div id="AdminInterfaceTestTemplateEditorTabNorms" class="row col-12">
+        <div class="col-12">
+            <div class="bg-dark text-white well"><label
+                    id="AdminInterfaceTestTemplateEditorTabNormsListHeader">Norms</label>
+            </div>
+        </div>
+
+        <div class="col-4">
+            <label id="AdminInterfaceTestTemplateEditorNormHeader"
+                   for="AdminInterfaceTestTemplateEditor-NormSelect">Select norm</label>
+            <select notranslate class="form-control form-control-sm"
+                    id="AdminInterfaceTestTemplateEditor-NormSelect"
+                    onchange="ITSInstance.newITSTestEditorController.showNormInEditor(this.selectedIndex);"></select>
+            <button id="AdminInterfaceTestTemplateEditorAddNormButton" type="button"
+                    class="btn-xs btn-success"
+                    onclick="ITSInstance.newITSTestEditorController.addNewNorm();"><i
+                    class="fa fa-fw fa-plus"></i>Add
+                new norm
+            </button>
+            <button id="AdminInterfaceTestTemplateEditorRemoveNormButton" type="button"
+                    class="btn-xs btn-warning"
+                    onclick="ITSInstance.newITSTestEditorController.removeNorm();"><i
+                    class="fa fa-fw fa-trash"></i>Remove norm
+            </button>
+        </div>
+        <div id="AdminInterfaceTestTemplateEditorNormDiv" class="col-8">&nbsp;
+            <div class="row">
+                <label class="col-4 col-form-label col-form-label-sm"
+                       id="AdminInterfaceTestTemplateEditorNormActiveHeader"
+                       for="AdminInterfaceTestTemplateEditorNormActiveCheck">Norm can be used</label>
+                <div class="col-8">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    <input type="checkbox" data-field="currentNorm.active"
+                        onchange="DataBinderFrom('AdminInterfaceTestTemplateEditorTabNorms', ITSInstance.newITSTestEditorController );"
+                        class="form-check-input form-check-input-sm"
+                        id="AdminInterfaceTestTemplateEditorNormActiveCheck"/>
+                </div>
+            </div>
+            <div class="row">
+                <label class="col-4 col-form-label col-form-label-sm"
+                       id="AdminInterfaceTestTemplateEditorNormNameHeader"
+                       for="AdminInterfaceTestTemplateEditorNormName">Norm description</label>
+                <div class="col-8"><input type="text" class="form-control form-control-sm" data-field="currentNorm.normDescription"
+                                          onkeyup="DataBinderFrom('AdminInterfaceTestTemplateEditorTabNorms', ITSInstance.newITSTestEditorController );"
+                                          id="AdminInterfaceTestTemplateEditorNormName"/></div>
+            </div>
+            <div class="row">
+                <label class="col-4 col-form-label col-form-label-sm"
+                       id="AdminInterfaceTestTemplateEditorNormVarNameHeader"
+                       for="AdminInterfaceTestTemplateEditorNormVarName">Norm variable name</label>
+                <div class="col-8"><input type="text" class="form-control form-control-sm"
+                                          data-field="currentNorm.NormVarName"
+                                          onkeyup="this.value = this.value.replace(/\W/g, ''); DataBinderFrom('AdminInterfaceTestTemplateEditorTabNorms', ITSInstance.newITSTestEditorController );"
+                                          id="AdminInterfaceTestTemplateEditorNormVarName"/></div>
+            </div>
+            <div class="row">
+                <label class="col-4 col-form-label col-form-label-sm"
+                       id="AdminInterfaceTestTemplateEditorNormTypeHeader"
+                       for="AdminInterfaceTestTemplateEditorNormType">Norm type</label>
+                <div class="col-2"><select notranslate class="form-control form-control-sm"
+                                           data-field="currentNorm.normMetric"
+                                           onchange="DataBinderFrom('AdminInterfaceTestTemplateEditorTabNorms', ITSInstance.newITSTestEditorController );"
+                                           id="AdminInterfaceTestTemplateEditorNormType">
+                    <option id="AdminInterfaceTestTemplateEditorNormType-S" value="S">Stanine (1-9)</option>
+                    <option id="AdminInterfaceTestTemplateEditorNormType-D" value="D">Decile (1-10)</option>
+                    <option id="AdminInterfaceTestTemplateEditorNormType-V" value="V">Vigintile (1-20)</option>
+                    <option id="AdminInterfaceTestTemplateEditorNormType-P" value="P">Percentile (1-100)</option>
+                    <option id="AdminInterfaceTestTemplateEditorNormType-T" value="T">Textual</option>
+                    <option id="AdminInterfaceTestTemplateEditorNormType-O" value="O">Other</option>
+                </select>
+                </div>
+            </div>
+            <div class="row">
+                <label class="col-4 col-form-label col-form-label-sm"
+                       id="AdminInterfaceTestTemplateEditorNormDefaultOrderLabel"
+                       for="AdminInterfaceTestTemplateEditorNormDefaultOrder">Default norm order</label>
+                <div class="col-2"><select notranslate class="form-control form-control-sm"
+                                           data-field="currentNorm.parameters.DefaultNormOrder"
+                                           onchange="DataBinderFrom('AdminInterfaceTestTemplateEditorTabNorms', ITSInstance.newITSTestEditorController );"
+                                           id="AdminInterfaceTestTemplateEditorNormDefaultOrder">
+                    <option value="-1">-</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                </select>
+                </div>
+            </div>
+            <div class="row">
+                <label class="col-4 col-form-label col-form-label-sm"
+                       id="AdminInterfaceTestTemplateEditorNormPercentilesHeader"
+                       for="AdminInterfaceTestTemplateEditorNormPercentilesCheck">Percentile values present</label>
+                <div class="col-8">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    <input type="checkbox"
+                           data-field="currentNorm.percentileValuesFilled"
+                           onchange="DataBinderFrom('AdminInterfaceTestTemplateEditorTabNorms', ITSInstance.newITSTestEditorController );"
+                            class="form-check-input form-check-input-sm"
+                            id="AdminInterfaceTestTemplateEditorNormPercentilesCheck"/>
+                </div>
+            </div>
+            <div class="row">
+                <label class="col-4 col-form-label col-form-label-sm"
+                       id="AdminInterfaceTestTemplateEditorNormBorderValueTreatmentLabel"
+                       for="AdminInterfaceTestTemplateEditorNormBorderValueTreatment">Norm columns raw score border value treatment</label>
+                <div class="col-4"><select class="form-control form-control-sm"
+                                           data-field="currentNorm.parameters.BorderValueTreatment"
+                                           onchange="DataBinderFrom('AdminInterfaceTestTemplateEditorTabNorms', ITSInstance.newITSTestEditorController );"
+                                           id="AdminInterfaceTestTemplateEditorNormBorderValueTreatment">
+                    <option value="1">Treat border value as up to and including (when a number)</option>
+                    <option value="2">Treat border value as up to (when a number)</option>
+                </select>
+                </div>
+            </div>
+            <div class="row">
+                <label class="col-4 col-form-label col-form-label-sm"
+                       id="AdminInterfaceTestTemplateEditorNormExplanationHeader"
+                       for="AdminInterfaceTestTemplateEditorNormExplanation">Norm explanation</label>
+                <div class="col-8">
+                    <textarea-htmledit type="text" class="form-control form-control-sm" data-field="currentNorm.explanation"
+                                       onblur="DataBinderFrom('AdminInterfaceTestTemplateEditorTabNorms', ITSInstance.newITSTestEditorController );"
+                                       id="AdminInterfaceTestTemplateEditorNormExplanation"/>
+                </div>
+            </div>
+            <div class="row">
+                <label class="col-4 col-form-label col-form-label-sm"
+                       id="AdminInterfaceTestTemplateEditorNormRemarksHeader"
+                       for="AdminInterfaceTestTemplateEditorNormRemarks">Remarks (only shown here)</label>
+                <div class="col-8"><textarea rows="4" class="form-control form-control-sm" data-field="currentNorm.remarks"
+                                             onkeyup="DataBinderFrom('AdminInterfaceTestTemplateEditorTabNorms', ITSInstance.newITSTestEditorController );"
+                                             id="AdminInterfaceTestTemplateEditorNormRemarks"/></div>
+            </div>
+        </div>
+
+        <div class="col-12">
+            <div class="bg-dark text-white well"><label
+                    id="AdminInterfaceTestTemplateEditorTabNormColumnsHeader">Norm columns</label>
+            </div>
+        </div>
+
+        <div notranslate class="col-12" id="AdminInterfaceTestTemplateEditorNorm_NormColumnTable">
+        </div>
+
+        <div notranslate class="col-12" id="AdminInterfaceTestTemplateEditorNorm_ComplexNormScript">
+            <div class="flex-row">&nbsp;
+                <div class="bg-dark text-white well"><label
+                        id="AdminInterfaceTestTemplateEditorTabNormComplexScoringHeader">Complex norming
+                    script</label><label notranslate>(TestTakingObject, TestObject, trigger)</label>
+                </div>
+
+                <div ace-edit id="AdminInterfaceTestTemplateEditorComplexNormEditor" notranslate data-field="currentNorm.afterNormScript"
+                     onkeyup="DataBinderFrom('AdminInterfaceTestTemplateEditorTabNorms', ITSInstance.newITSTestEditorController );"></div>
+                <script>
+                    var myAdminInterfaceTestTemplateEditorComplexNormEditor = ace.initEditJavascript("AdminInterfaceTestTemplateEditorComplexNormEditor");
+
+                </script>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="AdminInterfaceTestTemplateEditorTabCatalog" class="row col-12">
+        <div class="form-group row col-12">
+            <label class="col-sm-4 col-form-label" id="AdminInterfaceTestTemplateEditorTestCatalogExplanationLabel"
+                   for="AdminInterfaceTestTemplateEditorTestCatalogExplanation">Catalog information</label>
+            <div class="col-sm-8">
+                <textarea-htmledit notranslate class="form-control" data-field="currentTest.CatalogInformation"
+                                   onblur="DataBinderFrom('AdminInterfaceTestTemplateEditorTabCatalog', ITSInstance.newITSTestEditorController );"
+                                   id="AdminInterfaceTestTemplateEditorTestCatalogExplanation"></textarea-htmledit>
+            </div>
+        </div>
+    </div>
+
+    <div id="AdminInterfaceTestTemplateEditorTabMedia" class="row col-12">
+        <div class="col-12"><div class="bg-dark text-white well"><label id="AdminInterfaceTestTemplateEditorTestMediaHeader">Test media</label></div></div>
+        <div class="col-12">
+        <table notranslate="" class="table table-sm">
+            <thead>
+            <tr>
+                <th colspan=4 id="AdminInterfaceTestTemplateEditorMedia_AvailableMediaCol">Available media files</th>
+            </tr>
+            <tr>
+                <th scope="col">#</th>
+                <th id="AdminInterfaceTestTemplateEditorMedia_FileName" scope="col">File name</th>
+                <th id="AdminInterfaceTestTemplateEditorMedia_FileLink" scope="col">File link</th>
+                <th scope="col"></th>
+            </tr>
+            </thead>
+            <tbody id="AdminInterfaceTestTemplateEditorMedia_File_tbody">
+
+            </tbody>
+        </table>
+
+
+        <button id="AdminInterfaceTestTemplateEditor-uploadButtonA" type="button" class="btn btn-success" onclick="if ('FileReader' in window) { document.getElementById('AdminInterfaceTestTemplateEditor-filesA').click(); } else { alert('Your browser does not support this function. Please upgrade your browser.'); }"><i class="fa fa-fw fa-upload"></i> Upload file</button>&nbsp;
+        <input type="file" multiple="multiple" onchange="ITSInstance.newITSTestEditorController.uploadTestFile(event.target.files);" style="visibility: hidden" id="AdminInterfaceTestTemplateEditor-filesA" accept=""/>
+        </div>
+        <br/>
+        <div class="col-12"><div class="bg-dark text-white well"><label id="AdminInterfaceTestTemplateEditorCatalogMediaHeader">Catalog media</label></div></div>
+        <div class="col-12">
+
+            <table notranslate="" class="table table-sm">
+                <thead>
+                <tr>
+                    <th colspan=4 id="AdminInterfaceTestTemplateEditorMedia_AvailableCatalogCol">Available catalog files</th>
+                </tr>
+                <tr>
+                    <th scope="col">#</th>
+                    <th id="AdminInterfaceTestTemplateEditorMedia_CatFileNameCol" scope="col">File name</th>
+                    <th id="AdminInterfaceTestTemplateEditorMedia_CatFileLinkCol" scope="col">File link</th>
+                    <th scope="col"></th>
+                </tr>
+                </thead>
+                <tbody id="AdminInterfaceTestTemplateEditorMedia_Cat_tbody">
+
+                </tbody>
+            </table>
+
+
+
+        <button id="AdminInterfaceTestTemplateEditor-uploadButtonB" type="button" class="btn btn-success" onclick="if ('FileReader' in window) { document.getElementById('AdminInterfaceTestTemplateEditor-filesB').click(); } else { alert('Your browser does not support this function. Please upgrade your browser.'); }"><i class="fa fa-fw fa-upload"></i> Upload PDF file</button>&nbsp;
+        <input type="file" multiple="multiple" onchange="ITSInstance.newITSTestEditorController.uploadCatalogFile(event.target.files);" style="visibility: hidden" id="AdminInterfaceTestTemplateEditor-filesB" accept=".pdf"/>
+        </div>
+        <br/>
+
+    </div>
+
+    <!-- action section -->
+    &nbsp;
+    <div class="bg-dark text-white well"><label id="AdminInterfaceTestTemplateEditorActionHeader">Actions</label></div>
+
+    <br/>
+    <button id="AdminInterfaceTestTemplateEditorActionButtonSave" type="button" class="btn btn-success"
+            onclick="ITSInstance.newITSTestEditorController.saveCurrentTest();"><i
+            id="AdminInterfaceTestTemplateEditor-saveIcon" class="fa fa-fw fa-thumbs-up"></i> Save this template
+    </button>&nbsp;
+    <button id="AdminInterfaceTestTemplateEditorActionButtonCopy" type="button" class="btn btn-success"
+            onclick="ITSInstance.newITSTestEditorController.copyCurrentTest();"><i class="fa fa-fw fa-copy"></i>
+        Copy this template
+    </button>&nbsp;
+    <button id="AdminInterfaceTestTemplateEditorActionButtonDelete" type="button" class="btn btn-warning"
+            onclick="ITSInstance.newITSTestEditorController.deleteCurrentTestWarning();"><i
+            class="fa fa-fw fa-trash"></i> Delete this template
+    </button>&nbsp;
+    <button id="AdminInterfaceTestTemplateEditorActionButtonTrial" type="button" style="visibility: hidden;" class="btn btn-success"
+            onclick="ITSInstance.newITSTestEditorController.trialRunTest(false);"><i class="fa fa-fw fa-flask"></i>
+        Trial lab run
+    </button>&nbsp;
+    <button id="AdminInterfaceTestTemplateEditorActionButtonTrialPnP" type="button" style="visibility: hidden;" class="btn btn-success"
+            onclick="ITSInstance.newITSTestEditorController.trialRunTest(true);"><i class="fa fa-fw fa-flask"></i>
+        Trial lab run PnP
+    </button>&nbsp;
+    <br/><br/>
+    <button id="AdminInterfaceScreenTemplate-downloadButton" type="button" class="btn btn-success" onclick="ITSInstance.newITSTestEditorController.downloadCurrentTemplate();"><i class="fa fa-fw fa-download"></i> Download template definition</button>&nbsp;
+    <button id="AdminInterfaceScreenTemplate-uploadButton" type="button" class="btn btn-success" onclick="if ('FileReader' in window) { document.getElementById('AdminInterfaceTestTemplate-files').click(); } else { alert('Your browser does not support this function. Please upgrade your browser.'); }"><i class="fa fa-fw fa-upload"></i> Upload template definition</button>&nbsp;
+    <input type="file" onchange="ITSInstance.newITSTestEditorController.uploadCurrentTemplate(event.target.files[0]);" style="visibility: hidden" id="AdminInterfaceTestTemplate-files" accept=".itrtesttemplate"/>
+</div>
+
+<div class="modal fade" id="AdminInterfaceTestTemplateEditorTranslate" tabindex="-1" role="dialog" aria-labelledby="AdminInterfaceTestTemplateEditorTranslateLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="AdminInterfaceTestTemplateEditorTranslateLabel">Translate</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="row">
+                        <label class="col-sm-6 col-form-label" for="AdminInterfaceTestTemplateEditor-SourceLanguageSelect"
+                               id="AdminInterfaceTestTemplateEditor-SourceLanguageSelectLabel">Source language</label>
+                        <div class="col-sm-6"><select notranslate class="form-control form-control-sm"
+                                                      id="AdminInterfaceTestTemplateEditor-SourceLanguageSelect" onchange="ITSInstance.newITSTestEditorController.selectSourceLanguageForTranslation(this.value);">
+                        </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label class="col-sm-6 col-form-label" for="AdminInterfaceTestTemplateEditor-TargetLanguageSelect"
+                               id="AdminInterfaceTestTemplateEditor-TargetLanguageSelectLabel">Target language</label>
+                        <div class="col-sm-6"><select notranslate class="form-control form-control-sm"
+                                                      id="AdminInterfaceTestTemplateEditor-TargetLanguageSelect" onchange="ITSInstance.newITSTestEditorController.selectTargetLanguageForTranslation(this.value);">
+                        </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label class="col-sm-6 col-form-label col-form-label"
+                               id="AdminInterfaceTestTemplateEditor-AllHeader"
+                               for="AdminInterfaceTestTemplateEditor-AllCheck">Translate all screens</label>
+                        <div class="col-sm-6">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <input type="checkbox" onchange="ITSInstance.newITSTestEditorController.selectAllScreensForTranslation(this.checked);"
+                                                                                class="form-check-input form-check-input-sm"
+                                                                                id="AdminInterfaceTestTemplateEditor-AllCheck"/>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal" id="AdminInterfaceTestTemplateEditorTranslateCloseButton">Close</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" id="AdminInterfaceTestTemplateEditorTranslateTranslateNowButton" onclick="ITSInstance.newITSTestEditorController.startTranslation(this.selectedIndex);">Start translation</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="AdminInterfaceTestTemplateEditorCopyFrom" tabindex="-1" role="dialog" aria-labelledby="AdminInterfaceTestTemplateEditorCopyFromLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="AdminInterfaceTestTemplateEditorCopyFromLabel">Copy from</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="row">
+                        <label class="col-sm-6 col-form-label" for="AdminInterfaceTestTemplateEditor-CopyFromSelect"
+                               id="AdminInterfaceTestTemplateEditor-CopyFromSelectLabel">Source test</label>
+                        <div class="col-sm-6"><select notranslate class="form-control form-control-sm"
+                                                      id="AdminInterfaceTestTemplateEditor-CopyFromSelect" onchange="ITSInstance.newITSTestEditorController.selectSourceTestForCopy(this.value);">
+                        </select>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label class="col-sm-6 col-form-label" for="AdminInterfaceTestTemplateEditor-CopyFromScreenSelect"
+                               id="AdminInterfaceTestTemplateEditor-CopyFromScreenSelectLabel">Source screen</label>
+                        <div class="col-sm-6"><select notranslate class="form-control form-control-sm"
+                                                      id="AdminInterfaceTestTemplateEditor-CopyFromScreenSelect" onchange="ITSInstance.newITSTestEditorController.selectSourceScreenForCopy(this.value);">
+                        </select>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal" id="AdminInterfaceTestTemplateEditorCopyFromCloseButton">Close</button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" id="AdminInterfaceTestTemplateEditorCopyFromNowButton" onclick="ITSInstance.newITSTestEditorController.copyFromTestScreen();">Copy</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="AdminInterfaceTestTemplateEditorAddScreenComponent" tabindex="-1" role="dialog" aria-labelledby="AdminInterfaceTestTemplateEditorAddScreenComponentLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="AdminInterfaceTestTemplateEditorAddScreenComponentLabel">Add screen component</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="row" id="AdminInterfaceTestTemplateEditorAddScreenComponentListDiv">
+
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <div class="row col-12">
+                    <input  id="AdminInterfaceTestTemplateEditorAddScreenComponent-legacy" type="checkbox" class="form-check-input col-1" onchange="ITSInstance.newITSTestEditorController.loadTestScreenTemplates();"/>
+                    <label class="col-9 form-check-label" for="AdminInterfaceTestTemplateEditorAddScreenComponent-legacy" id="AdminInterfaceTestTemplateEditorAddScreenComponent-legacylabel">Include legacy templates</label>
+
+                    <button type="button" class="btn btn-secondary col-2" data-dismiss="modal" id="AdminInterfaceTestTemplateEditorAddScreenComponentCloseButton">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,63 @@
+<!--
+ Copyright (C) 2018-2026 Quopt IT Services B.V.
+ SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Quopt-Commercial
+
+ This file is part of ITR (ITR-webclient). It is dual licensed. You may use it
+ under the terms of:
+   - the GNU Affero General Public License, version 3, as published by the
+     Free Software Foundation (see the LICENSE file), or
+   - a commercial licence agreement with Quopt IT Services B.V. (see LICENSING.md).
+
+ This program is distributed in the hope that it will be useful, but WITHOUT
+ ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for details.
+-->
+<div class="row col-12">
+    <i class="fa fa-2x fa-arrow-circle-left" aria-hidden="true" onclick="window.history.back();"></i>&nbsp;
+    <h4 id="CourseTeachingSessionHeader">Teaching session guidance</h4>&nbsp;<h4 id="CourseTeachingSessionGuidanceTestHeader" notranslate></h4>
+    <br/><br/>
+</div>
+
+<div id="CourseTeachingSessionInformation" class="row col-12">
+    <div class="bg-dark text-white well row col-12"><label id="CourseTeachingSessionGuidanceHeader">Teacher guidance</label></div>
+    <br/>
+
+    <div class="row col-12" notranslate id="CourseTeachingSessionGuidanceMain"></div>
+
+    <div class="row col-12">
+        <div class="col-6" notranslate id="CourseTeachingSessionGuidanceLeft"></div>
+        <div class="col-6" notranslate id="CourseTeachingSessionGuidanceRight"></div>
+    </div>
+
+    <div class="bg-dark text-white well row col-12"><label id="CourseTeachingSessionActionHeader">Actions</label></div>
+    <br/>
+    <div class="row col-12"></div>
+    <div class="row col-12">
+        <button notranslate id="CourseTeachingSessionInformationButtonStart" type="button" class="btn btn-success"
+                onclick="ITSInstance.CourseTeachingSessionSessionController.startSession();"><i
+                id="CourseTeachingSessionInformationButtonStartIcon" class="fa fa-fw fa-play-circle"></i><span id="CourseTeachingSessionInterfaceButtonStartLabel">Start teaching session</span>
+        </button>&nbsp;
+
+    <button notranslate id="CourseTeachingSessionInformationButtonStop" type="button" class="btn btn-success"
+            onclick="ITSInstance.CourseTeachingSessionSessionController.stopSession();"><i
+            id="CourseTeachingSessionInformationButtonStopIcon" class="fa fa-fw fa-stop-circle"></i> <span id="CourseTeachingSessionInterfaceButtonStopLabel">Stop teaching session</span>
+    </button>&nbsp;
+
+    &nbsp;
+
+    <button notranslate id="CourseTeachingSessionInformationPublic" type="button" class="btn btn-success"
+            onclick="ITSInstance.CourseTeachingSessionSessionController.showPublicSessionURL();"><i
+            id="CourseTeachingSessionInformationButtonPublicIcon" class="fa fa-fw fa-university"></i> <span id="CourseTeachingSessionInterfaceButtonPublicLabel">Create and show public session URL</span>
+    </button>&nbsp;
+
+    </div>
+
+    <br/>
+    <div id="CourseTeachingSessionSummariesWell" notranslate class="bg-dark text-white well row col-12"><label id="CourseTeachingSessionSummariesHeader">Answer summaries</label></div>
+    <br/>
+
+    <div class="row col-12" notranslate id="CourseTeachingSessionSummariesMain"></div>
+
+</div>
+
+

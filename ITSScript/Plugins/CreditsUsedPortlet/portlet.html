@@ -1,0 +1,36 @@
+<!--
+ Copyright (C) 2018-2026 Quopt IT Services B.V.
+ SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Quopt-Commercial
+
+ This file is part of ITR (ITR-webclient). It is dual licensed. You may use it
+ under the terms of:
+   - the GNU Affero General Public License, version 3, as published by the
+     Free Software Foundation (see the LICENSE file), or
+   - a commercial licence agreement with Quopt IT Services B.V. (see LICENSING.md).
+
+ This program is distributed in the hope that it will be useful, but WITHOUT
+ ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for details.
+-->
+<div class="panel panel-default">
+	<div class="panel-heading">
+		<h4><i class="fa fa-fw fa-2x fa-calculator"></i> <span  id="AdminInterfaceCreditManagementHeader">Credit
+				management</span></h4>
+	</div>
+	<div class="panel-body">
+		<p id="AdminInterfaceCreditManagementBody">You have <label class="alert-info"
+																   id="AdminInterfaceCreditManagementBodyAmount">-</label>
+			credit units left in your system.<br/></p>
+		<div><canvas id="AdminInterfaceCreditManagementChart" style="display: block; height: 175px; width: 350px;"></canvas></div>
+		<div class="row btn-block">
+			<button type="Button" class="btn btn-success btn-sm" id="AdminInterfaceCreditManagementOrderButton" class="btn btn-default" onclick="ITSRedirectPath('CreditsOrderByMail');">Order
+				credits</button>&nbsp;
+			<button type="Button" class="btn btn-success btn-sm" id="AdminInterfaceCreditManagementViewButton" class="btn btn-default" onclick="ITSRedirectPath('CreditsUsedLister');">View usage</button>
+		</div>
+	</div>
+	<div class="panel-footer">
+      <br/>
+	  <label class="alert-danger" id="AdminInterfaceCreditManagementLowCreditsWarning" style="display: none;" >You are almost out of credits ! </label>
+	</div>
+	<br/>
+</div>

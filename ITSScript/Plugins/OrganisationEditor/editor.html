@@ -1,0 +1,279 @@
+<!--
+ Copyright (C) 2018-2026 Quopt IT Services B.V.
+ SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Quopt-Commercial
+
+ This file is part of ITR (ITR-webclient). It is dual licensed. You may use it
+ under the terms of:
+   - the GNU Affero General Public License, version 3, as published by the
+     Free Software Foundation (see the LICENSE file), or
+   - a commercial licence agreement with Quopt IT Services B.V. (see LICENSING.md).
+
+ This program is distributed in the hope that it will be useful, but WITHOUT
+ ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for details.
+-->
+<div class="row col-12">
+    <i class="fa fa-2x fa-arrow-circle-left" aria-hidden="true" onclick="window.history.back();"></i>&nbsp;
+    <h4 id="OrganisationInterfaceEditHeader">Edit organisation</h4>&nbsp;
+    <br/><br/>
+</div>
+
+<div class="bg-dark text-white well row col-12"><label id="OrganisationEditorEditKeyInfoHeader">Key information</label></div>
+
+<div class="col-sm-12">
+    <div class="form-group row col-sm-12">
+        <label for="OrganisationEditorInterfaceOrganisationName"
+               id="OrganisationEditorInterfaceOrganisationNameLabel" class="col-sm-2 col-form-label">Organisation name</label>
+        <input class="form-control col-sm-6" type="text" maxlength="200" data-field="CompanyName" placeholder="" novalidate
+               onkeyup="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);"  value="" id="OrganisationEditorInterfaceOrganisationName">
+    </div>
+
+    <div class="form-group row col-sm-12">
+        <label for="OrganisationEditorInterfaceCompanyCountry"
+               id="OrganisationEditorInterfaceCompanyCountryLabel" class="col-sm-2 col-form-label">Organisation country</label>
+        <select class="form-control col-sm-6" type="text" notranslate data-field="CompanyCountry" novalidate
+               onchange="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);" id="OrganisationEditorInterfaceCompanyCountry">
+        </select>
+    </div>
+
+    <div class="form-group row col-sm-12">
+        <label for="OrganisationEditorInterfaceCompanyLicenseStartDate" id="OrganisationEditorInterfaceCompanyLicenseStartDateLabel" class="col-sm-2 col-form-label">License start date</label>
+        <input class="form-control col-sm-2" type="text" placeholder="" value="" novalidate NoTranslate data-field="LicenseStartDate" onblur="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);" name="datePicker" id="OrganisationEditorInterfaceCompanyLicenseStartDate">
+        <label for="OrganisationEditorInterfaceCompanyLicenseEndDate" id="OrganisationEditorInterfaceCompanyLicenseEndDateLabel" class="col-sm-2 col-form-label">License end date</label>
+        <input class="form-control col-sm-2" type="text" placeholder="" value="" novalidate NoTranslate data-field="LicenseEndDate" onblur="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);" name="datePicker" id="OrganisationEditorInterfaceCompanyLicenseEndDate">
+    </div>
+
+    <div class="form-group row col-sm-12">
+        <label for="OrganisationEditorInterfaceContactPerson"
+               id="OrganisationEditorInterfaceContactPersonLabel" class="col-sm-2 col-form-label">Contact person name</label>
+        <input class="form-control col-sm-6" type="text" maxlength="200" data-field="ContactPerson" placeholder="" novalidate
+               onkeyup="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);"  value="" id="OrganisationEditorInterfaceContactPerson">
+    </div>
+
+    <div class="form-group row col-sm-12">
+        <label for="OrganisationEditorInterfaceContactPhone"
+               id="OrganisationEditorInterfaceContactPhoneLabel" class="col-sm-2 col-form-label">Contact phone number</label>
+        <input class="form-control col-sm-6" type="text" maxlength="200" data-field="ContactPhone" placeholder="" novalidate
+               onkeyup="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);"  value="" id="OrganisationEditorInterfaceContactPhone">
+    </div>
+
+    <div class="form-group row col-sm-12">
+        <label for="OrganisationEditorInterfaceContactEMail"
+               id="OrganisationEditorInterfaceContactEMailLabel" class="col-sm-2 col-form-label">Contact e-mail</label>
+        <input class="form-control col-sm-6" type="text" maxlength="200" data-field="ContactEMail" placeholder="" novalidate
+               onkeyup="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);"  value="" id="OrganisationEditorInterfaceContactEMail">
+    </div>
+
+    <div class="form-group row col-sm-12">
+        <label for="OrganisationEditorInterfaceContactCCMail"
+               id="OrganisationEditorInterfaceContactCCMailLabel" class="col-sm-2 col-form-label">CC adress for all e-mails sent from the system</label>
+        <input class="form-control col-sm-6" type="text" maxlength="200" data-field="CCEMail" placeholder="" novalidate
+               onkeyup="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);"  value="" id="OrganisationEditorInterfaceContactCCMail">
+    </div>
+</div>
+
+<div class="bg-dark text-white well row col-12"><label id="OrganisationEditorEditKeySecurityHeader">Security settings</label></div>
+<div class="col-sm-12">
+    <div class="col-12" id="OrganisationEditorSecuritySettingsDiv">
+        <div class="col-1">
+            <input type="checkbox" data-field="MFAEnabled"
+                   onchange="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation );"
+                   class="form-check-input form-check-input-sm"
+                   id="OrganisationEditorSecuritySettingsCheck"/>
+        </div>
+        <label class="col-sm-11"
+               id="OrganisationEditorSecuritySettingsHeader"
+               for="OrganisationEditorSecuritySettingsCheck">Enable MFA login for consultants</label>
+    </div>
+</div>
+
+<div class="bg-dark text-white well row col-12"><label id="OrganisationEditorEditKeyPreferencesHeader">Company preferences</label></div>
+<div class="col-sm-12">
+    <div class="col-12" id="OrganisationEditorPreferencesSettingsDiv">
+        <div class="col-1">
+            <input type="checkbox" data-field="PluginData.Preferences.SkipResearchQuestions"
+                   onchange="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);"
+                   class="form-check-input form-check-input-sm"
+                   id="OrganisationEditorPreferencesSettingsCheck"/>
+        </div>
+        <label class="col-sm-11"
+               id="OrganisationEditorPreferencesSettingsHeader"
+               for="OrganisationEditorPreferencesSettingsCheck">Skip research questions (if test supports that)</label>
+    </div>
+
+    <div class="col-12" id="OrganisationEditorInterfaceOrganisationNoPublicTestsDiv">
+        <div class="col-1">
+            <input type="checkbox" data-field="NoPublicTests"
+                   onchange="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation );"
+                   class="form-check-input form-check-input-sm"
+                   id="OrganisationEditorInterfaceOrganisationNoPublicTests"/>
+        </div>
+        <label class="col-sm-11"
+               id="OrganisationEditorInterfaceOrganisationNoPublicTestsHeader"
+               for="OrganisationEditorInterfaceOrganisationNoPublicTests">No public tests</label>
+    </div>
+
+    <div class="col-12" id="OrganisationEditorInterfaceOrganisationEnablePublicSessionsDiv">
+        <div class="col-1">
+            <input type="checkbox" data-field="PluginData.Preferences.EnablePublicSessions"
+                   onchange="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation );"
+                   class="form-check-input form-check-input-sm"
+                   id="OrganisationEditorInterfaceOrganisationEnablePublicSessions"/>
+        </div>
+        <label class="col-sm-11"
+               id="OrganisationEditorInterfaceOrganisationEnablePublicSessionsHeader"
+               for="OrganisationEditorInterfaceOrganisationEnablePublicSessions">Enable public sessions</label>
+    </div>
+
+
+    <div class="form-group row col-12" id="OrganisationEditorInterfaceOrganisationForbiddenPathsDiv">
+        <label class="col-sm-2 col-form-label"
+               id="OrganisationEditorPreferencesForbiddenPathsHeader"
+               for="OrganisationEditorPreferencesSettingsForbiddenPaths">Forbidden paths for this organisation</label>
+        <input type="text" data-field="PluginData.ForbiddenPaths"
+               onchange="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);"
+               class="form-control col-sm-6"
+               id="OrganisationEditorPreferencesSettingsForbiddenPaths"/>
+    </div>
+</div>
+
+<div class="bg-dark text-white well row col-12"><label id="OrganisationEditorEditCreditInfoHeader">Credit information</label></div>
+<div class="col-sm-12">
+    <div class="form-group row col-sm-12">
+        <label for="OrganisationEditorInterfaceCurrentCreditLevel"
+               id="OrganisationEditorInterfaceCurrentCreditLevelLabel" class="col-sm-2 col-form-label">Current credit level</label>
+        <input class="form-control col-sm-6" readonly type="number" maxlength="20" data-field="CurrentCreditLevel" placeholder="" novalidate
+               onkeyup="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);" onchange="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);"  value="" id="OrganisationEditorInterfaceCurrentCreditLevel">
+    </div>
+
+    <div class="form-group row col-sm-12">
+        <label for="OrganisationEditorInterfaceLowCreditWarningLevel"
+               id="OrganisationEditorInterfaceLowCreditWarningLevelLabel" class="col-sm-2 col-form-label">Low credit warning level</label>
+        <input class="form-control col-sm-6" type="number" maxlength="20" data-field="LowCreditWarningLevel" placeholder="" novalidate
+               onkeyup="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);" onchange="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);"  value="" id="OrganisationEditorInterfaceLowCreditWarningLevel">
+    </div>
+
+    <div class="form-group row col-sm-12">
+        <label for="OrganisationEditorInterfaceCreditsPerTest"
+               id="OrganisationEditorInterfaceCreditsPerTestLabel" class="col-sm-2 col-form-label">Additional credits charged per test</label>
+        <input class="form-control col-sm-6" type="number" maxlength="10" data-field="CostsPerTestInUnits" placeholder="" novalidate
+               onkeyup="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);" onchange="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);"  value="" id="OrganisationEditorInterfaceCreditsPerTest">
+    </div>
+
+    <div class="form-group row col-sm-12">
+        <label for="OrganisationEditorInterfaceTestTakingDiscount"
+               id="OrganisationEditorInterfaceTestTakingDiscountLabel" class="col-sm-2 col-form-label">Test taking discount percentage</label>
+        <input class="form-control col-sm-6" type="number" maxlength="3" min="0" max="100" data-field="TestTakingDiscount" placeholder="" novalidate
+               onkeyup="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);" onchange="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);"  value="" id="OrganisationEditorInterfaceTestTakingDiscount">
+    </div>
+
+    <div class="form-group row col-sm-12">
+        <label for="OrganisationEditorInterfaceTestCostsOverride"
+               id="OrganisationEditorInterfaceTestCostsOverrideLabel" class="col-sm-2 col-form-label">Test taking costs override</label>
+        <div class="col-sm-9" notranslate id="OrganisationEditorInterfaceTestCostsOverride"></div>
+        <div class="col-sm-2" notranslate id="OrganisationEditorInterfaceTestCostsOverrideSpacer"></div>
+            <button id="OrganisationEditorInterfaceTestCostsOverride_Add" type="button" class="btn btn-success" notranslate
+                    onclick="ITSInstance.OrganisationEditorController.addNewCostsOverrideLine();"><i
+                    class="fa fa-fw fa-plus"></i>
+            </button>&nbsp;
+    </div>
+
+    <div class="col-12" id="OrganisationEditorInterfaceOrganisationAllowNegativeCreditsDiv">
+        <div class="col-1">
+            <input type="checkbox" data-field="AllowNegativeCredits"
+                   onchange="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation );"
+                   class="form-check-input form-check-input-sm"
+                   id="OrganisationEditorInterfaceOrganisationAllowNegativeCredits"/>
+        </div>
+        <label class="col-sm-11"
+               id="OrganisationEditorInterfaceOrganisationAllowNegativeCreditsHeader"
+               for="OrganisationEditorInterfaceOrganisationAllowNegativeCredits">Allow negative credits</label>
+    </div>
+</div>
+
+<div class="bg-dark text-white well row col-12"><label id="OrganisationEditorEditOtherInfoHeader">Other information</label></div>
+<div class="col-sm-12">
+    <div class="form-group row col-sm-12">
+        <label for="OrganisationEditorInterfaceAdministrativeID"
+               id="OrganisationEditorInterfaceAdministrativeIDLabel" class="col-sm-2 col-form-label">Administrative id</label>
+        <input class="form-control col-sm-6" type="text" maxlength="200" data-field="AdministrativeID" placeholder="" novalidate
+               onkeyup="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);"  value="" id="OrganisationEditorInterfaceAdministrativeID">
+    </div>
+
+
+    <div class="form-group row col-sm-12">
+        <label for="OrganisationEditorInterfaceInternationalVATNr"
+               id="OrganisationEditorInterfaceInternationalVATNrLabel" class="col-sm-2 col-form-label">(International) VAT number</label>
+        <input class="form-control col-sm-6" type="text" maxlength="200" data-field="InternationalVATNr" placeholder="" novalidate
+               onkeyup="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);"  value="" id="OrganisationEditorInterfaceInternationalVATNr">
+    </div>
+
+    <div class="form-group row col-sm-12">
+        <label for="OrganisationEditorInterfaceVATPercentage"
+               id="OrganisationEditorInterfaceVATPercentageLabel" class="col-sm-2 col-form-label">VAT percentage</label>
+        <input class="form-control col-sm-6" type="number" maxlength="20" data-field="VATPercentage" placeholder="" novalidate
+               onkeyup="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);" onchange="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);"  value="" id="OrganisationEditorInterfaceVATPercentage">
+    </div>
+
+    <div class="form-group row col-sm-12">
+        <label for="OrganisationEditorInterfaceInvoiceCurrency"
+               id="OrganisationEditorInterfaceInvoiceCurrencyLabel" class="col-sm-2 col-form-label">Invoice currency</label>
+        <select class="form-control col-sm-6" type="text" notranslate data-field="InvoiceCurrency" novalidate
+               onchange="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);"  id="OrganisationEditorInterfaceInvoiceCurrency">
+        </select>
+    </div>
+
+    <div class="form-group row col-sm-12">
+        <label for="OrganisationEditorInterfaceCreditUnitPrice"
+               id="OrganisationEditorInterfaceCreditUnitPriceLabel" class="col-sm-2 col-form-label">Price per credit unit</label>
+        <input class="form-control col-sm-6" type="number" min="0" step="0.01" value="0.1" maxlength="10" data-field="PricePerCreditUnit" placeholder="" novalidate
+               onkeyup="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);" onchange="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);"  value="" id="OrganisationEditorInterfaceCreditUnitPrice">
+    </div>
+
+    <div class="form-group row col-sm-12">
+        <label for="OrganisationEditorInterfaceMailAddress"
+               id="OrganisationEditorInterfaceMailAddressLabel" class="col-sm-2 col-form-label">Mail (physical) address</label>
+        <textarea  class="form-control col-sm-6" rows="3" data-field="MailAddress" placeholder="" novalidate
+                   onkeyup="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation );" value="" id="OrganisationEditorInterfaceMailAddress"/>
+    </div>
+
+    <div class="form-group row col-sm-12">
+        <label for="OrganisationEditorInterfaceVisitingAddress"
+               id="OrganisationEditorInterfaceVisitingAddressLabel" class="col-sm-2 col-form-label">Visiting address</label>
+        <textarea  class="form-control col-sm-6" rows="3" data-field="VisitingAddress" placeholder="" novalidate
+                   onkeyup="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation );" value="" id="OrganisationEditorInterfaceVisitingAddress"/>
+    </div>
+
+    <div class="form-group row col-sm-12">
+        <label for="OrganisationEditorInterfaceInvoiceAddress"
+               id="OrganisationEditorInterfaceInvoiceAddressLabel" class="col-sm-2 col-form-label">Invoice address</label>
+        <textarea  class="form-control col-sm-6" rows="3" data-field="InvoiceAddress" placeholder="" novalidate
+                   onkeyup="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation );" value="" id="OrganisationEditorInterfaceInvoiceAddress"/>
+    </div>
+
+</div>
+
+<div class="bg-dark text-white well row col-12"><label id="OrganisationEditorEditActionHeader">Actions</label></div>
+<div id="OrganisationEditorEditButtonBar" class="row col-12">
+    <div class="row col-12"></div>
+    <button NoTranslate id="OrganisationEditorEditButtonBar_Save" type="button" class="btn btn-success"
+            onclick="ITSInstance.OrganisationEditorController.save();"><i
+            id="OrganisationEditorEditButtonBar_SaveIcon" class="fa fa-fw fa-thumbs-up"></i>
+        <span id="OrganisationEditorEditButtonBar_SaveButtonLabel">Save Organisation</span>
+    </button>&nbsp;
+    <button NoTranslate id="OrganisationEditorEditButtonBar_GrantCredits" type="button" class="btn btn-success"
+            onclick="ITSInstance.OrganisationEditorController.grantCredits();"><i
+            id="OrganisationEditorEditButtonBar_GrantCreditsIcon" class="fa fa-fw fa-credit-card"></i>
+        <span id="OrganisationEditorEditButtonBar_GrantCreditsButtonLabel">Grant credits</span>
+    </button>&nbsp;
+    <button NoTranslate id="OrganisationEditorEditButtonBar_SwitchTo" type="button" class="btn btn-success"
+            onclick="ITSInstance.OrganisationEditorController.switchToCompany();"><i
+            id="OrganisationEditorEditButtonBar_SwitchToIcon" class="fa fa-fw fa-building"></i>
+        <span id="OrganisationEditorEditButtonBar_SwitchToButtonLabel">Switch to company</span>
+    </button>&nbsp;&nbsp;
+    <button id="OrganisationEditorEditButtonBar_Delete" type="button" class="btn btn-warning"
+            onclick="ITSInstance.OrganisationEditorController.deleteCurrentOrganisationWarning();"><i
+            class="fa fa-fw fa-trash"></i> Delete this Organisation
+    </button>&nbsp;
+
+</div>

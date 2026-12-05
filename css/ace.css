@@ -1,0 +1,39 @@
+/* Copyright (C) 2018-2026 Quopt IT Services B.V.
+ * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Quopt-Commercial
+ *
+ * This file is part of ITR (ITR-webclient). It is dual licensed. You may use it
+ * under the terms of:
+ *   - the GNU Affero General Public License, version 3, as published by the
+ *     Free Software Foundation (see the LICENSE file), or
+ *   - a commercial licence agreement with Quopt IT Services B.V. (see LICENSING.md).
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for details.
+ */
+#editor {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height:100px;
+}
+
+
+.ace_editor.fullScreen {
+    height: 100%;
+    width: 100%;
+    border: 0;
+    margin: 0;
+    position: fixed !important;
+    top: 0;
+/*    bottom: 0;*/
+    left: 0;
+/*    right: 0;*/
+    z-index: 1100;
+}
+
+.ace_editor.hundredpx {
+    height: 100px;
+}

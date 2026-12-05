@@ -1,0 +1,353 @@
+<!--
+ Copyright (C) 2018-2026 Quopt IT Services B.V.
+ SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Quopt-Commercial
+
+ This file is part of ITR (ITR-webclient). It is dual licensed. You may use it
+ under the terms of:
+   - the GNU Affero General Public License, version 3, as published by the
+     Free Software Foundation (see the LICENSE file), or
+   - a commercial licence agreement with Quopt IT Services B.V. (see LICENSING.md).
+
+ This program is distributed in the hope that it will be useful, but WITHOUT
+ ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for details.
+-->
+<div NoTranslate id="AdminInterfaceScreenTemplateEditHeader" class="row col-12">
+    <i class="fa fa-2x fa-arrow-circle-left" aria-hidden="true" onclick="window.history.back();"></i>&nbsp;
+    <h4 id="AdminInterfaceScreenTemplateEditHeaderH4">Edit and create screen templates</h4>
+</div>
+<div id="AdminInterfaceScreenTemplateSelect">
+    <div><h1 id="AdminInterfaceScreenTemplateSelectHeader">Select a screen template or add a new one</h1></div>
+    <div>
+        <ul id="AdminInterfaceScreenTemplateSelectList" class="list-unstyled">
+            <li id="AdminInterfaceScreenTemplateSelectListLoading"> list is loading ...</li>
+        </ul>
+    </div>
+    <div>
+        <button type="button" class="btn-sm btn-success"
+                onclick="ITSInstance.newITSScreenTemplateEditorController.addNewTemplate(); $('#AdminInterfaceScreenTemplateEditHeader').hide(); $('#AdminInterfaceScreenTemplateEdit').show(); $('#AdminInterfaceScreenTemplateSelect').hide();">
+            <i class="fa fa-sm fa-plus aria-hidden='true'"></i> <span id="AdminInterfaceScreenTemplateEdit_AddNew">Add new template</span>
+        </button>&nbsp;
+        <button type="button" class="btn-sm btn-success" notranslate
+                onclick="ITSInstance.newITSScreenTemplateEditorController.downloadZIP();">
+            <i class="fa fa-sm fa-download aria-hidden='true'"></i> <span id="AdminInterfaceScreenTemplateEdit_DownloadZIP">Download all templates as ZIP</span>
+        </button>&nbsp;
+        <button type="button" class="btn-sm btn-success" notranslate
+                onclick="if ('FileReader' in window) { document.getElementById('AdminInterfaceScreenTemplate-files-upload').click(); } else { alert('Your browser does not support this function. Please upgrade your browser.'); }">
+            <i class="fa fa-sm fa-upload aria-hidden='true'"></i> <span id="AdminInterfaceScreenTemplateEdit_UploadZIP">Upload ZIP</span>
+        </button>&nbsp;
+        <input type="file" onchange="ITSInstance.newITSScreenTemplateEditorController.uploadZIP(event.target.files[0]);" style="visibility: hidden" id="AdminInterfaceScreenTemplate-files-upload" accept="*.zip"/>
+    </div>
+</div>
+<div id="AdminInterfaceScreenTemplateEdit" style="visibility: visible">
+    <!-- generic section -->
+    <div class="row col-12">
+        <i class="fa fa-2x fa-arrow-circle-left" aria-hidden="true"
+           onclick="$('#AdminInterfaceScreenTemplateEditHeader').show(); $('#AdminInterfaceScreenTemplateEdit').hide(); $('#AdminInterfaceScreenTemplateSelect').show(); window.history.back();"></i>&nbsp;
+        <h4 id="AdminInterfaceScreenTemplateSelectHeaderEdit">Test Screen Template editor</h4>
+    </div>
+    <div class="bg-dark text-white well"><label id="AdminInterfaceScreenTemplate-GenericHeader">Generic section</label></div>
+    <div class="row">
+        <div class="col-4">
+            <div class="form-group row">
+                <label id="AdminInterfaceScreenTemplate-descriptionHeader" for="AdminInterfaceScreenTemplate-description" class="col-2 col-form-label">Description</label>
+                <div class="col">
+                    <input class="form-control" type="text" maxlength="200"
+                           placeholder="screen template description as shown in the test editor"
+                           id="AdminInterfaceScreenTemplate-description" onchange="ITSInstance.newITSScreenTemplateEditorController.currentTemplate.Description = this.value;">
+                </div>
+            </div>
+            <div class="form-group row">
+                <label id="AdminInterfaceScreenTemplate-templatetype" for="AdminInterfaceScreenTemplate-templatetype"
+                       class="col-2 col-form-label">Template type</label>
+                <div class="col">
+                    <select NoTranslate class="form-control" id="AdminInterfaceScreenTemplate-templatetypeselect" data-field="currentTemplate.TemplateType" onchange="DataBinderFrom('AdminInterfaceScreenTemplateEdit', ITSInstance.newITSScreenTemplateEditorController);" >
+                        <option id="AdminInterfaceScreenTemplate-templatetypeC" value="0">Component</option>
+                        <option id="AdminInterfaceScreenTemplate-templatetypeL" value="10">Layout</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group row">
+                <span class="col-2">&nbsp;</span>
+                <span class="col-10">
+                  <input  id="AdminInterfaceScreenTemplate-legacy" type="checkbox" class="form-check-input col-1"  data-field="currentTemplate.PluginData.LegacyTemplate" onchange="DataBinderFrom('AdminInterfaceScreenTemplateEdit', ITSInstance.newITSScreenTemplateEditorController);"/>
+                  <label class="col-11 form-check-label" for="AdminInterfaceScreenTemplate-legacy" id="AdminInterfaceScreenTemplate-legacylabel">Discourage use of template</label>
+                </span>
+            </div>
+        </div>
+        <div class="col-8">
+            <div class="form-group row">
+                <label id="AdminInterfaceScreenTemplate-explanationHeader" for="AdminInterfaceScreenTemplate-explanation" class="col-2 col-form-label">Explanation</label>
+                <div class="col">
+                    <textarea-htmledit class="form-control"  data-field="currentTemplate.Explanation"
+                              placeholder="explanation about this screen templates as shown in the test editor"
+                              id="AdminInterfaceScreenTemplate-explanation" onkeyup="DataBinderFrom('AdminInterfaceScreenTemplateEdit', ITSInstance.newITSScreenTemplateEditorController );"></textarea>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label id="AdminInterfaceScreenTemplate-remarksHeader" for="AdminInterfaceScreenTemplate-remarks" class="col-2 col-form-label">Remarks</label>
+                <div class="col">
+                    <textarea rows="1" class="form-control"
+                              placeholder="any remarks that you might have about this template, only shown here"
+                              id="AdminInterfaceScreenTemplate-remarks"  onchange="ITSInstance.newITSScreenTemplateEditorController.currentTemplate.Remarks = this.value;"></textarea>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- template variable section -->
+    <div class="bg-dark text-white well"><label id="AdminInterfaceScreenTemplate-VarHeader" >Template variable section</label></div>
+    <div class="row">
+        <div class="col-4">
+            <div class="form-group">
+                <label id="AdminInterfaceScreenTemplate-TemplateVarSelectHeader" for="AdminInterfaceScreenTemplate-TemplateVarSelect">Select template variable</label>
+                <select NoTranslate class="form-control" id="AdminInterfaceScreenTemplate-TemplateVarSelect" onchange="ITSInstance.newITSScreenTemplateEditorController.showVariableInEditor(this.selectedIndex);">
+                    <option id="AdminInterfaceScreenVarSelectListLoading">list is loading ...</option>
+                </select>
+                <div>
+                    <button type="button" id="AdminInterfaceScreenTemplate-addTemplateVar" class="btn-sm btn-success"
+                            onclick="ITSInstance.newITSScreenTemplateEditorController.addVariableInEditor();">
+                        <i class="fa fa-sm fa-plus aria-hidden='true'"></i> Add new template variable
+                    </button>&nbsp;
+                    <button type="button" id="AdminInterfaceScreenTemplate-removeTemplateVar" class="btn-sm btn-success"
+                                            onclick="ITSInstance.newITSScreenTemplateEditorController.removeVariableInEditor();">
+                    <i class="fa fa-sm fa-minus aria-hidden='true'"></i> Remove template variable
+                </button>&nbsp;
+                </div>
+            </div>
+        </div>
+        <div class="col-8">
+            <div class="form-group row">
+                <label id="AdminInterfaceScreenTemplate-varnameheader" for="AdminInterfaceScreenTemplate-varname" class="col-2 col-form-label">Var name</label>
+                <div class="col">
+                    <input class="form-control" type="text"
+                           placeholder="screen template variable name"
+                           id="AdminInterfaceScreenTemplate-varname" onkeyup="ITSInstance.newITSScreenTemplateEditorController.currentVariable.variableName = this.value.replace(/\W/g, ''); $('#AdminInterfaceScreenTemplate-varname').val(ITSInstance.newITSScreenTemplateEditorController.currentVariable.variableName); ITSInstance.newITSScreenTemplateEditorController.populateTemplateVariableList();">
+                </div>
+            </div>
+            <div class="form-group row">
+                <label id="AdminInterfaceScreenTemplate-vardescriptionheader" for="AdminInterfaceScreenTemplate-vardescription"
+                       class="col-2 col-form-label">Description</label>
+                <div class="col">
+                    <input class="form-control" type="text"
+                           placeholder="description of the purpose of the variable as shown in the test editor"
+                           id="AdminInterfaceScreenTemplate-vardescription" onkeyup="ITSInstance.newITSScreenTemplateEditorController.currentVariable.description = this.value; ">
+                </div>
+            </div>
+            <div class="form-group row">
+                <label id="AdminInterfaceScreenTemplate-vardefaultvalueheader" for="AdminInterfaceScreenTemplate-vardefaultvalue"
+                       class="col-2 col-form-label">Default value</label>
+                <div class="col">
+                    <input class="form-control" type="text"
+                           placeholder="screen template default value"
+                           id="AdminInterfaceScreenTemplate-vardefaultvalue" onkeyup="ITSInstance.newITSScreenTemplateEditorController.currentVariable.defaultValue = this.value; ">
+                </div>
+            </div>
+            <div class="form-group row">
+                <label id="AdminInterfaceScreenTemplate-vartranslatablelabel" for="AdminInterfaceScreenTemplate-vartranslatable"
+                       class="col-2 col-form-label">Translatable</label>
+                <div class="col">
+                    <input class="form-control" class="form-check-input" type="checkbox"
+                           id="AdminInterfaceScreenTemplate-vartranslatable" onclick="ITSInstance.newITSScreenTemplateEditorController.currentVariable.translatable = this.checked;">
+                </div>
+            </div>
+            <div class="form-group row">
+                <label id="AdminInterfaceScreenTemplate-vartype" for="AdminInterfaceScreenTemplate-vartype"
+                       class="col-2 col-form-label">Type of variable</label>
+                <div class="col">
+                    <select NoTranslate class="form-control" id="AdminInterfaceScreenTemplate-vartype" onchange="ITSInstance.newITSScreenTemplateEditorController.currentVariable.variableType = this.value; ">
+                        <option id="AdminInterfaceScreenTemplate-vartypeT" value="T">Text</option>
+                        <option id="AdminInterfaceScreenTemplate-vartypeTN" value="TN">Number</option>
+                        <option id="AdminInterfaceScreenTemplate-vartypeA" value="A">Text (multiple lines)</option>
+                        <option id="AdminInterfaceScreenTemplate-vartypeH" value="H">HTML Text (multiple lines)</option>
+                        <option id="AdminInterfaceScreenTemplate-vartypeL" value="L">List of choices</option>
+                        <option id="AdminInterfaceScreenTemplate-vartypeLX" value="LX">List of actions</option>
+                        <option id="AdminInterfaceScreenTemplate-vartypeB" value="B">On/off switch</option>
+                        <option id="AdminInterfaceScreenTemplate-vartypeC" value="C">Color picker</option>
+                        <option id="AdminInterfaceScreenTemplate-vartypeI" value="I">Image</option>
+                        <option id="AdminInterfaceScreenTemplate-vartypeP" value="P">Placeholder</option>
+                        <option id="AdminInterfaceScreenTemplate-vartypeE" value="E">Explanation</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- html and scripting section -->
+    <div class="bg-dark text-white well"><label id="AdminInterfaceScreenTemplate-HTMLHeader">HTML and scripting section</label></div>
+    <div class="row col-12">
+        <ul class="nav nav-tabs">
+            <li class="nav-item">
+                <a class="nav-link" id="AdminInterfaceScreenTemplate-viewlist-default" onclick="ITSInstance.newITSScreenTemplateEditorController.changeView('default');" >Default view</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="AdminInterfaceScreenTemplate-viewlist-pnp" onclick="ITSInstance.newITSScreenTemplateEditorController.changeView('pnp');">PnP view</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="AdminInterfaceScreenTemplate-viewlist-summary"  onclick="ITSInstance.newITSScreenTemplateEditorController.changeView('summary');">Summary view</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="AdminInterfaceScreenTemplate-viewlist-html" onclick="ITSInstance.newITSScreenTemplateEditorController.changeView('html');">Plain HTML view</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" id="AdminInterfaceScreenTemplate-viewlist-customactions" onclick="ITSInstance.newITSScreenTemplateEditorController.changeView('actions');">Custom actions</a>
+            </li>
+        </ul>
+    </div>
+    <div class="row">
+        <div class="col-6" id="AdminInterfaceScreenTemplate-htmltemplate-div" notranslate>
+            <div class="form-group">
+                <label id="AdminInterfaceScreenTemplate-labelGeneratorHTML" for="AdminInterfaceScreenTemplate-htmltemplate">HTML template</label>
+                <textarea class="form-control" id="AdminInterfaceScreenTemplate-htmltemplate" rows="19"  onchange="ITSInstance.newITSScreenTemplateEditorController.currentTemplate.HTMLContent = this.value;">
+<div class="form-group">
+<label for="%%ID%%">Email address</label>
+<input type="email" class="form-control democolor" id="%%ID%%" aria-describedby="emailHelp"
+  placeholder="Enter email">
+<small id="emailHelp" class="form-text text-muted">We will never share your email with anyone else.</small>
+</div>
+                </textarea>
+            </div>
+
+            <div>
+                <button id="AdminInterfaceScreenTemplate-labelGeneratorGeneratePreviews" type="button" class="btn-sm btn-success"
+                        onclick="ITSInstance.newITSScreenTemplateEditorController.generatePreviews(); ">
+                    <i class="fa fa-sm fa-check aria-hidden='true'"></i> Show previews
+                </button>&nbsp;
+            </div>
+        </div>
+        <div class="col-6" id="AdminInterfaceScreenTemplate-pnptemplate-div" notranslate >
+            <div class="form-group">
+                <label id="AdminInterfaceScreenTemplate-labelGeneratorHTMLPnP" for="AdminInterfaceScreenTemplate-pnptemplate">HTML template for PnP input (if different from
+                    html template)</label>
+                <textarea class="form-control" id="AdminInterfaceScreenTemplate-pnptemplate" rows="19"  onchange="ITSInstance.newITSScreenTemplateEditorController.currentTemplate.HTMLContentPnP = this.value;"></textarea>
+            </div>
+        </div>
+        <div class="col-6" id="AdminInterfaceScreenTemplate-summary-div" notranslate >
+            <div class="form-group">
+                <label id="AdminInterfaceScreenTemplate-labelGeneratorSummaryTemplate" for="AdminInterfaceScreenTemplate-summarytemplate">HTML template for summary view</label>
+                <textarea class="form-control" id="AdminInterfaceScreenTemplate-summarytemplate" rows="19"  onchange="ITSInstance.newITSScreenTemplateEditorController.currentTemplate.HTMLContentSummary = this.value;"></textarea>
+            </div>
+        </div>
+        <div class="col-6">
+            <div id="AdminInterfaceScreenTemplate-get_value_snippet-div" notranslate class="form-group">
+                <label id="AdminInterfaceScreenTemplate-labelGeneratorGetValue" for="AdminInterfaceScreenTemplate-getvalue">Snippet to get value (id, num_blocks)</label>
+                <div ace-edit id="AdminInterfaceScreenTemplate-getvalue" notranslate data-field="currentTemplate.get_value_snippet" onkeyup="DataBinderFrom('AdminInterfaceScreenTemplateEdit', ITSInstance.newITSScreenTemplateEditorController );"></div>
+                <script>
+                    ace.initEditJavascript("AdminInterfaceScreenTemplate-getvalue");
+                </script>
+            </div>
+            <div id="AdminInterfaceScreenTemplate-set_value_snippet-div" notranslate class="form-group">
+                <label id="AdminInterfaceScreenTemplate-labelGeneratorSetValue" for="AdminInterfaceScreenTemplate-setvalue">Snippet to set value (id, num_blocks, varvalue)</label>
+                <div ace-edit id="AdminInterfaceScreenTemplate-setvalue" notranslate data-field="currentTemplate.set_value_snippet" onkeyup="DataBinderFrom('AdminInterfaceScreenTemplateEdit', ITSInstance.newITSScreenTemplateEditorController );"></div>
+                <script>
+                    ace.initEditJavascript("AdminInterfaceScreenTemplate-setvalue");
+                </script>
+            </div>
+            <div id="AdminInterfaceScreenTemplate-init_value_snippet-div" notranslate class="form-group">
+                <label id="AdminInterfaceScreenTemplate-labelGeneratorInitScript" for="AdminInterfaceScreenTemplate-initscript">Initialisation snippet (id, num_blocks, test_mode, template_values)</label>
+                <div ace-edit id="AdminInterfaceScreenTemplate-initscript" notranslate data-field="currentTemplate.init_value_snippet" onkeyup="DataBinderFrom('AdminInterfaceScreenTemplateEdit', ITSInstance.newITSScreenTemplateEditorController );"></div>
+                <script>
+                    ace.initEditJavascript("AdminInterfaceScreenTemplate-initscript");
+                </script>
+            </div>
+            <div id="AdminInterfaceScreenTemplate-validation_snippet-div" notranslate class="form-group">
+                <label id="AdminInterfaceScreenTemplate-labelGeneratorValidateScript" for="AdminInterfaceScreenTemplate-validatescript">Validation snippet (id, num_blocks, test_mode, template_values, runtime_values)</label>
+                <div ace-edit id="AdminInterfaceScreenTemplate-validatescript" notranslate data-field="currentTemplate.validation_snippet" onkeyup="DataBinderFrom('AdminInterfaceScreenTemplateEdit', ITSInstance.newITSScreenTemplateEditorController );"></div>
+                <script>
+                    ace.initEditJavascript("AdminInterfaceScreenTemplate-validatescript");
+                </script>
+            </div>
+            <div id="AdminInterfaceScreenTemplate-isanswered_snippet-div" notranslate class="form-group">
+                <label id="AdminInterfaceScreenTemplate-labelIsAnsweredScript" for="AdminInterfaceScreenTemplate-isansweredscript">IsAnswered snippet (id, num_blocks, test_mode, template_values, runtime_values)</label>
+                <div ace-edit id="AdminInterfaceScreenTemplate-isansweredscript" notranslate data-field="currentTemplate.isanswered_snippet" onkeyup="DataBinderFrom('AdminInterfaceScreenTemplateEdit', ITSInstance.newITSScreenTemplateEditorController );"></div>
+                <script>
+                    ace.initEditJavascript("AdminInterfaceScreenTemplate-isansweredscript");
+                </script>
+            </div>
+            <div id="AdminInterfaceScreenTemplate-generator_snippet-div" notranslate class="form-group">
+                <label id="AdminInterfaceScreenTemplate-labelGenerator" for="AdminInterfaceScreenTemplate-genscript">Generator snippet (id, num_blocks, template_values)</label>
+                <div ace-edit id="AdminInterfaceScreenTemplate-genscript" notranslate data-field="currentTemplate.generator_snippet" onkeyup="DataBinderFrom('AdminInterfaceScreenTemplateEdit', ITSInstance.newITSScreenTemplateEditorController );"></div>
+                <script>
+                    ace.initEditJavascript("AdminInterfaceScreenTemplate-genscript");
+                </script>
+            </div>
+            <div id="AdminInterfaceScreenTemplate-generator_pnp_snippet-div" notranslate class="form-group">
+                <label id="AdminInterfaceScreenTemplate-labelGeneratorPnP" for="AdminInterfaceScreenTemplate-genscript-PnP">Generator snippet PnP (id, num_blocks, template_values)</label>
+                <div ace-edit id="AdminInterfaceScreenTemplate-genscript-PnP" notranslate data-field="currentTemplate.generator_pnp_snippet" onkeyup="DataBinderFrom('AdminInterfaceScreenTemplateEdit', ITSInstance.newITSScreenTemplateEditorController );"></div>
+                <script>
+                    ace.initEditJavascript("AdminInterfaceScreenTemplate-genscript-PnP");
+                </script>
+            </div>
+            <div id="AdminInterfaceScreenTemplate-generator_summary_snippet-div" notranslate class="form-group">
+                <label id="AdminInterfaceScreenTemplate-labelGeneratorSummary" for="AdminInterfaceScreenTemplate-genscript-summary">Generator snippet summary view (id, num_blocks, template_values, current_values_array) return { "html" : ..., "values" : ... } </label>
+                <div ace-edit id="AdminInterfaceScreenTemplate-genscript-summary" notranslate data-field="currentTemplate.generator_summary_snippet" onkeyup="DataBinderFrom('AdminInterfaceScreenTemplateEdit', ITSInstance.newITSScreenTemplateEditorController );"></div>
+                <script>
+                    ace.initEditJavascript("AdminInterfaceScreenTemplate-genscript-summary");
+                </script>
+            </div>
+            <div id="AdminInterfaceScreenTemplate-get_value_as_html_snippet-div" notranslate class="form-group">
+                <label id="AdminInterfaceScreenTemplate-labelGeneratorGetAsHTMLValue" for="AdminInterfaceScreenTemplate-genscript-HTML">Generator snippet plain HTML only view (id, num_blocks, varvalue, current_values, template_values, template, test_mode, preload, preloadCallback) </label>
+                <div ace-edit id="AdminInterfaceScreenTemplate-genscript-HTML" notranslate data-field="currentTemplate.get_value_as_html_snippet" onkeyup="DataBinderFrom('AdminInterfaceScreenTemplateEdit', ITSInstance.newITSScreenTemplateEditorController );"></div>
+                <script>
+                    ace.initEditJavascript("AdminInterfaceScreenTemplate-genscript-HTML");
+                </script>
+            </div>
+            <div id="AdminInterfaceScreenTemplate-custom_template_actions_snippet-div" notranslate class="form-group">
+                <label id="AdminInterfaceScreenTemplate-labelGeneratorActionsValue" for="AdminInterfaceScreenTemplate-labelGeneratorActions">Custom actions</label>
+                <div ace-edit id="AdminInterfaceScreenTemplate-labelGeneratorActions" notranslate data-field="currentTemplate.custom_template_actions_snippet" onkeyup="DataBinderFrom('AdminInterfaceScreenTemplateEdit', ITSInstance.newITSScreenTemplateEditorController );"></div>
+                <script>
+                    ace.initEditJavascript("AdminInterfaceScreenTemplate-labelGeneratorActions");
+                </script>
+            </div>
+        </div>
+    </div>
+    <!-- preview section (test editor, test taking, PnP input) -->
+    <div class="bg-dark text-white well"><label id="AdminInterfaceScreenTemplate-PreviewHeader">Preview section</label></div>
+    <div class="row">
+        <div class="col-3">
+            <div class="form-group">
+                <label id="AdminInterfaceScreenTemplate-PreviewHeaderTE">Test Editor preview</label>&nbsp;
+                <button notranslate id="AdminInterfaceScreenTemplate-showValuesTEButton" type="button" class="btn-xs btn-success" onclick="ITSInstance.newITSScreenTemplateEditorController.showTestEditorPreviewJSon();"><i class="fa fa-eye"></i></button>
+            </div>
+            <div id="AdminInterfaceScreenTemplate-TEPreview">
+
+            </div>
+        </div>
+        <div class="col-3">
+            <div class="form-group">
+                <label id="AdminInterfaceScreenTemplate-PreviewHeaderTT">Test Taking preview</label>
+                <button notranslate id="AdminInterfaceScreenTemplate-showValuesTTButton" type="button" class="btn-xs btn-success" onclick="ITSInstance.newITSScreenTemplateEditorController.showTestTakingPreviewJSon();"><i class="fa fa-eye"></i></button>
+            </div>
+            <div id="AdminInterfaceScreenTemplate-TTPreview">
+
+            </div>
+        </div>
+        <div class="col-3">
+            <div class="form-group">
+                <label id="AdminInterfaceScreenTemplate-PreviewHeaderPnP">PnP preview</label>
+                <button notranslate id="AdminInterfaceScreenTemplate-showValuesPnPButton" type="button" class="btn-xs btn-success" onclick="ITSInstance.newITSScreenTemplateEditorController.showTestTakingPnPPreviewJSon();"><i class="fa fa-eye"></i></button>
+            </div>
+            <div id="AdminInterfaceScreenTemplate-PnPPreview">
+
+            </div>
+        </div>
+        <div class="col-3">
+            <div class="form-group">
+                <label id="AdminInterfaceScreenTemplate-PreviewHeaderSummary">Summary preview</label>
+                <button notranslate id="AdminInterfaceScreenTemplate-showValuesSummaryButton" type="button" class="btn-xs btn-success" onclick="ITSInstance.newITSScreenTemplateEditorController.showTestTakingSummaryPreviewJSon();"><i class="fa fa-eye"></i></button>
+            </div>
+            <div id="AdminInterfaceScreenTemplate-SummaryPreview">
+
+            </div>
+        </div>
+    </div>
+
+    <!-- action section fa-spinner fa-spin fa-thumbs-up fa-spin -->
+    <div class="bg-dark text-white well"><label id="AdminInterfaceScreenTemplate-ActionsHeader">Actions</label></div><br/>
+    <button id="AdminInterfaceScreenTemplate-saveButton" type="button" class="btn btn-success" onclick="ITSInstance.newITSScreenTemplateEditorController.saveCurrentTemplate();"><i id="AdminInterfaceScreenTemplate-saveIcon" class="fa fa-fw fa-thumbs-up"></i> Save screen template</button>&nbsp;
+    <button id="AdminInterfaceScreenTemplate-copyButton" type="button" class="btn btn-success" onclick="ITSInstance.newITSScreenTemplateEditorController.copyCurrentTemplate();"><i class="fa fa-fw fa-copy"></i> Copy this template</button>&nbsp;
+    <button id="AdminInterfaceScreenTemplate-deleteButton" type="button" class="btn btn-success" onclick="ITSInstance.newITSScreenTemplateEditorController.deleteCurrentTemplateWarning();"><i class="fa fa-fw fa-trash"></i> Delete this template</button>&nbsp;
+    <br/>
+    <br/>
+    <button id="AdminInterfaceScreenTemplate-downloadButton" type="button" class="btn btn-success" onclick="ITSInstance.newITSScreenTemplateEditorController.downloadCurrentTemplate();"><i class="fa fa-fw fa-download"></i> Download template definition</button>&nbsp;
+    <button id="AdminInterfaceScreenTemplate-uploadButton" type="button" class="btn btn-success" onclick="if ('FileReader' in window) { document.getElementById('AdminInterfaceScreenTemplate-files').click(); } else { alert('Your browser does not support this function. Please upgrade your browser.'); }"><i class="fa fa-fw fa-upload"></i> Upload template definition</button>&nbsp;
+    <input type="file" onchange="ITSInstance.newITSScreenTemplateEditorController.uploadCurrentTemplate(event.target.files[0]);" style="visibility: hidden" id="AdminInterfaceScreenTemplate-files" accept=".itrscreentemplate"/>
+</div>

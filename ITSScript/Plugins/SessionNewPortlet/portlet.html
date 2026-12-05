@@ -1,0 +1,45 @@
+<!--
+ Copyright (C) 2018-2026 Quopt IT Services B.V.
+ SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Quopt-Commercial
+
+ This file is part of ITR (ITR-webclient). It is dual licensed. You may use it
+ under the terms of:
+   - the GNU Affero General Public License, version 3, as published by the
+     Free Software Foundation (see the LICENSE file), or
+   - a commercial licence agreement with Quopt IT Services B.V. (see LICENSING.md).
+
+ This program is distributed in the hope that it will be useful, but WITHOUT
+ ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for details.
+-->
+<div class="panel panel-default" id="AdminInterfaceInviteNewCandidateDiv">
+    <div class="panel-heading">
+        <h4><i class="fa fa-fw fa-2x fa-user"></i><span id="AdminInterfaceInviteNewCandidateHeading">Invite
+            new candidate</span></h4>
+    </div>
+    <div class="panel-body">
+        <p id="AdminInterfaceInviteNewCandidateExplanation">Invite a new candidate to take one or
+            more tests on the ITS. Fill in the e-mail address of the candidate below and press the
+            <b>Start inviting the candidate</b> link below. </p>
+        <label id="AdminInterfaceInviteNewCandidateUserName">E-mail address</label>
+        <input type="text" class="form-control form-control-sm"
+               id="AdminInterfaceInviteNewCandidateInputUsername" style="text-align: center" onkeyup="
+                if (event.keyCode === 13) {
+                    event.preventDefault();
+                    document.getElementById('AdminInterfaceInviteNewCandidateButton').click();
+                    }
+                "/>
+        <br/>
+        <button type="Button" class="btn btn-secondary btn-success tn-sm btn-block" id="AdminInterfaceInviteNewCandidateButton" onclick="
+                    if ($('#AdminInterfaceInviteNewCandidateInputUsername').val().trim() != '') {
+                        ITSInstance.newCandidateSessionController.createNewSession($('#AdminInterfaceInviteNewCandidateInputUsername').val());
+                        $('#AdminInterfaceInviteNewCandidateInputUsername').val('');
+                        ITSRedirectPath('NewSession&SessionType=0');
+                    } else {
+                        ITSInstance.UIController.showWarning('ITSInviteNewCandidatePortlet.NoLoginGiven', 'Please enter an email address or unique login id for your candidate.');
+                    }
+              ">Start
+            inviting the candidate</button>
+        <br/><br/>
+    </div>
+</div>
