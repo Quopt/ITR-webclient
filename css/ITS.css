@@ -1,0 +1,45 @@
+/* Copyright (C) 2018-2026 Quopt IT Services B.V.
+ * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Quopt-Commercial
+ *
+ * This file is part of ITR (ITR-webclient). It is dual licensed. You may use it
+ * under the terms of:
+ *   - the GNU Affero General Public License, version 3, as published by the
+ *     Free Software Foundation (see the LICENSE file), or
+ *   - a commercial licence agreement with Quopt IT Services B.V. (see LICENSING.md).
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for details.
+ */
+@import url(https://fonts.googleapis.com/css?family=Alegreya+Sans);
+@import url(https://fonts.googleapis.com/css?family=Roboto+Slab);
+@import url(https://fonts.googleapis.com/css?family=Lato);
+@import url(https://fonts.googleapis.com/css?family=Indie+Flower);
+@import url(https://fonts.googleapis.com/css?family=Pacifico);
+
+li.active {
+    background-color: lightskyblue;
+}
+
+/* fix for MCE full screen mode and bootstrap menu bar */
+div.mce-fullscreen {
+    z-index: 1050;
+}
+
+.p_compressed {
+    border : 0px;
+    margin : 0px;
+}
+
+.accelerated {
+    -webkit-transform: translateZ(0);
+    -moz-transform: translateZ(0);
+    -ms-transform: translateZ(0);
+    -o-transform: translateZ(0);
+    transform: translateZ(0);
+
+    -moz-transition: all 1s;
+    -webkit-transition: all 1s;
+    -o-transition: all 1s;
+    transition: all 1s ;
+}

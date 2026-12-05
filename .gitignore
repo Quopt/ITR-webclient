@@ -1,0 +1,13 @@
+# IDE settings and local history (workspace.xml contains local run URLs)
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and Python cache (http_serve_folder.py)
+*.log
+__pycache__/

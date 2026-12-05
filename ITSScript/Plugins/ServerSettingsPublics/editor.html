@@ -1,0 +1,76 @@
+<!--
+ Copyright (C) 2018-2026 Quopt IT Services B.V.
+ SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Quopt-Commercial
+
+ This file is part of ITR (ITR-webclient). It is dual licensed. You may use it
+ under the terms of:
+   - the GNU Affero General Public License, version 3, as published by the
+     Free Software Foundation (see the LICENSE file), or
+   - a commercial licence agreement with Quopt IT Services B.V. (see LICENSING.md).
+
+ This program is distributed in the hope that it will be useful, but WITHOUT
+ ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for details.
+-->
+<div class="row col-12">
+    <i class="fa fa-2x fa-arrow-circle-left" aria-hidden="true" onclick="window.history.back();"></i>&nbsp;
+    <h4 id="ServerSettingsPublicsInterfaceEditHeader">Install or update from open source repo</h4>
+    <br/><br/>
+</div>
+
+<div id="ServerSettingsPublicsTestScreenTemplate" class="needs-validation" novalidate class="row col-12">
+    <div class="bg-dark text-white well"><label id="ServerSettingsPublicsTestScreenTemplate-ActionsHeader">Test screen templates</label></div><br/>
+    <div id="ServerSettingsPublicsTestScreenTemplate-list" class="needs-validation" novalidate class="row col-12">
+    </div>
+    <button NoTranslate id="ServerSettingsPublicsTestScreenTemplate_all" type="button" class="btn btn-success"
+            onclick="ITSInstance.ServerSettingsPublicsController.installAllScreenTemplates();"><i
+            id="ServerSettingsPublicsTestScreenTemplate_SaveIcon" class="fa fa-fw fa-thumbs-up"></i>
+        <span id="ServerSettingsPublicsTestScreenTemplate_SaveButtonLabel">Install all test screen templates</span>
+    </button>&nbsp;
+</div>
+
+<div id="ServerSettingsPublicsTestTemplate" class="needs-validation" novalidate class="row col-12">
+    <div class="bg-dark text-white well"><label id="ServerSettingsPublicsTestTemplate-ActionsHeader">Test templates</label></div><br/>
+    <div id="ServerSettingsPublicsTestTemplate-list" class="needs-validation" novalidate class="row col-12">
+    </div>
+    <button NoTranslate id="ServerSettingsPublicsTestTemplate_all" type="button" class="btn btn-success"
+            onclick="ITSInstance.ServerSettingsPublicsController.installAllTestTemplates();"><i
+            id="ServerSettingsPublicsTestTemplate_SaveIcon" class="fa fa-fw fa-thumbs-up"></i>
+        <span id="ServerSettingsPublicsTestTemplate_SaveButtonLabel">Install all test templates</span>
+    </button>&nbsp;
+</div>
+
+<div id="ServerSettingsPublicsReportTemplate" class="needs-validation" novalidate class="row col-12">
+    <div class="bg-dark text-white well"><label id="ServerSettingsPublicsReportTemplate-ActionsHeader">Report templates</label></div><br/>
+    <div id="ServerSettingsPublicsReportTemplate-list" class="needs-validation" novalidate class="row col-12">
+    </div>
+    <button NoTranslate id="ServerSettingsPublicsReportTemplate_all" type="button" class="btn btn-success"
+            onclick="ITSInstance.ServerSettingsPublicsController.installAllReportTemplates();"><i
+            id="ServerSettingsPublicsReportTemplate_SaveIcon" class="fa fa-fw fa-thumbs-up"></i>
+        <span id="ServerSettingsPublicsReportTemplate_SaveButtonLabel">Install all report templates</span>
+    </button>&nbsp;
+</div>
+
+<div id="ServerSettingsLanguageTemplate" class="needs-validation" novalidate class="row col-12">
+    <div class="bg-dark text-white well"><label id="ServerSettingsLanguageTemplate-ActionsHeader">Translations</label></div><br/>
+    <div id="ServerSettingsLanguageTemplate-list" class="needs-validation" novalidate class="row col-12">
+    </div>
+    <button NoTranslate id="ServerSettingsLanguageTemplate_all" type="button" class="btn btn-success"
+            onclick="ITSInstance.ServerSettingsPublicsController.installAllTranslationTemplates();"><i
+            id="ServerSettingsLanguageTemplate_SaveIcon" class="fa fa-fw fa-thumbs-up"></i>
+        <span id="ServerSettingsLanguageTemplate_SaveButtonLabel">Install all translations</span>
+    </button>&nbsp;
+</div>
+
+<div id="ServerSettingsCode" class="needs-validation" novalidate class="row col-12">
+    <div class="bg-dark text-white well"><label id="ServerSettingsCode-ActionsHeader">Source codes</label></div><br/>
+    <div id="ServerSettingsCode-list" class="needs-validation" novalidate class="row col-12">
+    </div>
+    <label id="ServerSettingsCode-warning" >PLEASE NOTE : Updating the code may break your system. Use with care. Your system will be offline for a few minutes. </label>
+    <br/>
+    <button NoTranslate id="ServerSettingsCode_all" type="button" class="btn btn-warning"
+            onclick="ITSInstance.ServerSettingsPublicsController.installNewCode();"><i
+            id="ServerSettingsCode_SaveIcon" class="fa fa-fw fa-thumbs-up"></i>
+        <span id="ServerSettingsCode_SaveButtonLabel">Update all code from the github repositories</span>
+    </button>&nbsp;
+</div>

@@ -1,0 +1,30 @@
+<!--
+ Copyright (C) 2018-2026 Quopt IT Services B.V.
+ SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Quopt-Commercial
+
+ This file is part of ITR (ITR-webclient). It is dual licensed. You may use it
+ under the terms of:
+   - the GNU Affero General Public License, version 3, as published by the
+     Free Software Foundation (see the LICENSE file), or
+   - a commercial licence agreement with Quopt IT Services B.V. (see LICENSING.md).
+
+ This program is distributed in the hope that it will be useful, but WITHOUT
+ ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for details.
+-->
+<div class="row col-12">
+    <i class="fa fa-2x fa-arrow-circle-left" aria-hidden="true" onclick="window.history.back();"></i>&nbsp;
+    <h4 id="TranslationEditorInterfaceEditHeader">Edit translations</h4>
+    <br/><br/>
+</div>
+
+<div id="TranslationEditorList">
+</div>
+
+<div class="bg-dark text-white well row col-12"><label id="TranslationEditorButtonBar">Actions</label></div>
+<br/>
+<button id="TranslationEditor-downloadButton" type="button" class="btn btn-success" onclick="ITSInstance.TranslationEditorController.downloadCurrentTemplate();"><i class="fa fa-fw fa-download"></i> <span id="TranslationEditorDownloadLabel">Download translation file</span></button>&nbsp;
+<button id="TranslationEditor-uploadButton" type="button" class="btn btn-success" onclick="if ('FileReader' in window) { document.getElementById('TranslationEditor-files').click(); } else { alert('Your browser does not support this function. Please upgrade your browser.'); }"><i class="fa fa-fw fa-upload"></i> <span id="TranslationEditorUploadLabel">Upload translation file</span></button>&nbsp;
+<input type="file" onchange="ITSInstance.TranslationEditorController.uploadCurrentTemplate(event.target.files[0]);" style="visibility: hidden" id="TranslationEditor-files" accept=".itrlanguagetemplate"/>
+
+</div>

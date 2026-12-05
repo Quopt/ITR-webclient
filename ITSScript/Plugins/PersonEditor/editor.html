@@ -1,0 +1,128 @@
+<!--
+ Copyright (C) 2018-2026 Quopt IT Services B.V.
+ SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Quopt-Commercial
+
+ This file is part of ITR (ITR-webclient). It is dual licensed. You may use it
+ under the terms of:
+   - the GNU Affero General Public License, version 3, as published by the
+     Free Software Foundation (see the LICENSE file), or
+   - a commercial licence agreement with Quopt IT Services B.V. (see LICENSING.md).
+
+ This program is distributed in the hope that it will be useful, but WITHOUT
+ ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for details.
+-->
+<div class="row col-12">
+    <i class="fa fa-2x fa-arrow-circle-left" aria-hidden="true" onclick="window.history.back();"></i>&nbsp;
+    <h4 id="PersonInterfaceEditSessionEditHeader">Edit</h4>&nbsp;<h4 id="PersonInterfaceEditSessionEditHeaderEMail">
+    ...</h4>
+    <br/><br/>
+</div>
+
+<div class="bg-dark text-white well row col-12"><label id="PersonInterfaceEditSelectHeader">Person information</label>
+</div>
+
+
+<div class="col-sm-12">
+    <div class="form-group row col-sm-12">
+        <label for="PersonInterfaceEditSessionCandidateEMail"
+               id="PersonInterfaceEditSessionCandidateEMailLabel" class="col-sm-2 col-form-label">E-mail address / login</label>
+        <input class="form-control col-sm-2" type="text" data-field="EMail" placeholder="" novalidate
+               value="" id="PersonInterfaceEditSessionCandidateEMail">
+    </div>
+    <div class="form-group row col-sm-12">
+        <label for="PersonInterfaceEditSessionCandidateFirstName"
+               id="PersonInterfaceEditSessionCandidateFirstNameLabel" class="col-sm-2 col-form-label">First
+            name</label>
+        <input class="form-control col-sm-2" type="text" data-field="FirstName" placeholder="" novalidate
+               value="" id="PersonInterfaceEditSessionCandidateFirstName">
+        <label for="PersonInterfaceEditSessionCandidateInitials"
+               id="PersonInterfaceEditSessionCandidateInitialsLabel"
+               class="col-sm-2 col-form-label">Initials</label>
+        <input class="form-control col-sm-1" type="text" data-field="Initials" placeholder="" novalidate value=""
+               id="PersonInterfaceEditSessionCandidateInitials">
+        <label for="PersonInterfaceEditSessionCandidateLastName"
+               id="PersonInterfaceEditSessionCandidateLastNameLabel" class="col-sm-2 col-form-label">Last
+            name</label>
+        <input class="form-control col-sm-3" type="text" placeholder="" data-field="LastName" novalidate value=""
+               id="PersonInterfaceEditSessionCandidateLastName">
+    </div>
+    <div class="form-group row col-sm-12">
+        <label for="PersonInterfaceEditSessionCandidateBirthDate"
+               id="PersonInterfaceEditSessionCandidateBirthDateLabel"
+               class="col-sm-2 col-form-label">Birthdate</label>
+        <input class="form-control col-sm-2" type="text" placeholder="" value="" novalidate NoTranslate
+               data-field="BirthDate" name="datePicker"
+               id="PersonInterfaceEditSessionCandidateBirthDate">
+        <label for="PersonInterfaceEditSessionCandidateAge" id="PersonInterfaceEditSessionAgeLabel" class="col-sm-2 col-form-label">Age</label>
+        <input class="form-control col-sm-1" type="number" min="0" max="99" maxlength="2" data-field="Age" placeholder=""  novalidate value="" id="PersonInterfaceEditSessionAge">
+
+    </div>
+    <div class="form-group row col-sm-12">
+        <label for="PersonInterfaceEditSessionCandidateSexMale"
+               id="PersonInterfaceEditSessionCandidateSexLabel" class="col-sm-2 col-form-label">Sex</label>
+        <div class="form-check my-auto col-sm-2">
+            <label class="form-check-label">
+                <input class="form-check-input" type="radio" data-field-from-expression="Sex==1"
+                       data-field-to-free-expression="dataObject.Sex=(elm.checked?1:dataObject.Sex)"
+                       novalidate name="PersonInterfaceEditSessionCandidateSex"
+                       id="PersonInterfaceEditSessionCandidateSexMale" value="1">
+                <label id="PersonInterfaceEditSessionCandidateSexMaleLabel">Male</label>&nbsp;
+            </label>
+        </div>
+        <div class="form-check my-auto col-sm-2">
+            <label class="form-check-label">
+                <input class="form-check-input" type="radio" data-field-from-expression="Sex==2"
+                       data-field-to-free-expression="dataObject.Sex=(elm.checked?2:dataObject.Sex)"
+                       novalidate name="PersonInterfaceEditSessionCandidateSex"
+                       id="PersonInterfaceEditSessionCandidateSexFemale" value="2">
+                <label id="PersonInterfaceEditSessionCandidateSexFemaleLabel">Female</label>&nbsp;
+            </label>
+        </div>
+        <div class="form-check my-auto col-sm-2">
+            <label class="form-check-label">
+                <input class="form-check-input" type="radio" data-field-from-expression="Sex==3"
+                       data-field-to-free-expression="dataObject.Sex=(elm.checked?3:dataObject.Sex)"
+                       novalidate name="PersonInterfaceEditSessionCandidateSex"
+                       id="PersonInterfaceEditSessionCandidateSexUnknown" value="3" checked>
+                <label id="PersonInterfaceEditSessionCandidateSexUnknownLabel">Unknown or gender neutral</label>&nbsp;
+            </label>
+        </div>
+    </div>
+
+    <div class="col-lg-12">
+        <label for="PersonInterfaceSessionEditRemarks" id="PersonInterfaceSessionEditRemarksLabel">Remarks</label>
+        <textarea class="form-control" id="PersonInterfaceSessionEditRemarks" data-field="Remarks"
+                  rows="3"></textarea>
+    </div>
+</div>
+
+<div class="bg-dark text-white well row col-12"><label id="PersonInterfaceEditActionHeader">Actions</label></div>
+<div id="PersonInterfaceEditButtonBar" class="row col-12">
+    <div class="row col-12"></div>
+    <button NoTranslate id="PersonInterfaceEditButtonBar_Save" type="button" class="btn btn-success"
+            onclick="ITSInstance.PersonSessionController.save();"><i
+            id="PersonInterfaceEditButtonBar_SaveIcon" class="fa fa-fw fa-thumbs-up"></i>
+        <span id="PersonInterfaceEditButtonBar_SaveButtonLabel">Save person</span>
+    </button>&nbsp;
+    <button NoTranslate id="PersonInterfaceEditButtonBar_ViewPassword" type="button" class="btn btn-success"
+            onclick="ITSInstance.PersonSessionController.viewPassword();"><i
+            id="PersonInterfaceEditButtonBar_ViewPasswordIcon" class="fa fa-fw fa-eye"></i>
+        <span id="PersonInterfaceEditButtonBar_ViewPasswordButtonLabel">View password</span>
+    </button>&nbsp;
+    <button NoTranslate id="PersonInterfaceEditButtonBar_ResetPassword" type="button" class="btn btn-success"
+            onclick="ITSInstance.PersonSessionController.resetPassword();"><i
+            id="PersonInterfaceEditButtonBar_ResetPasswordIcon" class="fa fa-fw fa-key"></i>
+        <span id="PersonInterfaceEditButtonBar_ResetPasswordButtonLabel">Reset password</span>
+    </button>&nbsp;
+    <button NoTranslate id="PersonInterfaceEditButtonBar_ShowSessions" type="button" class="btn btn-success"
+            onclick="ITSInstance.PersonSessionController.showSessions();"><i
+            id="PersonInterfaceEditButtonBar_ShowSessionsIcon" class="fa fa-fw fa-book-reader"></i>
+        <span id="PersonInterfaceEditButtonBar_ShowSessionsButtonLabel">Show person sessions</span>
+    </button>&nbsp;
+    <button id="PersonInterfaceEditButtonBar_Delete" type="button" class="btn btn-warning"
+            onclick="ITSInstance.PersonSessionController.deleteCurrentPersonWarning();"><i
+            class="fa fa-fw fa-trash"></i> Delete this person
+    </button>&nbsp;
+
+</div>

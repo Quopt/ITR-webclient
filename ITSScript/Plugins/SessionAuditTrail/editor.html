@@ -1,0 +1,26 @@
+<!--
+ Copyright (C) 2018-2026 Quopt IT Services B.V.
+ SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Quopt-Commercial
+
+ This file is part of ITR (ITR-webclient). It is dual licensed. You may use it
+ under the terms of:
+   - the GNU Affero General Public License, version 3, as published by the
+     Free Software Foundation (see the LICENSE file), or
+   - a commercial licence agreement with Quopt IT Services B.V. (see LICENSING.md).
+
+ This program is distributed in the hope that it will be useful, but WITHOUT
+ ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for details.
+-->
+<div class="row col-12">
+    <i class="fa fa-2x fa-arrow-circle-left" aria-hidden="true" onclick="window.history.back();"></i>&nbsp;
+    <h4 id="SessionAuditTrailInterfaceEditHeader">View session audit trail</h4><h4 id="SessionAuditTrailObjectTypeHeader">View audit trail</h4>
+    <br/><br/>
+</div>
+
+<div class="row col-12" id="SessionAuditTrailList">
+</div>
+
+<button id="SessionAuditTrailFindMoreButton" type="button" class="btn btn-success"
+        onclick="ITSInstance.SessionAuditTrailController.findMore();"><i class="fa fa-fw fa-layer-group"></i> Show more information
+</button>

@@ -1,0 +1,59 @@
+<!--
+ Copyright (C) 2018-2026 Quopt IT Services B.V.
+ SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Quopt-Commercial
+
+ This file is part of ITR (ITR-webclient). It is dual licensed. You may use it
+ under the terms of:
+   - the GNU Affero General Public License, version 3, as published by the
+     Free Software Foundation (see the LICENSE file), or
+   - a commercial licence agreement with Quopt IT Services B.V. (see LICENSING.md).
+
+ This program is distributed in the hope that it will be useful, but WITHOUT
+ ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for details.
+-->
+<div class="row col-12">
+    <i class="fa fa-2x fa-arrow-circle-left" aria-hidden="true" onclick="window.history.back();"></i>&nbsp;
+    <h4 id="ServerLogsInterfaceEditHeader">View server logs</h4>
+    <br/><br/>
+</div>
+
+<div id="ServerLogsDiv" class="needs-validation" novalidate class="row col-12">
+
+    <div class="bg-dark text-white well"><label id="ServerLogsDiv-Settings">Log view settings</label></div>
+    <div>
+        <div class="form-check col-12">
+            <input class="form-check-input" type="radio" name="ServerLogs" id="ServerLogsDiv-Now" checked onchange="ITSInstance.ServerLogsController.loadLogs();">
+            <label class="form-check-label" for="ServerLogsDiv-Now" id="ServerLogsDiv-Now-label">
+                Current log file
+            </label>
+            <div class="col-12 form-group">
+                <input type="checkbox" class="form-check-input" id="ServerLogsDiv-AutoUpdate" onchange="ITSInstance.ServerLogsController.refreshLogs();">
+                <label class="form-check-label" id="ServerLogsDiv-AutoUpdate-label" for="ServerLogsDiv-AutoUpdate">Auto update</label>
+            </div>
+        </div>
+
+        <div class="form-check col-12">
+            <input class="form-check-input" type="radio" name="ServerLogs" id="ServerLogsDiv-Historic" value="Historic" onchange="ITSInstance.ServerLogsController.loadLogs();">
+            <label class="form-check-label" for="ServerLogsDiv-Historic" id="ServerLogsDiv-Historic-label">
+                Historic log file
+            </label>
+            <div class="col-12 form-group row">
+                <label for="ServerLogsDiv-HistoricCount" class="col-form-label col-3" id="ServerLogsDiv-HistoricCount-label">
+                    Log file counter
+                </label>
+                <div class="col-3">
+                  <input type="number" notranslate id="ServerLogsDiv-HistoricCount" name="quantity" class="form-control" min="1" max="2" value="1" onchange="ITSInstance.ServerLogsController.loadLogs();">
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <div class="bg-dark text-white well"><label id="ServerLogsDiv-ServerLogs">Logs</label></div>
+    <div>
+        <textarea id="ServerLogsDiv-LogText" class="md-textarea form-control form-control-xs" rows="30" readonly style="font-family: 'Courier New', Courier, monospace; font-size:8pt;"></textarea>
+    </div>
+
+</div>

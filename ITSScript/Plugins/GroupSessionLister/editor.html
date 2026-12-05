@@ -1,0 +1,40 @@
+<!--
+ Copyright (C) 2018-2026 Quopt IT Services B.V.
+ SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Quopt-Commercial
+
+ This file is part of ITR (ITR-webclient). It is dual licensed. You may use it
+ under the terms of:
+   - the GNU Affero General Public License, version 3, as published by the
+     Free Software Foundation (see the LICENSE file), or
+   - a commercial licence agreement with Quopt IT Services B.V. (see LICENSING.md).
+
+ This program is distributed in the hope that it will be useful, but WITHOUT
+ ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for details.
+-->
+<div class="row col-12">
+    <i class="fa fa-2x fa-arrow-circle-left" aria-hidden="true" onclick="window.history.back();"></i>&nbsp;
+    <h4 id="GroupSessionListerInterfaceEditSessionEditHeader">Session overview for group sessions that are</h4>
+    <h4 id="GroupSessionListerInterfaceEditSessionPublicHeader" style="display:none">Session overview for public sessions that are</h4>&nbsp;
+    <h4 notranslate id="GroupSessionListerInterfaceEditSessionEditHeaderStatus">...</h4>&nbsp;&nbsp;<i class="fa fa-2x fa-angle-double-down" onclick="$('html, body').animate({scrollTop: $('html, body').get(0).scrollHeight }, 2000); "></i>
+    <br/><br/>
+</div>
+
+<div class="row col-12">
+    <div id="GroupSessionListerTable" class="row col-12">
+    </div>
+    <div class="row align-items-center justify-content-center col-12" id="GroupSessionListerTableFindMore">
+        <button id="GroupSessionListerTableFindMoreButton" type="button" class="btn btn-success"
+                onclick="ITSInstance.GroupSessionListerController.findMore();"><i
+                class="fa fa-fw fa-layer-group"></i> Show more information
+        </button>
+        <button id="GroupSessionListerTableAddPublicButton" type="button" class="btn btn-success" style="display:none"
+                onclick="ITSInstance.GroupSessionListerController.addNewGroupSession();"><i
+                class="fa fa-fw fa-plus"></i> Add new public session
+        </button>
+        <button id="GroupSessionListerTableAddButton" type="button" class="btn btn-success"
+                onclick="ITSInstance.GroupSessionListerController.addNewGroupSession();"><i
+                class="fa fa-fw fa-plus"></i> Add new group session
+        </button>&nbsp;&nbsp;<i class="fa fa-2x fa-angle-double-up" onclick="$('html, body').animate({scrollTop: 0 }, 2000); "></i>
+    </div>
+</div>
