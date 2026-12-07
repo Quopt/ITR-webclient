@@ -1596,14 +1596,14 @@ ITSTest.prototype.scoreTest = function (session, sessionTest, candidate, results
         var tempScreen = {};
         if (typeof source == "undefined") {
             // locate the screen and try to find by screen name
-            tempScreen = this.screens.findScreenByID(rule.SourceScreenID);
-            if (typeof tempScreen != "undefined") source = r[tempScreen.Description];
+            tempScreen = this.findScreenByID(rule.SourceScreenID);
+            if (typeof tempScreen != "undefined") source = r[tempScreen.varName];
         }
         if (typeof source != "undefined") {
             // screen found now locate the question
             var questionSource = source["__" + rule.SourceQuestionID];
             if (typeof questionSource == "undefined") {
-                tempScreen = this.screens.findScreenByID(rule.SourceScreenID);
+                tempScreen = this.findScreenByID(rule.SourceScreenID);
                 var tempQuestion = tempScreen.findScreenComponentByID(rule.SourceQuestionID);
                 if (typeof tempQuestion != "undefined") questionSource = source[tempQuestion.varComponentName];
             }
