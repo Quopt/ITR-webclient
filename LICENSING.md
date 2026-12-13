@@ -56,7 +56,7 @@ This repository includes components from other authors. They keep their own lice
 |---|---|---|
 | TinyMCE | `js/tinymce/` | see the licence file in that folder |
 | Ace editor | `js/ace/` | BSD |
-| Font Awesome Free | `fontawesome/`, `css/FontAwesome.css` | icons CC BY 4.0, fonts SIL OFL 1.1, code MIT |
+| Font Awesome Free | `js/fontawesome/`, `css/FontAwesome.css` | icons CC BY 4.0, fonts SIL OFL 1.1, code MIT |
 | Bootstrap, Popper | `js/bootstrap/`, `js/popper/` | MIT |
 | jQuery | `js/jquery/` | MIT |
 | Datejs | `js/datejs/` | MIT |

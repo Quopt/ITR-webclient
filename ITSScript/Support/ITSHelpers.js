@@ -1606,7 +1606,7 @@ function Export2Doc(htmlToExport, filename = ''){
 
 // font awesome support
 function loadFontAwesomeJavascript() {
-    onDemandScript("fontawesome/js/all.js", function () {
+    onDemandScript("js/fontawesome/js/all.js", function () {
         window.FontAwesomeConfig.showMissingIcons = false;
     } );
 }
