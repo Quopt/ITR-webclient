@@ -184,7 +184,7 @@ ITSCandidateSession.prototype.createReportOverviewInZip = function (zip, prefixF
     openingTag += '<link href="' + libBase + 'fontawesome/css/all.css" rel="stylesheet">';
     openingTag += '<link href="' + libBase + 'js/fonts/fonts.css" rel="stylesheet" type="text/css">';
     openingTag += '<body><script src="' + libBase + 'fontawesome/js/all.js" data-auto-replace-svg="nest"></script>';
-    openingTag += '<script src="' + libBase + 'js/jquery/jquery-3.2.1.js"></script>\n' +
+    openingTag += '<script src="' + libBase + 'js/jquery/jquery.js"></script>\n' +
         '<script src="' + libBase + 'js/popper/popper.min.js"></script>\n' +
         '<script src="' + libBase + 'js/bootstrap/bootstrap.min.js"></script>';
     var closingTag = '</body>'+
