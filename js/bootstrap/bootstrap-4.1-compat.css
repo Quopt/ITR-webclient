@@ -23,9 +23,10 @@ a:not([href]):not([tabindex]):focus { outline: 0; }
 a[tabindex]:not([href]):not([class]) { color: #007bff; text-decoration: none; }
 a[tabindex]:not([href]):not([class]):hover { color: #0056b3; text-decoration: underline; }
 
-/* Tables take the text colour of their surroundings (readable in dark mode), as in 4.1.1.
-   Bootstrap 4.6 gives them a fixed dark colour. */
+/* Tables, and table rows under the mouse, take the text colour of their surroundings (readable in dark
+   mode), as in 4.1.1. Bootstrap 4.6 gives them a fixed dark colour. */
 .table { max-width: 100%; color: inherit; background-color: transparent; }
+.table-hover tbody tr:hover { color: inherit; }
 
 /* Tabs: the 1px overlap that hides the line under a tab sits on the tab item, as in 4.1.1. */
 .nav-tabs .nav-item { margin-bottom: -1px; }

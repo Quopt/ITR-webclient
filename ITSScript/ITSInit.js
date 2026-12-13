@@ -618,14 +618,16 @@ function ITSTranslateInterface() {
 }
 
 function moveFooterToRightPosition() {
-    if ($(document).height() > $(window).height()) {
-        if ( ($('#NavBarsFooter').position().top + $('#NavBarsFooter').height() + 1) < $(document).height()) {
-            $('#NavBarsFooter').css({'position': 'relative'})
-            $('#NavBarsFooter').css({'top': $(document).height()})
-        }
+    // The footer goes right below the content, or to the bottom of the window when the content is shorter.
+    // The page height is measured with the footer at the top (out of the way), so the footer's previous
+    // position no longer counts as content and the page no longer keeps growing.
+    var footer = $('#NavBarsFooter');
+    footer.css({'position': 'absolute', 'top': '0px', 'bottom': ''});
+    var contentHeight = $(document).height();
+    if (contentHeight > $(window).height()) {
+        footer.css({'top': contentHeight + 'px'});
     } else {
-        $('#NavBarsFooter').css({'position': 'absolute'})
-        $('#NavBarsFooter').css({'bottom': '0px'})
+        footer.css({'top': '', 'bottom': '0px'});
     }
 };
 
