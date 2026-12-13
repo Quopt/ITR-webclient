@@ -11,8 +11,8 @@
  * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
  * FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for details.
  */
-@import url(https://fonts.googleapis.com/css?family=Alegreya Sans);
-@import url(https://fonts.googleapis.com/css?family=Roboto Slab);
+/* fonts from the own server instead of Google Fonts (CHG-002) */
+@import url(../js/fonts/fonts.css);
 /* Alegreya Sans replaced with Alegreya Sans and spacing fixed */
 
 /*
