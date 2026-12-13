@@ -785,6 +785,9 @@ if (!ITSInstance) {
     ITSInstance.MessageBus.subscribe("CurrentCompany.Refreshed", ITSInstance.translator.postNewTranslationsNoPars.bind(ITSInstance.translator) );
     // update the copyright message if logged in
     ITSInstance.MessageBus.subscribe("CurrentCompany.Refreshed", getCopyrightMessage);
+    // CHG-008: show or hide the person fields when the organisation settings are (re)loaded
+    ITSInstance.MessageBus.subscribe("CurrentCompany.Loaded", showOrHidePersonalData);
+    ITSInstance.MessageBus.subscribe("CurrentCompany.Refreshed", showOrHidePersonalData);
     // update the amount of active sessions
     ITSInstance.MessageBus.subscribe("CurrentCompany.Refreshed", getActiveSessions);
     // refresh the consultant list
