@@ -641,7 +641,7 @@ ITSTestTemplateEditor.prototype.setCurrentScreenIndex = function (screenNum, tes
         $('#AdminInterfaceTestTemplateEditorScreenContentsHeader').empty();
         $('#AdminInterfaceTestTemplateEditorScreenContentsHeaderPreview').empty();
         $('#AdminInterfaceTestTemplateEditorScreenVarNamePreview').empty();
-        setTimeout( tinyMCE.get("AdminInterfaceTestTemplateEditorScreenExplanation").setContent.bind(this,this.currentScreen.remarks), 500);
+        setTimeout( hugerte.get("AdminInterfaceTestTemplateEditorScreenExplanation").setContent.bind(this,this.currentScreen.remarks), 500);
         $('#AdminInterfaceTestTemplateEditor-uselayoutfromprevious').prop('checked', this.currentScreen.UseLayoutsFromPreviousScreen );
         var newScreenComponent = "";
         var template = {};
@@ -1225,7 +1225,7 @@ ITSTestTemplateEditor.prototype.changeScreenComponentShow = function (nr, value)
 ITSTestTemplateEditor.prototype.fillScoringTab = function () {
     $('#AdminInterfaceTestTemplateEditorScaleDiv :input').attr('disabled', this.currentTest.scales.length == 0);
     $('#AdminInterfaceTestTemplateEditor-ScaleSelect').attr('disabled', this.currentTest.scales.length == 0);
-    tinymce.get('AdminInterfaceTestTemplateEditorScaleExplanation').getBody().setAttribute('contenteditable', this.currentTest.scales.length > 0);
+    hugerte.get('AdminInterfaceTestTemplateEditorScaleExplanation').getBody().setAttribute('contenteditable', this.currentTest.scales.length > 0);
 
     if (this.currentTest.scales.length > 0) {
         if (this.currentScale == null) {
@@ -1408,7 +1408,7 @@ ITSTestTemplateEditor.prototype.removeScaleScore = function (nr) {
 ITSTestTemplateEditor.prototype.fillNormsTab = function () {
     $('#AdminInterfaceTestTemplateEditorNormDiv :input').attr('disabled', this.currentTest.norms.length == 0);
     $('#AdminInterfaceTestTemplateEditor-NormSelect').attr('disabled', this.currentTest.norms.length == 0);
-    tinymce.get('AdminInterfaceTestTemplateEditorNormExplanation').getBody().setAttribute('contenteditable', this.currentTest.norms.length > 0);
+    hugerte.get('AdminInterfaceTestTemplateEditorNormExplanation').getBody().setAttribute('contenteditable', this.currentTest.norms.length > 0);
 
     if (this.currentTest.norms.length > 0) {
         if (this.currentNormIndex < 0) {

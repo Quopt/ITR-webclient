@@ -881,7 +881,7 @@ ITSScreenTemplateVariable.prototype.generate_variable_for_test_editor = function
                 '<textarea-htmledit NoTranslate class="form-control" rows="1" onchange="' + on_change_function + '" onkeyup="' + on_change_function + '" placeholder="screen template default value" id="' + traceID + '">' +
                 '</textarea-htmledit></div></div>';
             $('#' + div_to_add_to).append(select);
-            tinymce.remove('textarea-htmledit');
+            hugerte.remove('textarea-htmledit');
             break;
         case "L" :
             select = '<div NoTranslate class="row col-12 mr-0 ml-1 px-0 '+bgcolor+'">' +
@@ -1189,7 +1189,7 @@ ITSScreenTemplateVariable.prototype.get_variable_value_for_test_editor = functio
             return $('#' + traceID).val();
             break;
         case "H" :
-            tinymce.triggerSave();
+            hugerte.triggerSave();
             return $('#' + traceID).val();
             break;
         case "L" :

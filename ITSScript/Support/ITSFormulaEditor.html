@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<!--
+/* Copyright (C) 2018-2026 Quopt IT Services B.V.
+ * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Quopt-Commercial
+ *
+ * This file is part of ITR (ITR-webclient). It is dual licensed. You may use it
+ * under the terms of:
+ *   - the GNU Affero General Public License, version 3, as published by the
+ *     Free Software Foundation (see the LICENSE file), or
+ *   - a commercial licence agreement with Quopt IT Services B.V. (see LICENSING.md).
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for details.
+ */
+-->
+<!-- Formula editor page for the HugeRTE plugin "itrformula" (ITSFormulaPlugin.js, CHG-002).
+     It runs in its own iframe so that MathLive and MathJax are not affected by the changes the web client
+     makes to built-in objects (Datejs makes Date.now() return a Date, which breaks MathLive).
+     Everything is loaded from the own server. -->
+<html>
+<head>
+    <meta charset="utf-8">
+    <style>
+        html, body { margin: 0; padding: 0; background: transparent; }
+        math-field { display: block; width: 100%; box-sizing: border-box; min-height: 3em; font-size: 1.6em; border: 1px solid #cccccc; border-radius: 3px; }
+    </style>
+    <script>
+        window.MathJax = {
+            loader: { load: [], paths: { mathjax: new URL('../../js/mathjax', location.href).href, fonts: new URL('../../js/mathjax/fonts', location.href).href } },
+            startup: { typeset: false },
+            options: { enableMenu: false, enableEnrichment: false, enableSpeech: false, enableBraille: false, enableExplorer: false, enableComplexity: false },
+            svg: { fontCache: 'none' }
+        };
+    </script>
+    <script src="../../js/mathlive/mathlive.min.js"></script>
+    <script src="../../js/mathjax/mml-svg.js"></script>
+</head>
+<body>
+<math-field id="field" math-virtual-keyboard-policy="sandboxed"></math-field>
+<script>
+    MathfieldElement.fontsDirectory = new URL('../../js/mathlive/fonts', location.href).href;
+    MathfieldElement.soundsDirectory = null;
+
+    // The virtual keyboard is shown inside this page ("sandboxed"); the iframe grows to fit it.
+    function fitFrame() {
+        if (!window.frameElement) return;
+        var keyboard = window.mathVirtualKeyboard;
+        var keyboardHeight = keyboard && keyboard.visible ? keyboard.boundingRect.height : 0;
+        window.frameElement.style.height = Math.ceil(document.getElementById('field').getBoundingClientRect().height + keyboardHeight + 30) + 'px';
+    }
+    window.mathVirtualKeyboard.addEventListener('geometrychange', fitFrame);
+    window.addEventListener('load', fitFrame);
+
+    function toBase64(text) {
+        return btoa(unescape(encodeURIComponent(text)));
+    }
+
+    // MathML -> SVG. The synchronous MathJax call is used: when it needs a font file that is not loaded yet it
+    // throws an error with a retry promise; wait for that and try again (MathJax 4.1 mathml2svgPromise did
+    // not resolve in our tests).
+    function mathmlToSvg(mathml, options) {
+        return new Promise(function (resolve, reject) {
+            (function attempt(count) {
+                try {
+                    resolve(MathJax.mathml2svg(mathml, options));
+                } catch (error) {
+                    if (error && error.retry && count < 20) {
+                        error.retry.then(function () { attempt(count + 1); }, reject);
+                    } else {
+                        reject(error);
+                    }
+                }
+            })(0);
+        });
+    }
+
+    // MathML -> PNG data URL, drawn at twice the size for sharpness
+    function mathmlToPng(mathml) {
+        var exSize = 8, scale = 2;
+        return mathmlToSvg(mathml, { em: 16, ex: exSize, display: false }).then(function (node) {
+            var svg = node.querySelector('svg');
+            var width = Math.ceil(parseFloat(svg.getAttribute('width')) * exSize);
+            var height = Math.ceil(parseFloat(svg.getAttribute('height')) * exSize);
+            svg.setAttribute('width', width * scale);
+            svg.setAttribute('height', height * scale);
+            svg.setAttribute('style', 'color: #000000;');
+            svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+            var svgText = new XMLSerializer().serializeToString(svg);
+            return new Promise(function (resolve, reject) {
+                var image = new Image();
+                image.onload = function () {
+                    var canvas = document.createElement('canvas');
+                    canvas.width = width * scale;
+                    canvas.height = height * scale;
+                    canvas.getContext('2d').drawImage(image, 0, 0);
+                    resolve({ src: canvas.toDataURL('image/png'), width: width, height: height });
+                };
+                image.onerror = function () { reject(new Error('The formula could not be drawn')); };
+                image.src = 'data:image/svg+xml;base64,' + toBase64(svgText);
+            });
+        });
+    }
+
+    // Used by ITSFormulaPlugin.js
+    window.itrFormula = {
+        ready: MathJax.startup.promise,
+        setLatex: function (latex) {
+            var field = document.getElementById('field');
+            field.value = latex || '';
+            field.focus();
+        },
+        // resolves to null for an empty formula, else { latex, mathml, mathmlBase64, src, width, height }
+        getFormula: function () {
+            var field = document.getElementById('field');
+            var latex = field.value;
+            if (latex.trim() == '') return Promise.resolve(null);
+            var mathml = field.getValue('math-ml');
+            if (mathml.indexOf('<math') != 0) { mathml = '<math>' + mathml + '</math>'; }
+            return mathmlToPng(mathml).then(function (png) {
+                return { latex: latex, mathml: mathml, mathmlBase64: toBase64(mathml), src: png.src, width: png.width, height: png.height };
+            });
+        }
+    };
+</script>
+</body>
+</html>

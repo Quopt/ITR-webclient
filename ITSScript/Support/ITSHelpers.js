@@ -493,7 +493,7 @@ function DataBinderTo(parentObjectName, dataObject) {
                 }
 
                 if (elm.tagName.toLowerCase() == 'textarea-htmledit') {
-                    eval('tinyMCE.get("'+elm.id+'").setContent('+ dfield + dfieldexpr +')');
+                    eval('hugerte.get("'+elm.id+'").setContent('+ dfield + dfieldexpr +')');
                     attrToBind = '';
                 }
 
@@ -568,7 +568,7 @@ function DataBinderFrom(parentObjectName, dataObject) {
                 }
 
                 if (elm.tagName.toLowerCase() == 'textarea-htmledit') {
-                    eval(dfieldexpr + '= tinyMCE.get("'+elm.id+'").getContent().toString()');
+                    eval(dfieldexpr + '= hugerte.get("'+elm.id+'").getContent().toString()');
                     attrToBind = '';
                 }
 

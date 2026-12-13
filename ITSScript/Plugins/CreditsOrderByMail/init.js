@@ -85,7 +85,7 @@
         newMail.CC = $('#CreditsOrderByMailMailCc').val();
         var mailSubject = ITSInstance.translator.getTranslatedString( 'ITSCreditsOrderByMailEditor', 'CreditMailSubject', "Order for {0}.000 credit units");
         newMail.Subject = format( mailSubject ,[$('#CreditsOrderByMailAmount').val()]);
-        newMail.Body = tinyMCE.get("CreditsOrderByMailMailBody").getContent().toString();
+        newMail.Body = hugerte.get("CreditsOrderByMailMailBody").getContent().toString();
 
         var mailBody = ITSInstance.translator.getTranslatedString( 'ITSCreditsOrderByMailEditor', 'CreditMailBody', "Order for {0}.000 credit units, ordered by {1} for organisation {2} with id {3}.");
         newMail.Body = newMail.Body + "\n " +

@@ -670,13 +670,13 @@
             ITSInstance.translator.translateLargeStringWithPlaceholders(
                 function (newText) {
                     ITSInstance.UIController.showInterfaceAsWaitingOff();
-                    tinyMCE.get("ReportTemplateInterfaceEdit_ReportWriter").setContent(newText);
+                    hugerte.get("ReportTemplateInterfaceEdit_ReportWriter").setContent(newText);
                 }.bind(this),
                 function () {
                     ITSInstance.UIController.showInterfaceAsWaitingOff();
                     ITSInstance.UIController.showError("ITSReportTemplateEditor.TranslationFailed", "The report could not be translated at this moment.");
                     },
-                tinyMCE.get("ReportTemplateInterfaceEdit_ReportWriter").getContent().toString(),
+                hugerte.get("ReportTemplateInterfaceEdit_ReportWriter").getContent().toString(),
                 this.translate_source_language , this.translate_target_language);
         };
 

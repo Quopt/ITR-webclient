@@ -163,7 +163,7 @@
                         reportText = storedReport.ReportText;
                     } else {
                         storedReport.loadDetail(function (newContent) {
-                            tinyMCE.get("SessionViewReportsReportContent").setContent( newContent );
+                            hugerte.get("SessionViewReportsReportContent").setContent( newContent );
                         }.bind(this), function () {});
                         return;
                     }
@@ -171,7 +171,7 @@
                     $('#SessionViewReportsReportOriginalCheck').show();
                     reportText = repToGen.generateTestReport(this.currentSession, this.currentSessionTest, false);
                 }
-                tinyMCE.get("SessionViewReportsReportContent").setContent( reportText );
+                hugerte.get("SessionViewReportsReportContent").setContent( reportText );
             }
         }
     };
@@ -179,10 +179,10 @@
     ITSSessionViewReportsEditor.prototype.saveReport = function () {
         var storedReport = this.currentSession.generatedReports.findFirst(this.currentReport.ID);
         if (typeof storedReport != "undefined" ) {
-            storedReport.ReportText = tinyMCE.get("SessionViewReportsReportContent").getContent();
+            storedReport.ReportText = hugerte.get("SessionViewReportsReportContent").getContent();
             storedReport.saveToServer(function () {}, function () {});
         } else {
-            this.currentSession.generatedReports.newReport(this.currentReport.ID, this.currentReport.Description, tinyMCE.get("SessionViewReportsReportContent").getContent());
+            this.currentSession.generatedReports.newReport(this.currentReport.ID, this.currentReport.Description, hugerte.get("SessionViewReportsReportContent").getContent());
             storedReport = this.currentSession.generatedReports.findFirst(this.currentReport.ID);
             storedReport.saveToServer(function () {}, function () {});
         };
@@ -196,14 +196,14 @@
     };
 
     ITSSessionViewReportsEditor.prototype.downloadReportAsDoc = function () {
-        tinyMCE.triggerSave();
-        Export2Doc(tinyMCE.get("SessionViewReportsReportContent").getContent(), this.currentReport.Description );
+        hugerte.triggerSave();
+        Export2Doc(hugerte.get("SessionViewReportsReportContent").getContent(), this.currentReport.Description );
     };
 
 
     ITSSessionViewReportsEditor.prototype.showOriginalReport = function () {
         reportText = this.currentReport.generateTestReport(this.currentSession, this.currentSessionTest, false);
-        tinyMCE.get("SessionViewReportsReportContent").setContent( reportText );
+        hugerte.get("SessionViewReportsReportContent").setContent( reportText );
         $('#SessionViewReportsReportModifiedCheck').hide();
         $('#SessionViewReportsReportOriginalCheck').show();
     };

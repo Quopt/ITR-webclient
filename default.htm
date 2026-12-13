@@ -1389,8 +1389,12 @@
 <script src="InitServerVars.js" type="text/javascript"></script>
 <script src="InitVars.js" type="text/javascript"></script>
 
-<!-- and last but not least the initialisation of the tinymce editor-->
-<script src='js/tinymce/tinymce.min.js'></script>
+<!-- and last but not least the initialisation of the html editor (HugeRTE, CHG-002; replaces TinyMCE 4) -->
+<script src='js/hugerte/hugerte.min.js'></script>
+<script>
+    // alias: stored scripts in content (for example the essay screen template) call tinyMCE.get(...)
+    window.tinymce = window.tinyMCE = hugerte;
+</script>
 <!-- color js -->
 <script src="js/coloris/coloris.js"></script>
 <script src="ITSScript/Support/ITSColorPicker.js"></script>
@@ -1408,7 +1412,7 @@
         var focussable = Array.prototype.filter.call(document.querySelectorAll(focussableElements),
             function (element) {
                 //check for visibility while always include the current activeElement
-                return (element.className != "" && element.className.indexOf("mce") < 0) || (element.tabIndex > 0);
+                return (element.className != "" && element.className.indexOf("mce") < 0 && element.className.indexOf("tox") < 0) || (element.tabIndex > 0);
             });
         //console.log(focussable);
         var index = focussable.indexOf($('#'+currentElement)[0]);
@@ -1423,19 +1427,30 @@
     }
     function init_html_editor(specificId) {
         if (!specificId) { specificId = "textarea-htmledit"; }
-        tinymce.init({
+        hugerte.init({
             selector: specificId,
-            theme: 'modern',
-            plugins: 'print searchreplace autolink lineheight directionality visualblocks visualchars fullscreen image link media code codesample table charmap hr pagebreak nonbreaking anchor toc insertdatetime advlist lists textcolor wordcount imagetools  contextmenu colorpicker textpattern help',
-            toolbar1: 'formatselect | undo redo | bold italic strikethrough forecolor backcolor fontselect fontsizeselect | link | alignleft aligncenter alignright alignjustify lineheightselect | numlist bullist outdent indent  | removeformat',
+            // print, hr, textcolor, colorpicker, contextmenu, textpattern, paste and line height are part of the HugeRTE core
+            plugins: 'searchreplace autolink directionality visualblocks visualchars fullscreen image link media code codesample table charmap pagebreak nonbreaking anchor insertdatetime advlist lists wordcount help',
+            external_plugins: { 'itrformula': new URL('ITSScript/Support/ITSFormulaPlugin.js', document.baseURI).href },
+            // all toolbar buttons visible, wrapped over several lines, as in TinyMCE 4
+            toolbar_mode: 'wrap',
+            toolbar: 'blocks | undo redo | bold italic strikethrough forecolor backcolor fontfamily fontsize | link | alignleft aligncenter alignright alignjustify lineheight | numlist bullist outdent indent | removeformat | itrformula',
+            // TinyMCE 4 wrote XHTML (<br />); keep that so stored texts do not change when they are opened
+            element_format: 'xhtml',
+            // TinyMCE 4 kept iframes, embeds and the attributes allowed below as they were; HugeRTE would sandbox
+            // iframes (breaks for example the map in the demonstration test), convert embeds and strip event
+            // attributes such as onmouseover on <i>. Kept as before (CHG-002).
+            sandbox_iframes: false,
+            convert_unsafe_embeds: false,
+            xss_sanitization: false,
             //tabfocus_elements: ':prev,:next',
             image_advtab: true,
             images_dataimg_filter: function(img) {
                 return img.hasAttribute('internal-blob');
             },
             paste_data_images : true,
-            fontsize_formats: "6pt 8pt 9pt 10pt 11pt 12pt 13pt 14pt 18pt 24pt 36pt",
-            lineheight_formats: "4pt 5pt 6pt 7pt 8pt 9pt 10pt 11pt 12pt 14pt 16pt 18pt 20pt 22pt 24pt 26pt 36pt",
+            font_size_formats: "6pt 8pt 9pt 10pt 11pt 12pt 13pt 14pt 18pt 24pt 36pt",
+            line_height_formats: "4pt 5pt 6pt 7pt 8pt 9pt 10pt 11pt 12pt 14pt 16pt 18pt 20pt 22pt 24pt 26pt 36pt",
             forced_root_block_attrs: {
                 'class': 'p_compressed'
             },
@@ -1450,7 +1465,7 @@
 //                'css/TinyMCE.css'
 //                '//www.tinymce.com/css/codepen.min.css'
             ],
-            font_formats: 'Arial Black=arial black,avant garde;Arial=arial,avant garde;Times New Roman=times new roman,times;Lato=Lato;Roboto slab=Roboto Slab;Alegreya Sans=Alegreya Sans;Indie Flower=indie flower, cursive;Pacifico=Pacifico;',
+            font_family_list: 'Arial Black=arial black,avant garde;Arial=arial,avant garde;Times New Roman=times new roman,times;Lato=Lato;Roboto slab=Roboto Slab;Alegreya Sans=Alegreya Sans;Indie Flower=indie flower, cursive;Pacifico=Pacifico;',
             // cascade onkeyup event to embedded element
             init_instance_callback: function (editor) {
                 editor.on('KeyDown', function (e) {
@@ -1505,10 +1520,10 @@
     }
     function reset_html_editor(specificId) {
         if (!specificId) { specificId = "textarea-htmledit"; }
-        if (typeof tinymce != 'undefined') {
+        if (typeof hugerte != 'undefined') {
             console.log('reset html editor');
-            tinymce.execCommand('mceFocus', true, specificId);
-            tinymce.execCommand('mceRemoveEditor', true, specificId);
+            hugerte.execCommand('mceFocus', true, specificId);
+            hugerte.execCommand('mceRemoveEditor', true, specificId);
         }
     }
     function flatpickrDateUpdate(something, dateString, flatpickrObject, somethingmore) {

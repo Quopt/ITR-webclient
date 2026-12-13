@@ -287,11 +287,11 @@
             }
 
             // disable the editor (it will only be an example) for the group session editor
-            //tinyMCE.get("SessionMailerInterfaceSessionEditMailBody").getBody().setAttribute('contenteditable', true);
+            //hugerte.get("SessionMailerInterfaceSessionEditMailBody").getBody().setAttribute('contenteditable', true);
             $('#SessionMailerInterfaceSessionEditMailToDiv').show();
             //$('#SessionMailerInterfaceSessionEditMailSubject').removeAttr('readonly');
             if (this.GroupSessionID != "") {
-                //tinyMCE.get("SessionMailerInterfaceSessionEditMailBody").getBody().setAttribute('contenteditable', false);
+                //hugerte.get("SessionMailerInterfaceSessionEditMailBody").getBody().setAttribute('contenteditable', false);
                 $('#SessionMailerInterfaceSessionEditMailToDiv').hide();
                 //$('#SessionMailerInterfaceSessionEditMailSubject').attr('readonly','readonly');
             }
@@ -412,10 +412,10 @@
 
         if (this.GroupSessionID == "") { // no live view for group sessions
             $('#SessionMailerInterfaceSessionEditMailSubject').val(envSubstitute(this.templateList[selectedIndex].subject, this, false));
-            tinyMCE.get("SessionMailerInterfaceSessionEditMailBody").setContent(envSubstitute(this.templateList[selectedIndex].body, this, false));
+            hugerte.get("SessionMailerInterfaceSessionEditMailBody").setContent(envSubstitute(this.templateList[selectedIndex].body, this, false));
         } else {
             $('#SessionMailerInterfaceSessionEditMailSubject').val(this.templateList[selectedIndex].subject);
-            tinyMCE.get("SessionMailerInterfaceSessionEditMailBody").setContent(this.templateList[selectedIndex].body);
+            hugerte.get("SessionMailerInterfaceSessionEditMailBody").setContent(this.templateList[selectedIndex].body);
         }
 
         if (selectedIndex >= 0) this.selectedTemplateIndex = selectedIndex;
@@ -442,7 +442,7 @@
                 newMail.BCC = ITSInstance.users.currentUser.Email;
             }
             newMail.Subject = $('#SessionMailerInterfaceSessionEditMailSubject').val();
-            newMail.Body = tinyMCE.get("SessionMailerInterfaceSessionEditMailBody").getContent().toString();
+            newMail.Body = hugerte.get("SessionMailerInterfaceSessionEditMailBody").getContent().toString();
 
             this.mailsToSend = 1;
             newMail.sendMail(this.mailOK.bind(this), this.mailFailed.bind(this), getUrlParameterValue('SessionID'));
@@ -456,7 +456,7 @@
         ITSInstance.UIController.showInterfaceAsWaitingOn();
         // copy the text into the array for sending
         this.templateList[this.selectedTemplateIndex].subject = $('#SessionMailerInterfaceSessionEditMailSubject').val();
-        this.templateList[this.selectedTemplateIndex].body = tinyMCE.get("SessionMailerInterfaceSessionEditMailBody").getContent().toString();
+        this.templateList[this.selectedTemplateIndex].body = hugerte.get("SessionMailerInterfaceSessionEditMailBody").getContent().toString();
         this.currentSession.loadRelatedGroupMembers(this.getPasswordsForCandidatesOverviewStageLoad.bind(this), this.groupMemberLoadingFailed.bind(this));
     };
     ITSSessionMailerEditor.prototype.groupMemberLoadingFailed = function () {
