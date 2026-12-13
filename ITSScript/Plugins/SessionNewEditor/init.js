@@ -424,8 +424,14 @@ ITSInviteNewCandidateEditor.prototype.saveNewSession = function ( onSuccessCallb
             $('#AdminInterfaceSessionNewSession-saveIcon')[0].outerHTML = "<i id='AdminInterfaceSessionNewSession-saveIcon' class='fa fa-fw fa-thumbs-up'</i>";
             $('#AdminInterfaceSessionNewSessionDeleteButton').show();
             if (this.saveNewSessionCallback) this.saveNewSessionCallback();
-        }.bind(this), function (errorText) {
+        }.bind(this), function (errorText, xhr) {
             $('#AdminInterfaceSessionNewSession-saveIcon')[0].outerHTML = "<i id='AdminInterfaceSessionNewSession-saveIcon' class='fa fa-fw fa-thumbs-up'></i>";
+            // CHG-001: the server refuses a new session with 429 when the maximum number of open sessions is reached
+            if (xhr && xhr.status == 429) {
+                var maxText = (String(xhr.responseText).match(/\((\d+)\)/) || ["", ""])[1];
+                ITSInstance.UIController.showError("ITSSessionEditor.MaxOpenSessionsReached", "Maximum number of open sessions reached. Finish or archive sessions first.", maxText ? " (" + maxText + ")" : "");
+                return;
+            }
             ITSInstance.UIController.showDialog("ITSSessionNewEditorSaveError", "Session cannot be saved", "The session could not be saved. Please try again." , [{btnCaption: "OK"}], [errorText]);
         }, true);
     } else {

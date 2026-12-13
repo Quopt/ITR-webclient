@@ -451,17 +451,22 @@ ITSPublicSessionEditor.prototype.saveCurrentSession = function ( onSuccessCallba
         ITSInstance.UIController.showInterfaceAsWaitingOn();
         this.currentSession.saveToServerIncludingTestsAndPerson(function () {
             this.saveSessionsDone();
-        }.bind(this), function (errorText) {
-            this.saveSessionsError();
-        }, true);
+        }.bind(this), function (errorText, xhr) {
+            this.saveSessionsError(errorText, xhr);
+        }.bind(this), true);
     } else {
         ITSInstance.UIController.showWarning('PublicSessionEditor.SessionValidationFailed', 'The session could not be saved because information is missing', ValidationMessage);
     }
 };
 
-ITSPublicSessionEditor.prototype.saveSessionsError = function () {
+ITSPublicSessionEditor.prototype.saveSessionsError = function (errorText, xhr) {
     $('#AdminInterfacePublicSession-saveIcon')[0].outerHTML = "<i id='AdminInterfacePublicSession-saveIcon' class='fa fa-fw fa-thumbs-up'></i>";
     ITSInstance.UIController.showInterfaceAsWaitingOff();
+    // CHG-001: the server refuses a new public session with 403 when the organisation has no right to public sessions
+    if (xhr && xhr.status == 403) {
+        ITSInstance.UIController.showError("ITSPublicSessionEditor.PublicSessionsNotAllowed", "Public sessions are not available for your organisation. Please contact your ITR supplier.");
+        return;
+    }
     ITSInstance.UIController.showError("ITSPublicSessionEditorSaveError", "The session could not be saved. Please try again.");
 };
 

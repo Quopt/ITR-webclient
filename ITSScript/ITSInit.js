@@ -404,14 +404,19 @@ ITSSession.prototype.GenericAjaxUpdateProcessQueue = function () {
                     this.genericJSONUpdateQueue.splice(0,1);
                     this.GenericAjaxUpdateProcessQueue();
                 }.bind(this),
-                function (xhr, ajaxOptions, thrownError) {
+                function (thrownError, xhr, ajaxOptions) {
+                    // genericAjaxUpdateRunner calls OnError(thrownError, xhr, ajaxOptions). The parameters were named in the
+                    // order (xhr, ajaxOptions, thrownError), so the 429 check read the status of the error text and never retried.
+                    // Only the rate limiter's answer is retried: the server also answers 429 for refusals that do not go away
+                    // by waiting (a field that is too large, the maximum number of open sessions); those go to OnError.
                     var x = this.genericJSONUpdateQueue[0];
                     this.callJSONUpdateProcessing = false;
-                    if (xhr.status ==429){
+                    if (xhr && xhr.status == 429 && String(xhr.responseText).indexOf("429 Too Many Requests") >= 0) {
                         ITSLogger.logMessage(logLevel.ERROR,"Too many updates error detected : " + xhr.status + " - " + thrownError + ". Retrying in one second. ");
                         setTimeout(this.GenericAjaxUpdateProcessQueue.bind(this),1000);
                     } else {
-                        if (typeof x.OnError != "undefined") setTimeout(x.OnError.bind(x, xhr, ajaxOptions, thrownError), 1);
+                        // the callers keep receiving (thrownError, xhr, ajaxOptions), as before
+                        if (typeof x.OnError != "undefined") setTimeout(x.OnError.bind(x, thrownError, xhr, ajaxOptions), 1);
                         this.genericJSONUpdateQueue.splice(0, 1);
                         this.GenericAjaxUpdateProcessQueue();
                     }
@@ -856,6 +861,10 @@ if (getUrlParameterValue('AutoLogin')) {
     OldURLparseURLandTakeAction = document.URL;
     ITSInstance.token.clear();
     ITSInstance.users.resetCurrentUser();
+    // CHG-001: a login link of the external API names the session to start
+    if (getUrlParameterValue('SessionID')) {
+        cookieHelper.setCookie('SessionID', getUrlParameterValue('SessionID'), 9);
+    }
     setTimeout(function () {
         $('#LoginWindowLoginButton').click();
       }, 100);

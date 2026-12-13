@@ -47,16 +47,22 @@ function ITSCompany (uParent) {
     this.PluginData.ForbiddenPaths ='';
     this.PluginData.Preferences = {};
     this.PluginData.Preferences.SkipResearchQuestions = false;
-    this.PluginData.Preferences.EnablePublicSessions = false;
+    this.PluginData.Preferences.EnablePublicSessions = false; // CHG-001: no longer used, replaced by AllowPublicSessions
     this.PluginData.Preferences.EnablePersonalData = false; // CHG-008
     this.PricePerCreditUnit = 0.1;
+    // CHG-001: rights and settings of the organisation, changed by master users only
+    this.AllowPublicSessions = false;
+    this.AllowExternalAPI = false;
+    this.MaxOpenSessions = 100; // 0 = no limit
+    this.CallbackURL = "";
 
     this.persistentProperties = [
       'ID','CostsPerTestInUnits','Active','CurrentCreditLevel','TestTakingDiscount','YearlyLicenseDiscount',
         'YearlyLicenseFee','ConcurrentOpenSessions','CompanyName','CompanyCountry',
         'InternationalVATNr','InvoiceAddress','MailAddress','VisitingAddress','CompanyLogo','ContactPerson','ContactPhone',
         'ContactEMail','AllowNegativeCredits','NoPublicTests','VATPercentage','LicenseStartDate','LicenseEndDate',
-        'InvoiceCurrency','AdministrativeID', 'CCEMail', 'PluginData', 'MFAEnabled', 'PricePerCreditUnit'
+        'InvoiceCurrency','AdministrativeID', 'CCEMail', 'PluginData', 'MFAEnabled', 'PricePerCreditUnit',
+        'AllowPublicSessions', 'AllowExternalAPI', 'MaxOpenSessions', 'CallbackURL'
     ];
     
     this.newCompany = false;

@@ -95,7 +95,8 @@ ITSLoginController = function () {
         // unblock the interface
         ITSInstance.UIController.showInterfaceAsWaitingOff();
         // show the error
-        setTimeout(function() { ITSInstance.UIController.showError('ITSLoginController.LoginFailed','Login failed'); }, 1000);
+        // CHG-001: the login of a candidate is removed when no open session is left, so say that too
+        setTimeout(function() { ITSInstance.UIController.showError('ITSLoginController.LoginFailedOrNoTests','Login failed. The user name or password is wrong, or there are no more tests for you to take.'); }, 1000);
     };
     this.loginOK = function () {
         ITSLogger.logMessage(logLevel.INFO,"loginOK " + ITSInstance.token.IssuedToken);

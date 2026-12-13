@@ -80,6 +80,11 @@
         $('#ConsultantListerInterfaceSessionEdit').show();
         ITSInstance.UIController.initNavBar();
 
+        // CHG-001: one list per user type: 1 consultants (default), 2 API users, 3 public session e-mail addresses
+        this.userType = getUrlParameterValue('Type');
+        if (["1", "2", "3"].indexOf(String(this.userType)) < 0) this.userType = "1";
+        this.showTitlesForUserType();
+
         if ((!this.alreadyLoaded) || (this.alreadyLoaded != document.URL)) {
             this.currentPage = 0;
 
@@ -96,11 +101,23 @@
     };
 
 
+    ITSConsultantListerEditor.prototype.showTitlesForUserType = function () {
+        var titles = {
+            "1": ["#ConsultantListerController.TitleConsultants", "Edit Consultants", "#ConsultantListerController.AddConsultant", "Add new consultant"],
+            "2": ["#ConsultantListerController.TitleApiUsers", "API users", "#ConsultantListerController.AddApiUser", "Add new API user"],
+            "3": ["#ConsultantListerController.TitlePublicSessionAddresses", "Public session e-mail addresses", "#ConsultantListerController.AddPublicSessionAddress", "Add new e-mail address"]
+        }[this.userType];
+        $('#ConsultantListerInterfaceEditSessionEditHeader').text(ITSInstance.translator.translate(titles[0], titles[1]));
+        // the translator replaces the whole content of the button (icon and label) by the stored translation, so the label is rebuilt here
+        $('#ConsultantListerTableAddButton').empty().append('<i class="fa fa-fw fa-plus"></i> ')
+            .append($('<span id="ConsultantListerTableAddButtonLabel"></span>').text(ITSInstance.translator.translate(titles[2], titles[3])));
+    };
+
     ITSConsultantListerEditor.prototype.buildFilter = function (fireRequest) {
         this.currentPage = 0;
         $('#ConsultantListerTableFindMoreButton').hide();
         this.waitForSearch = false;
-        this.filter = "";
+        this.filter = "UserType=" + this.userType;
 
         if (fireRequest) {
             this.fireRequest();
@@ -151,6 +168,7 @@
         $('#ConsultantListerTable').append(this.generatedTable + this.tablePart3);
 
         ITSInstance.translator.translateDiv("#ConsultantListerInterfaceSessionEdit");
+        this.showTitlesForUserType(); // CHG-001: the translation above resets the title and the add button
 
         $('#ConsultantListerTableSearchText').val(this.searchField);
         if (this.setFocusOnSearchField) {
@@ -190,7 +208,9 @@
 
     ITSConsultantListerEditor.prototype.addNew = function () {
         var tempUser = ITSInstance.users.createNewUser();
-        tempUser.IsOfficeUser = true;
+        // CHG-001: a new user gets the type of the list it is created in; there is no type field (D3)
+        tempUser.UserType = parseInt(this.userType);
+        tempUser.IsOfficeUser = (tempUser.UserType == 1);
         ITSInstance.ConsultantEditorController.currentConsultant = tempUser;
         ITSRedirectPath("ConsultantEditor&ConsultantID=" + tempUser.ID);
     };
@@ -210,9 +230,31 @@
         }
     }, true);
 
+    // CHG-001: the lists of API users and public session e-mail addresses depend on the rights of the organisation
+    ITSInstance.MessageBus.subscribe("CurrentCompany.Loaded", function () {
+        var mayManage = function () {
+            return (ITSInstance.users.currentUser.IsOrganisationSupervisor) || (ITSInstance.users.currentUser.IsMasterUser);
+        };
+        var registerTypeMenus = function () {
+            if (!mayManage()) return;
+            if (ITSInstance.companies.currentCompany.AllowExternalAPI) {
+                ITSInstance.UIController.registerMenuItem('#submenuCompaniesLI', "#ConsultantListerController.ApiUsersMenu", ITSInstance.translator.translate("#ConsultantListerController.ApiUsersMenu", "API users"), "fa-plug", "ITSRedirectPath(\'ConsultantLister&Type=2\');");
+            }
+            if (ITSInstance.companies.currentCompany.AllowPublicSessions) {
+                ITSInstance.UIController.registerMenuItem('#submenuCompaniesLI', "#ConsultantListerController.PublicSessionAddressesMenu", ITSInstance.translator.translate("#ConsultantListerController.PublicSessionAddressesMenu", "Public session e-mail addresses"), "fa-envelope", "ITSRedirectPath(\'ConsultantLister&Type=3\');");
+            }
+        };
+        // the rights of the user are needed too: wait for the user when it is not loaded yet
+        ITSInstance.MessageBus.subscribe("CurrentUser.Loaded", registerTypeMenus, true);
+    }, true);
+
     // messagebus subscriptions
     ITSInstance.MessageBus.subscribe("User.Delete", function () { ITSInstance.ConsultantListerController.alreadyLoaded = false; ITSInstance.ConsultantListerController.currentPage =0; } );
     ITSInstance.MessageBus.subscribe("User.Create", function () { ITSInstance.ConsultantListerController.alreadyLoaded = false; ITSInstance.ConsultantListerController.currentPage =0; } );
     ITSInstance.MessageBus.subscribe("User.Update", function () { ITSInstance.ConsultantListerController.alreadyLoaded = false; ITSInstance.ConsultantListerController.currentPage =0; } );
+    // CHG-001: the translator overwrites the title and the add button when the language file arrives, so set them again for the user type
+    ITSInstance.MessageBus.subscribe("Translations.LanguageSwitched", function () {
+        if (ITSInstance.ConsultantListerController.userType) ITSInstance.ConsultantListerController.showTitlesForUserType();
+    } );
 
 })()// IIFE

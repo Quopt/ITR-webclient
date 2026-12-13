@@ -458,17 +458,23 @@ ITSGroupSessionEditor.prototype.saveCurrentSession = function ( onSuccessCallbac
         ITSInstance.UIController.showInterfaceAsWaitingOn();
         this.currentSession.saveToServerIncludingTests(function () {
             this.expandGroupSessionsForCandidates();
-        }.bind(this), function (errorText) {
-            this.saveSessionsError();
-        }, true);
+        }.bind(this), function (errorText, xhr) {
+            this.saveSessionsError(errorText, xhr);
+        }.bind(this), true);
     } else {
         ITSInstance.UIController.showWarning('GroupSessionEditor.SessionValidationFailed', 'The session could not be saved because information is missing', ValidationMessage);
     }
 };
 
-ITSGroupSessionEditor.prototype.saveSessionsError = function () {
+ITSGroupSessionEditor.prototype.saveSessionsError = function (errorText, xhr) {
     $('#AdminInterfaceGroupSession-saveIcon')[0].outerHTML = "<i id='AdminInterfaceGroupSession-saveIcon' class='fa fa-fw fa-thumbs-up'></i>";
     ITSInstance.UIController.showInterfaceAsWaitingOff();
+    // CHG-001: the server refuses a new session with 429 when the maximum number of open sessions is reached
+    if (xhr && xhr.status == 429) {
+        var maxText = (String(xhr.responseText).match(/\((\d+)\)/) || ["", ""])[1];
+        ITSInstance.UIController.showError("ITSSessionEditor.MaxOpenSessionsReached", "Maximum number of open sessions reached. Finish or archive sessions first.", maxText ? " (" + maxText + ")" : "");
+        return;
+    }
     ITSInstance.UIController.showError("ITSGroupSessionEditorSaveError", "The session could not be saved. Please try again.");
 };
 

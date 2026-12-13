@@ -63,15 +63,17 @@ function ITSUser (usersParent, ITSSession) {
     this.PluginData.ForbiddenPaths ='';
     this.PluginData.DownloadSettings = {};
     this.PluginData.DownloadSettings.persistentProperties = "*ALL*";
-    this.APIKey = "";
+    this.UserType = 1; // CHG-001: 1 = consultant, 2 = API user, 3 = public session e-mail address
+    this.ApiSecretCreated = null; // CHG-001: date of client secret 1 of an API user (read only)
+    this.ApiSecretCreated2 = null; // CHG-001: date of client secret 2 of an API user (read only)
 
     this.persistentProperties = [
         'ID','CompanyID','Email', 'Password', 'UserOpeningsScreen','UserName','PreferredLanguage','MailAddress','VisitingAddress','InvoiceAddress',
         'InformationAddress','Remarks','PasswordExpirationDate',
         'StartDateLicense','EndDateLicense','LastLoginDateTime','LastRefreshDateTime','IsMasterUser','IsTestTakingUser', 'IsResearcher',
         'IsOrganisationSupervisor', "IsOfficeUser", "IsTestAuthor", "IsReportAuthor", "IsTestScreenTemplateAuthor",'IsTranslator','MayOrderCredits','MayWorkWithBatteriesOnly','DoNotRenewLicense',
-        'Active','UserCulture','MayWorkWithOwnObjectsOnly','SecurityTemplateID','HasPersonalCreditPool','CurrentPersonalCreditLevel','PluginData', 'IsPasswordManager', 'APIKey', 'HasTestingOfficeAccess',
-        'HasEducationalOfficeAccess'
+        'Active','UserCulture','MayWorkWithOwnObjectsOnly','SecurityTemplateID','HasPersonalCreditPool','CurrentPersonalCreditLevel','PluginData', 'IsPasswordManager', 'HasTestingOfficeAccess',
+        'HasEducationalOfficeAccess', 'UserType', 'ApiSecretCreated', 'ApiSecretCreated2'
     ];
 
     this.lastSavedJSON = "";

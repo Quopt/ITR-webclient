@@ -113,16 +113,29 @@
                for="OrganisationEditorInterfaceOrganisationNoPublicTests">No public tests</label>
     </div>
 
-    <div class="col-12" id="OrganisationEditorInterfaceOrganisationEnablePublicSessionsDiv">
+    <!-- CHG-001: rights and settings checked by the server, master users only (this screen is for master users) -->
+    <div class="col-12" id="OrganisationEditorInterfaceOrganisationAllowPublicSessionsDiv">
         <div class="col-1">
-            <input type="checkbox" data-field="PluginData.Preferences.EnablePublicSessions"
+            <input type="checkbox" data-field="AllowPublicSessions"
                    onchange="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation );"
                    class="form-check-input form-check-input-sm"
-                   id="OrganisationEditorInterfaceOrganisationEnablePublicSessions"/>
+                   id="OrganisationEditorInterfaceOrganisationAllowPublicSessions"/>
         </div>
         <label class="col-sm-11"
-               id="OrganisationEditorInterfaceOrganisationEnablePublicSessionsHeader"
-               for="OrganisationEditorInterfaceOrganisationEnablePublicSessions">Enable public sessions</label>
+               id="OrganisationEditorInterfaceOrganisationAllowPublicSessionsHeader"
+               for="OrganisationEditorInterfaceOrganisationAllowPublicSessions">Allow public sessions</label>
+    </div>
+
+    <div class="col-12" id="OrganisationEditorInterfaceOrganisationAllowExternalAPIDiv">
+        <div class="col-1">
+            <input type="checkbox" data-field="AllowExternalAPI"
+                   onchange="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation );"
+                   class="form-check-input form-check-input-sm"
+                   id="OrganisationEditorInterfaceOrganisationAllowExternalAPI"/>
+        </div>
+        <label class="col-sm-11"
+               id="OrganisationEditorInterfaceOrganisationAllowExternalAPIHeader"
+               for="OrganisationEditorInterfaceOrganisationAllowExternalAPI">Allow use of the external API</label>
     </div>
 
     <div class="col-12" id="OrganisationEditorInterfaceOrganisationEnablePersonalDataDiv">
@@ -146,6 +159,26 @@
                onchange="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation);"
                class="form-control col-sm-6"
                id="OrganisationEditorPreferencesSettingsForbiddenPaths"/>
+    </div>
+
+    <div class="form-group row col-12" id="OrganisationEditorInterfaceOrganisationMaxOpenSessionsDiv">
+        <label class="col-sm-2 col-form-label"
+               id="OrganisationEditorInterfaceOrganisationMaxOpenSessionsHeader"
+               for="OrganisationEditorInterfaceOrganisationMaxOpenSessions">Maximum number of open sessions (0 = no limit)</label>
+        <input type="number" data-field="MaxOpenSessions" min="0" maxlength="10"
+               onkeyup="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation );" onchange="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation );"
+               class="form-control col-sm-6"
+               id="OrganisationEditorInterfaceOrganisationMaxOpenSessions"/>
+    </div>
+
+    <div class="form-group row col-12" id="OrganisationEditorInterfaceOrganisationCallbackURLDiv">
+        <label class="col-sm-2 col-form-label"
+               id="OrganisationEditorInterfaceOrganisationCallbackURLHeader"
+               for="OrganisationEditorInterfaceOrganisationCallbackURL">Callback URL for the external API</label>
+        <input type="text" data-field="CallbackURL"
+               onkeyup="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation );" onchange="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation );"
+               class="form-control col-sm-6"
+               id="OrganisationEditorInterfaceOrganisationCallbackURL"/>
     </div>
 </div>
 

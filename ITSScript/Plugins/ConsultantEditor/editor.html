@@ -19,7 +19,7 @@
 </div>
 
 <div class="col-sm-12">
-    <div class="form-group row col-sm-12">
+    <div class="form-group row col-sm-12" id="ConsultantEditorInterfaceEMailDiv">
         <label for="ConsultantEditorInterfaceEMail"
                id="ConsultantEditorInterfaceEMailLabel" class="col-sm-2 col-form-label">E-mail address / login</label>
         <input class="form-control col-sm-6" type="text" maxlength="50" data-field="Email" placeholder="" novalidate
@@ -31,13 +31,28 @@
         <input class="form-control col-sm-6" type="text" maxlength="200" data-field="UserName" placeholder="" novalidate
                onkeyup="DataBinderFrom('ConsultantEditorInterfaceSessionEdit', ITSInstance.ConsultantEditorController.currentConsultant );"  value="" id="ConsultantEditorInterfaceName">
     </div>
+    <!-- CHG-001: the client id of an API user is its user ID (read only) -->
+    <div class="form-group row col-sm-12" id="ConsultantEditorInterfaceClientIDDiv" style="display: none;">
+        <label for="ConsultantEditorInterfaceClientID"
+               id="ConsultantEditorInterfaceClientIDLabel" class="col-sm-2 col-form-label">Client id</label>
+        <input class="form-control col-sm-5" type="text" readonly NoTranslate data-field="ID" value="" id="ConsultantEditorInterfaceClientID">
+        <button type="button" class="btn btn-success col-sm-1" id="ConsultantEditorInterfaceClientIDCopy"
+                onclick="ITSInstance.ConsultantEditorController.copyToClipboard('#ConsultantEditorInterfaceClientID');"><i class="fa fa-fw fa-copy"></i></button>
+    </div>
+    <!-- CHG-001 (decision 68): a licence end date for every type of user -->
+    <div class="form-group row col-sm-12" id="ConsultantEditorInterfaceEndDateLicenseDiv">
+        <label for="ConsultantEditorInterfaceEndDateLicense"
+               id="ConsultantEditorInterfaceEndDateLicenseLabel" class="col-sm-2 col-form-label">Licence end date</label>
+        <input class="form-control col-sm-2" type="text" placeholder="" value="" novalidate NoTranslate data-field="EndDateLicense"
+               onblur="DataBinderFrom('ConsultantEditorInterfaceSessionEdit', ITSInstance.ConsultantEditorController.currentConsultant );" name="datePicker" id="ConsultantEditorInterfaceEndDateLicense">
+    </div>
     <div class="form-group row col-sm-12 d-none">
     <label for="ConsultantEditorInterfaceMailAddress"
            id="ConsultantEditorInterfaceMailAddressLabel" class="col-sm-2 col-form-label">Mail address</label>
     <textarea  class="form-control col-sm-6" rows="3"data-field="MailAddress" placeholder="" novalidate
                onkeyup="DataBinderFrom('ConsultantEditorInterfaceSessionEdit', ITSInstance.ConsultantEditorController.currentConsultant );" value="" id="ConsultantEditorInterfaceMailAddress"/>
     </div>
-    <div class="form-group row col-sm-12">
+    <div class="form-group row col-sm-12" id="ConsultantEditorInterfaceVisitingAddressDiv">
         <label for="ConsultantEditorInterfaceVisitingAddress"
                id="ConsultantEditorInterfaceVisitingAddressLabel" class="col-sm-2 col-form-label">Address</label>
         <textarea  class="form-control col-sm-6" rows="3" data-field="VisitingAddress" placeholder="" novalidate
@@ -55,7 +70,7 @@
         <textarea  class="form-control col-sm-6" rows="3" data-field="InformationAddress" placeholder="" novalidate
                    onkeyup="DataBinderFrom('ConsultantEditorInterfaceSessionEdit', ITSInstance.ConsultantEditorController.currentConsultant );" value="" id="ConsultantEditorInterfaceInformationAddress"/>
     </div>
-    <div class="form-group row col-sm-12">
+    <div class="form-group row col-sm-12" id="ConsultantEditorInterfaceRemarksDiv">
         <label for="ConsultantEditorInterfaceRemarks"
                id="ConsultantEditorInterfaceRemarksLabel" class="col-sm-2 col-form-label">Remarks</label>
         <textarea  class="form-control col-sm-6" rows="3" data-field="Remarks" placeholder="" novalidate
@@ -78,6 +93,8 @@
     </div>
 </div>
 
+<!-- CHG-001: rights, office, limitations and credit only for consultants (type 1) -->
+<div id="ConsultantEditorConsultantOnlyBlocks">
 <div class="bg-dark text-white well row col-12"><label id="ConsultantEditorSystemRightsHeader">System rights</label></div>
 <div id="ConsultantEditorSystemRights" class="row col-12">
     <div class="col-3" id="ConsultantEditorInterfaceMasterUserDiv">
@@ -269,30 +286,50 @@
     </div>
 </div>
 
-<div class="bg-dark text-white well row col-12" id="ConsultantEditorEditAPIKeyDiv"><label id="ConsultantEditorEditAPIKeyHeader">External API key</label></div>
-<div class="card col-12" id="ConsultantEditorEditAPIKeyDiv2">
-    <div class="card-header" role="tab" id="ConsultantEditorheadingOne">
-        <h5 class="mb-0">
-            <a data-toggle="collapse" href="#ConsultantEditorcollapseOne"
-               aria-expanded="false" aria-controls="ConsultantEditorcollapseOne">
-                <i class="fa fa-fw fa-arrow-down" NoTranslate></i><label id="ConsultantEditorEditAccordionLabel">External API key (DO NOT SHARE OR SHOW TO ANYONE!)</label>
-            </a>
-        </h5>
-    </div>
-    <div id="ConsultantEditorcollapseOne" class="collapse" role="tabpanel" aria-labelledby="ConsultantEditorheadingOne" class="col-12">
-        <div class="row">
-            <label for="ConsultantEditorInterfaceExternalAPIKey"
-                   id="ConsultantEditorInterfaceExternalAPIKeyLabel" class="col-sm-2 col-form-label">External API Key</label>
-            <textarea readonly class="form-control col-sm-6" rows="3" data-field="APIKey" placeholder="" novalidate
-                      value="" id="ConsultantEditorInterfaceExternalAPIKey"/>
-        </div>
-        <button NoTranslate id="ConsultantEditorEditButtonBar_GenerateAPIKey" type="button" class="btn btn-success col-4"
-                onclick="ITSInstance.ConsultantEditorController.generateAPIKey();"><i
-                id="ConsultantEditorEditButtonBar_GenerateAPIKeyIcon" class="fa fa-fw fa-key"></i>
-            <span id="ConsultantEditorEditButtonBar_GenerateAPIKeyLabel">Generate (new) API key</span>
-        </button>&nbsp;
-    </div>
+</div>
 
+<!-- CHG-001: the client secret of an API user; the old API key of consultants is removed -->
+<div class="bg-dark text-white well row col-12" id="ConsultantEditorApiSecretHeaderDiv" style="display: none;"><label id="ConsultantEditorApiSecretsHeader">Client secrets</label></div>
+<div class="col-sm-12" id="ConsultantEditorApiSecretDiv" style="display: none;">
+    <!-- two secrets, both valid, so a secret can be replaced without interruption (owner 2026-12-13) -->
+    <label class="col-sm-12" id="ConsultantEditorApiSecretsExplanation">Both secrets are valid. To replace a secret without interruption: generate the other secret, put it in the other system, then delete the old one.</label>
+    <div class="form-group row col-sm-12">
+        <label for="ConsultantEditorInterfaceApiSecretCreated"
+               id="ConsultantEditorInterfaceApiSecret1DateLabel" class="col-sm-2 col-form-label">Secret 1</label>
+        <input class="form-control col-sm-3" type="text" readonly NoTranslate value="" id="ConsultantEditorInterfaceApiSecretCreated">
+        <button NoTranslate id="ConsultantEditorEditButtonBar_GenerateSecret" type="button" class="btn btn-success"
+                onclick="ITSInstance.ConsultantEditorController.generateSecret(1);"><i
+                id="ConsultantEditorEditButtonBar_GenerateSecretIcon" class="fa fa-fw fa-key"></i>
+            <span id="ConsultantEditorEditButtonBar_GenerateSecretLabel">Generate new secret</span>
+        </button>
+        <button NoTranslate id="ConsultantEditorEditButtonBar_DeleteSecret1" type="button" class="btn btn-warning"
+                onclick="ITSInstance.ConsultantEditorController.deleteSecret(1);"><i class="fa fa-fw fa-trash"></i>
+            <span id="ConsultantEditorEditButtonBar_DeleteSecret1Label">Delete this secret</span>
+        </button>
+    </div>
+    <div class="form-group row col-sm-12">
+        <label for="ConsultantEditorInterfaceApiSecretCreated2"
+               id="ConsultantEditorInterfaceApiSecret2DateLabel" class="col-sm-2 col-form-label">Secret 2</label>
+        <input class="form-control col-sm-3" type="text" readonly NoTranslate value="" id="ConsultantEditorInterfaceApiSecretCreated2">
+        <button NoTranslate id="ConsultantEditorEditButtonBar_GenerateSecret2" type="button" class="btn btn-success"
+                onclick="ITSInstance.ConsultantEditorController.generateSecret(2);"><i
+                id="ConsultantEditorEditButtonBar_GenerateSecretIcon2" class="fa fa-fw fa-key"></i>
+            <span id="ConsultantEditorEditButtonBar_GenerateSecretLabel2">Generate new secret</span>
+        </button>
+        <button NoTranslate id="ConsultantEditorEditButtonBar_DeleteSecret2" type="button" class="btn btn-warning"
+                onclick="ITSInstance.ConsultantEditorController.deleteSecret(2);"><i class="fa fa-fw fa-trash"></i>
+            <span id="ConsultantEditorEditButtonBar_DeleteSecret2Label">Delete this secret</span>
+        </button>
+    </div>
+    <!-- the secret is shown once; closing removes it from the page -->
+    <div class="form-group row col-sm-12" id="ConsultantEditorApiSecretShowDiv" style="display: none;">
+        <label class="col-sm-12" id="ConsultantEditorApiSecretShowText">This secret is shown only once. Store it safely now.</label>
+        <input class="form-control col-sm-6" type="text" readonly NoTranslate value="" id="ConsultantEditorApiSecretValue">
+        <button type="button" class="btn btn-success col-sm-1" id="ConsultantEditorApiSecretCopy"
+                onclick="ITSInstance.ConsultantEditorController.copyToClipboard('#ConsultantEditorApiSecretValue');"><i class="fa fa-fw fa-copy"></i></button>
+        <button type="button" class="btn btn-warning col-sm-2" id="ConsultantEditorApiSecretClose"
+                onclick="ITSInstance.ConsultantEditorController.closeSecret();"><span id="ConsultantEditorApiSecretCloseLabel">Close</span></button>
+    </div>
 </div>
 
 <div class="bg-dark text-white well row col-12"><label id="ConsultantEditorEditActionHeader">Actions</label></div>
