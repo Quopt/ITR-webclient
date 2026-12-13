@@ -58,7 +58,7 @@ This repository includes components from other authors. They keep their own lice
 | MathLive | `js/mathlive/` | MIT |
 | MathJax | `js/mathjax/` | Apache-2.0 |
 | Ace editor | `js/ace/` | BSD |
-| Font Awesome Free | `js/fontawesome/`, `css/FontAwesome.css` | icons CC BY 4.0, fonts SIL OFL 1.1, code MIT |
+| Font Awesome Free | `js/fontawesome/` | icons CC BY 4.0, fonts SIL OFL 1.1, code MIT |
 | Bootstrap, Popper | `js/bootstrap/`, `js/popper/` | MIT |
 | jQuery | `js/jquery/` | MIT |
 | Datejs | `js/datejs/` | MIT |
@@ -68,7 +68,12 @@ This repository includes components from other authors. They keep their own lice
 | Chart.js | `js/chartjs/` | MIT |
 | Coloris | `js/coloris/` | MIT |
 | qrcode-generator | `js/qrcode-generator/` | MIT |
-| Tag Manager, bootstrap-combobox, bootstrap4-toggle, bootstrap-toggle, enums | `js/tagmanager/`, `js/bootstrap-combobox/`, `js/bootstrap4-toggle/`, `js/bootstrap-toggle/`, `js/enums/` | see file headers and licence files |
-| simple-statistics | `ITSScript/Support/simple-statistics.js` | ISC |
+| Tag Manager | `js/tagmanager/` | MPL-2.0 (file-level copyleft: a changed file stays available under the MPL-2.0; licence text at https://mozilla.org/MPL/2.0/) |
+| bootstrap-combobox | `js/bootstrap-combobox/` | Apache-2.0 |
+| bootstrap4-toggle, bootstrap-toggle, enums | `js/bootstrap4-toggle/`, `js/bootstrap-toggle/`, `js/enums/` | MIT |
+| Fonts: Lato, Roboto Slab, Alegreya Sans, Indie Flower, Pacifico (Fontsource copies of Google Fonts, unmodified) | `js/fonts/` | SIL Open Font License 1.1 (Roboto Slab: Apache-2.0); licence files next to the fonts |
+| simple-statistics | `ITSScript/Support/simple-statistics.js` | ISC (`ITSScript/Support/LICENSE-simple-statistics.txt`) |
+
+The pictures in `images/` are Quopt's own work and are covered by the dual licence.
 
 Check the notice inside each component for the exact terms. This table is informative; the licence files and headers of the components themselves prevail.
