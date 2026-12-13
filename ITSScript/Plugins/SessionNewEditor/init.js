@@ -333,6 +333,13 @@ ITSInviteNewCandidateEditor.prototype.show = function () {
         $('#AdminInterfaceSessionNewButtonBar').show();
         $('#AdminInterfaceSessionNewTeachingBar').hide();
     }
+    showOrHidePersonalData(); // CHG-008
+};
+
+// CHG-008: put a generated login code in the login field and handle it as a typed login
+ITSInviteNewCandidateEditor.prototype.generateLoginCode = function () {
+    $('#AdminInterfaceSessionNewSessionCandidateFor').val(generateLoginCode());
+    this.emailAddressChanged($('#AdminInterfaceSessionNewSessionCandidateFor').val());
 };
 
 

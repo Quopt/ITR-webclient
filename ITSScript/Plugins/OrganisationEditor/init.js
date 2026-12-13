@@ -169,6 +169,9 @@
                 this.currentOrganisation.PluginData.ForbiddenPaths = "";
             }
         }
+        if (typeof this.currentOrganisation.PluginData.Preferences.EnablePersonalData == "undefined") {
+            this.currentOrganisation.PluginData.Preferences.EnablePersonalData = false; // CHG-008: a missing key means off
+        }
         this.showCurrentOrganisation();
     };
     ITSOrganisationEditor.prototype.currentOrganisationLoadedError = function () {

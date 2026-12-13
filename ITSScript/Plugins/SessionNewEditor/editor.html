@@ -33,11 +33,18 @@
             <label for="AdminInterfaceSessionNewSessionCandidateFor"  id="AdminInterfaceSessionNewSessionCandidateForLabel" class="col-sm-3 col-form-label">Candidate
                 e-mail address or login</label>
             <div class="col-sm-9">
+                <div class="input-group">
                 <input class="form-control" type="text" required placeholder="Enter the e-mail address or login of the candidate"
                        value="" data-field="Person.EMail" onchange="ITSInstance.newCandidateSessionController.emailAddressChanged(this.value);" id="AdminInterfaceSessionNewSessionCandidateFor">
+                <div class="input-group-append">
+                    <button type="button" class="btn btn-outline-secondary btn-sm" id="AdminInterfaceSessionNewSessionGenerateLoginCode"
+                            onclick="ITSInstance.newCandidateSessionController.generateLoginCode();">Generate login code</button>
+                </div>
                 <div id="AdminInterfaceSessionNewSessionCandidateForIF" class="invalid-tooltip">
                     Please enter a login or email address.
                 </div>
+                </div>
+                <small class="form-text text-muted" id="AdminInterfaceSessionNewSessionLoginCodeHint">Preferably use a login code instead of a name or e-mail address. With an e-mail address the candidate can receive the invitation.</small>
             </div>
         </div>
         <span class="badge badge-warning" id="AdminInterfaceSessionNewAccountExists" >Please note : This e-mail address is registered as a consultant in this system and cannot be used for a candidate.</span>
@@ -90,7 +97,7 @@
                     </h5>
                 </div>
                 <div id="collapseTwo" class="collapse show" role="tabpanel" aria-labelledby="headingTwo" class="col-sm-12">
-                    <div class="form-group row col-sm-12">
+                    <div class="form-group row col-sm-12 ITSPersonalData">
                         <label for="AdminInterfaceSessionNewSessionCandidateFirstName" id="AdminInterfaceSessionNewSessionCandidateFirstNameLabel" class="col-sm-2 col-form-label">First name</label>
                         <input class="form-control col-sm-2" type="text" data-field="Person.FirstName" placeholder=""  novalidate value="" id="AdminInterfaceSessionNewSessionCandidateFirstName">
                         <label for="AdminInterfaceSessionNewSessionCandidateInitials" id="AdminInterfaceSessionNewSessionCandidateInitialsLabel" class="col-sm-2 col-form-label">Initials</label>
@@ -98,13 +105,13 @@
                         <label for="AdminInterfaceSessionNewSessionCandidateLastName" id="AdminInterfaceSessionNewSessionCandidateLastNameLabel" class="col-sm-2 col-form-label">Last name</label>
                         <input class="form-control col-sm-3" type="text" placeholder="" data-field="Person.LastName"  novalidate value="" id="AdminInterfaceSessionNewSessionCandidateLastName">
                     </div>
-                    <div class="form-group row col-sm-12">
+                    <div class="form-group row col-sm-12 ITSPersonalData">
                         <label for="AdminInterfaceSessionNewSessionCandidateBirthDate" id="AdminInterfaceSessionNewSessionCandidateBirthDateLabel" class="col-sm-2 col-form-label">Birthdate</label>
                         <input class="form-control col-sm-2" type="text" placeholder="" value="" novalidate NoTranslate data-field="Person.BirthDate" name="datePicker" id="AdminInterfaceSessionNewSessionCandidateBirthDate">
                         <label for="AdminInterfaceSessionNewSessionCandidateAge" id="AdminInterfaceSessionNewSessionCandidateAgeLabel" class="col-sm-2 col-form-label">Age</label>
                         <input class="form-control col-sm-1" type="number" min="0" max="99" maxlength="2" data-field="Person.Age" placeholder=""  novalidate value="" id="AdminInterfaceSessionNewSessionCandidateAge">
                     </div>
-                    <div class="form-group row col-sm-12">
+                    <div class="form-group row col-sm-12 ITSPersonalData">
                         <label for="AdminInterfaceSessionNewSessionCandidateSexMale" id="AdminInterfaceSessionNewSessionCandidateSexLabel" class="col-sm-2 col-form-label">Sex</label>
                         <div class="form-check my-auto col-sm-2">
                             <label class="form-check-label">

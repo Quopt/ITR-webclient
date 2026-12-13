@@ -67,6 +67,13 @@
         // bind the persons data to this interface
         DataBinderTo('PersonInterfaceSessionEdit', ITSInstance.candidates.currentCandidate );
         $('#PersonInterfaceEditSessionEditHeaderEMail').text( ITSInstance.candidates.currentCandidate.EMail );
+        showOrHidePersonalData(); // CHG-008
+    };
+
+    // CHG-008: put a generated login code in the login field; it is saved with "Save person"
+    ITSPersonEditor.prototype.generateLoginCode=function () {
+        $('#PersonInterfaceEditSessionCandidateEMail').val(generateLoginCode());
+        DataBinderFrom('PersonInterfaceSessionEdit', ITSInstance.candidates.currentCandidate );
     };
 
     ITSPersonEditor.prototype.personLoadingFailed=function () {

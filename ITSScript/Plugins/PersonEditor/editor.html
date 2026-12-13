@@ -29,8 +29,11 @@
                id="PersonInterfaceEditSessionCandidateEMailLabel" class="col-sm-2 col-form-label">E-mail address / login</label>
         <input class="form-control col-sm-2" type="text" data-field="EMail" placeholder="" novalidate
                value="" id="PersonInterfaceEditSessionCandidateEMail">
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="PersonInterfaceEditSessionGenerateLoginCode"
+                onclick="ITSInstance.PersonSessionController.generateLoginCode();">Generate login code</button>
+        <small class="form-text text-muted col-sm-10 offset-sm-2" id="PersonInterfaceEditSessionLoginCodeHint">Preferably use a login code instead of a name or e-mail address. With an e-mail address the candidate can receive the invitation.</small>
     </div>
-    <div class="form-group row col-sm-12">
+    <div class="form-group row col-sm-12 ITSPersonalData">
         <label for="PersonInterfaceEditSessionCandidateFirstName"
                id="PersonInterfaceEditSessionCandidateFirstNameLabel" class="col-sm-2 col-form-label">First
             name</label>
@@ -47,7 +50,7 @@
         <input class="form-control col-sm-3" type="text" placeholder="" data-field="LastName" novalidate value=""
                id="PersonInterfaceEditSessionCandidateLastName">
     </div>
-    <div class="form-group row col-sm-12">
+    <div class="form-group row col-sm-12 ITSPersonalData">
         <label for="PersonInterfaceEditSessionCandidateBirthDate"
                id="PersonInterfaceEditSessionCandidateBirthDateLabel"
                class="col-sm-2 col-form-label">Birthdate</label>
@@ -58,7 +61,7 @@
         <input class="form-control col-sm-1" type="number" min="0" max="99" maxlength="2" data-field="Age" placeholder=""  novalidate value="" id="PersonInterfaceEditSessionAge">
 
     </div>
-    <div class="form-group row col-sm-12">
+    <div class="form-group row col-sm-12 ITSPersonalData">
         <label for="PersonInterfaceEditSessionCandidateSexMale"
                id="PersonInterfaceEditSessionCandidateSexLabel" class="col-sm-2 col-form-label">Sex</label>
         <div class="form-check my-auto col-sm-2">

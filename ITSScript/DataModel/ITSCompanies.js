@@ -48,6 +48,7 @@ function ITSCompany (uParent) {
     this.PluginData.Preferences = {};
     this.PluginData.Preferences.SkipResearchQuestions = false;
     this.PluginData.Preferences.EnablePublicSessions = false;
+    this.PluginData.Preferences.EnablePersonalData = false; // CHG-008
     this.PricePerCreditUnit = 0.1;
 
     this.persistentProperties = [

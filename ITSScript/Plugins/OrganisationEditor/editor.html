@@ -125,6 +125,18 @@
                for="OrganisationEditorInterfaceOrganisationEnablePublicSessions">Enable public sessions</label>
     </div>
 
+    <div class="col-12" id="OrganisationEditorInterfaceOrganisationEnablePersonalDataDiv">
+        <div class="col-1">
+            <input type="checkbox" data-field="PluginData.Preferences.EnablePersonalData"
+                   onchange="DataBinderFrom('OrganisationInterfaceSessionEdit', ITSInstance.OrganisationEditorController.currentOrganisation );"
+                   class="form-check-input form-check-input-sm"
+                   id="OrganisationEditorInterfaceOrganisationEnablePersonalData"/>
+        </div>
+        <label class="col-sm-11"
+               id="OrganisationEditorInterfaceOrganisationEnablePersonalDataHeader"
+               for="OrganisationEditorInterfaceOrganisationEnablePersonalData">Enable entering personal data</label>
+    </div>
+
 
     <div class="form-group row col-12" id="OrganisationEditorInterfaceOrganisationForbiddenPathsDiv">
         <label class="col-sm-2 col-form-label"

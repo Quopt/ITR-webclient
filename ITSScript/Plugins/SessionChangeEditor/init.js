@@ -40,6 +40,7 @@ ITSChangeExistingSessionEditor.prototype.show = function () {
         $('#AdminInterfaceChangeSession').show();
         ITSInstance.UIController.initNavBar();
         $('#AdminInterfaceSessionChangeAccountExists').hide();
+        showOrHidePersonalData(); // CHG-008
 
 
         // load the session

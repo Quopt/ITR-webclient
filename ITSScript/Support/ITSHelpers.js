@@ -652,6 +652,38 @@ function newGuid() {
     return (S4() + S4() + "-" + S4() + "-4" + S4().substr(0, 3) + "-" + S4() + "-" + S4() + S4() + S4()).toLowerCase();
 }
 
+// CHG-008: login code for a candidate, for example K7M4Q-9XP2D. Crockford Base32 (no I, L, O, U),
+// 10 symbols, upper case. Unique by design only (about 10^15 codes); nothing is checked.
+function generateLoginCode() {
+    var alphabet = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+    var bytes = new Uint8Array(10);
+    window.crypto.getRandomValues(bytes);
+    var code = "";
+    for (var i = 0; i < 10; i++) {
+        if (i == 5) code += "-";
+        code += alphabet.charAt(bytes[i] % 32);
+    }
+    return code;
+}
+
+// CHG-008: the organisation setting "Enable entering personal data" (PluginData.Preferences.EnablePersonalData).
+// A missing key means off. It only shows or hides the person fields (class ITSPersonalData) in the office.
+function personalDataEnabled() {
+    try {
+        return ITSInstance.companies.currentCompany.PluginData.Preferences.EnablePersonalData === true;
+    } catch (err) {
+        return false;
+    }
+}
+
+function showOrHidePersonalData() {
+    if (personalDataEnabled()) {
+        $('.ITSPersonalData').show();
+    } else {
+        $('.ITSPersonalData').hide();
+    }
+}
+
 // function to add xml properties to a specific xml node
 function addPropertiesToXMLNode(xmlDoc, node, baseObject, propertiesArray) {
     for (var i = 0; i < propertiesArray.length; i++) {
