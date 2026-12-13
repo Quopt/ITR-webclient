@@ -1,0 +1,32 @@
+/* Copyright (C) 2018-2026 Quopt IT Services B.V.
+ * SPDX-License-Identifier: AGPL-3.0-only OR LicenseRef-Quopt-Commercial
+ *
+ * This file is part of ITR (ITR-webclient). It is dual licensed. You may use it
+ * under the terms of:
+ *   - the GNU Affero General Public License, version 3, as published by the
+ *     Free Software Foundation (see the LICENSE file), or
+ *   - a commercial licence agreement with Quopt IT Services B.V. (see LICENSING.md).
+ *
+ * This program is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Affero General Public License for details.
+ */
+
+/* CHG-002: Bootstrap went from 4.1.1 to 4.6.2. A few rules of 4.6 change how ITR's screens look. This file,
+   loaded right after bootstrap.min.css, puts these rules back as they were in Bootstrap 4.1.1. */
+
+/* Links without href (for example the menu icon in <a class="navbar-brand">) take the colour of their
+   surroundings, as in 4.1.1. Bootstrap 4.6 only does this for links without a class. */
+a:not([href]):not([tabindex]) { color: inherit; text-decoration: none; }
+a:not([href]):not([tabindex]):focus, a:not([href]):not([tabindex]):hover { color: inherit; text-decoration: none; }
+a:not([href]):not([tabindex]):focus { outline: 0; }
+a[tabindex]:not([href]):not([class]) { color: #007bff; text-decoration: none; }
+a[tabindex]:not([href]):not([class]):hover { color: #0056b3; text-decoration: underline; }
+
+/* Tables take the text colour of their surroundings (readable in dark mode), as in 4.1.1.
+   Bootstrap 4.6 gives them a fixed dark colour. */
+.table { max-width: 100%; color: inherit; background-color: transparent; }
+
+/* Tabs: the 1px overlap that hides the line under a tab sits on the tab item, as in 4.1.1. */
+.nav-tabs .nav-item { margin-bottom: -1px; }
+.nav-tabs .nav-link { margin-bottom: 0; }

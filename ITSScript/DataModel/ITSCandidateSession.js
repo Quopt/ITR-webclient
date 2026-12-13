@@ -180,7 +180,8 @@ ITSCandidateSession.prototype.createReportOverviewInZip = function (zip, prefixF
 
     // libraries from the own ITR server (the web client's address at the moment of export), not from a CDN (CHG-002)
     var libBase = [location.protocol, '//', location.host, location.pathname.replace(/[^\/]*$/, '')].join('');
-    var openingTag = '<html><link rel="stylesheet" href="' + libBase + 'js/bootstrap/bootstrap.min.css">';
+    var openingTag = '<html><link rel="stylesheet" href="' + libBase + 'js/bootstrap/bootstrap.min.css">' +
+        '<link rel="stylesheet" href="' + libBase + 'js/bootstrap/bootstrap-4.1-compat.css">';
     openingTag += '<link href="' + libBase + 'js/fontawesome/css/all.css" rel="stylesheet">';
     openingTag += '<link href="' + libBase + 'js/fonts/fonts.css" rel="stylesheet" type="text/css">';
     openingTag += '<body><script src="' + libBase + 'js/fontawesome/js/all.js" data-auto-replace-svg="nest"></script>';
