@@ -43,3 +43,20 @@ div.mce-fullscreen {
     -o-transition: all 1s;
     transition: all 1s ;
 }
+
+/* colour picker swatch next to a colour field in the test editor (CHG-002, ITSColorPicker.js) */
+.itr-colorpicker-swatch {
+    position: absolute;
+    right: 4px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid #888;
+    border-radius: 3px;
+    cursor: pointer;
+    color: transparent;
+    caret-color: transparent;
+    background-color: transparent;
+}

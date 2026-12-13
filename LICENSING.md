@@ -57,16 +57,16 @@ This repository includes components from other authors. They keep their own lice
 | TinyMCE | `js/tinymce/` | see the licence file in that folder |
 | Ace editor | `js/ace/` | BSD |
 | Font Awesome Free | `fontawesome/`, `css/FontAwesome.css` | icons CC BY 4.0, fonts SIL OFL 1.1, code MIT |
-| Bootstrap, Popper | `js/bootstrap*`, `css/bootstrap*`, `js/popper.min.js` | MIT |
-| jQuery | `js/jquery-*` | MIT |
+| Bootstrap, Popper | `js/bootstrap/`, `js/popper/` | MIT |
+| jQuery | `js/jquery/` | MIT |
 | Datejs | `js/datejs/` | MIT |
-| flatpickr | `js/flatpickr*`, `css/flatpickr*` | MIT |
-| Moment.js, jstz | `js/moment*`, `js/jstz/` | MIT |
-| JSZip | `js/jszip*` | MIT or GPLv3 (dual) |
-| Chart.js | `js/chart.js` | MIT |
-| jscolor | `js/jscolor.js` | see file header |
-| QRious | `js/qrious.min.js` | GPLv3 |
-| Tag Manager, bootstrap-combobox, bootstrap-toggle | `js/`, `css/` | see file headers |
+| flatpickr | `js/flatpickr/` | MIT |
+| Moment.js, jstz | `js/moment/`, `js/jstz/` | MIT |
+| JSZip | `js/jszip/` | MIT or GPLv3 (dual; used under MIT) |
+| Chart.js | `js/chartjs/` | MIT |
+| Coloris | `js/coloris/` | MIT |
+| qrcode-generator | `js/qrcode-generator/` | MIT |
+| Tag Manager, bootstrap-combobox, bootstrap4-toggle, bootstrap-toggle, enums | `js/tagmanager/`, `js/bootstrap-combobox/`, `js/bootstrap4-toggle/`, `js/bootstrap-toggle/`, `js/enums/` | see file headers and licence files |
 | simple-statistics | `ITSScript/Support/simple-statistics.js` | ISC |
 
 Check the notice inside each component for the exact terms. This table is informative; the licence files and headers of the components themselves prevail.

@@ -163,10 +163,7 @@ ITSLoginController = function () {
                 ITSLogger.logMessage(logLevel.ERROR,'Getting QR code failed.');
             },
             success: function (data) {
-                var qr = new QRious({
-                    element: document.getElementById('LoginWindowMfaQRSetupImage'),
-                    value: data
-                });
+                ITSDrawQRCode(document.getElementById('LoginWindowMfaQRSetupImage'), data);
             },
             timeout:10000
         });

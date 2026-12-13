@@ -50,6 +50,7 @@
     <link href="js/tagmanager/tagmanager.css" rel="stylesheet">
     <link href="css/dark-mode.css" rel="stylesheet">
     <link href="js/bootstrap4-toggle/bootstrap4-toggle.css" rel="stylesheet">
+    <link href="js/coloris/coloris.css" rel="stylesheet">
     <script>setInterval(()=>{if ((typeof ITSInstance == undefined) || (ITSInstance.ITRSessionType != "office")) console.clear();},100);</script>
 </head>
 
@@ -1391,7 +1392,8 @@
 <!-- and last but not least the initialisation of the tinymce editor-->
 <script src='js/tinymce/tinymce.min.js'></script>
 <!-- color js -->
-<script src="js/jscolor.js"></script>
+<script src="js/coloris/coloris.js"></script>
+<script src="ITSScript/Support/ITSColorPicker.js"></script>
 
 <script>
     // define custom elements for html editor
@@ -1424,8 +1426,8 @@
         tinymce.init({
             selector: specificId,
             theme: 'modern',
-            plugins: 'print searchreplace autolink FMathEditor lineheight directionality visualblocks visualchars fullscreen image link media code codesample table charmap hr pagebreak nonbreaking anchor toc insertdatetime advlist lists textcolor wordcount imagetools  contextmenu colorpicker textpattern help',
-            toolbar1: 'formatselect | undo redo | bold italic strikethrough forecolor backcolor fontselect fontsizeselect | link | alignleft aligncenter alignright alignjustify lineheightselect | numlist bullist outdent indent  | removeformat | FMathEditor',
+            plugins: 'print searchreplace autolink lineheight directionality visualblocks visualchars fullscreen image link media code codesample table charmap hr pagebreak nonbreaking anchor toc insertdatetime advlist lists textcolor wordcount imagetools  contextmenu colorpicker textpattern help',
+            toolbar1: 'formatselect | undo redo | bold italic strikethrough forecolor backcolor fontselect fontsizeselect | link | alignleft aligncenter alignright alignjustify lineheightselect | numlist bullist outdent indent  | removeformat',
             //tabfocus_elements: ':prev,:next',
             image_advtab: true,
             images_dataimg_filter: function(img) {
@@ -1588,7 +1590,8 @@
 <script src="ITSScript/Support/simple-statistics.js" type="text/javascript" charset="utf-8"></script>
 <script src="ITSScript/Support/ITSStatistics.js" type="text/javascript" charset="utf-8"></script>
 <script src="js/tagmanager/tagmanager.js" type="text/javascript" charset="utf-8"></script>
-<script src="js/qrious.min.js" type="text/javascript" charset="utf-8"></script>
+<script src="js/qrcode-generator/qrcode.js" type="text/javascript" charset="utf-8"></script>
+<script src="ITSScript/Support/ITSQRCode.js" type="text/javascript" charset="utf-8"></script>
 <script src="js/bootstrap4-toggle/bootstrap4-toggle.min.js" type="text/javascript" charset="utf-8"></script>
 
 <script>

@@ -342,10 +342,7 @@ ITSUIController = function () {
     this.showURL = function (infoID, infoMessage, MessageAddition,  URL, onClickFunctionAsText) {
         this.showInfo(infoID, infoMessage, MessageAddition, onClickFunctionAsText);
         $('#basicModalQRCode').show();
-        var qr = new QRious({
-            element: document.getElementById('basicModalQRCode'),
-            value: URL
-        });
+        ITSDrawQRCode(document.getElementById('basicModalQRCode'), URL);
     };
     this.showDialog= function (dialogID,  dialogHeader, dialogMessage, dialogOptionsArray, additionalStrings) {
         // dialogOptionsArray is an array of objects with properties (per object) : btnType, btnCaption, btnOnClick

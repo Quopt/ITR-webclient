@@ -861,7 +861,7 @@ ITSScreenTemplateVariable.prototype.generate_variable_for_test_editor = function
             select = '<div NoTranslate class="row col-12 mr-0 ml-1 px-0 '+bgcolor+'">' +
                 '<label NoTranslate for="' + traceID + '" class="col-6 mx-0 px-0 col-form-label">' + this.variableName + '</label>' +
                 '<div NoTranslate class="col-6 mx-0 px-0">' +
-                '<input NoTranslate class="form-control jscolor" type="text" onchange="' + on_change_function + '" onkeyup="' + on_change_function + '" placeholder="screen template default value" id="' + traceID + '">' +
+                '<input NoTranslate class="form-control itr-colorpicker" type="text" onchange="' + on_change_function + '" onkeyup="' + on_change_function + '" placeholder="screen template default value" id="' + traceID + '">' +
                 '</div></div>';
             $('#' + div_to_add_to).append(select);
             colorpicker = true;
@@ -1073,9 +1073,9 @@ ITSScreenTemplateVariable.prototype.generate_variable_for_test_editor = function
         $('[data-toggle="tooltip"]').tooltip();
     }
 
-    // install jscolor
+    // install the colour picker (Coloris, see ITSColorPicker.js)
     if (colorpicker) {
-        jscolor.installByClassName('jscolor');
+        ITSColorPicker.install();
     }
 
     return regenerate_required;
