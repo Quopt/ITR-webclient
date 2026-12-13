@@ -537,6 +537,7 @@
 
 
 <script src="js/jquery/jquery.js"></script>
+<script src="js/jquery/jquery-htmlprefilter-compat.js"></script>
 <!--
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tether/1.4.0/js/tether.min.js"
         integrity="sha384-DztdAPBWPRXSA/3eYEEUWrWCy7G5KFbe8fFjk5JAIxUYHKkDx6Qin1DkWx51bBrb"
@@ -1457,6 +1458,8 @@
             extended_valid_elements : 'i[class|border|hspace|vspace|width|height|align|onmouseover|onmouseout|name],td[background|width|class|style|border|colspan|rowspanSessionViewReports]',
             allow_html_in_named_anchor: true,
             allowed_content: 'svg(*)',
+            // the default look of unformatted text in TinyMCE 4 (its skin's content.min.css), kept with HugeRTE
+            content_style: 'body { background-color: #FFFFFF; color: #000000; font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 14px; line-height: 1.3; } td, th { font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 14px; }',
             content_css: [
                 'js/fonts/fonts.css',
                 'css/dark-mode.css',

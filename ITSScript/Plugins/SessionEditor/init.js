@@ -724,6 +724,7 @@
         openingTag += '<link href="' + libBase + 'js/fonts/fonts.css" rel="stylesheet" type="text/css">';
         openingTag += '<body><script src="' + libBase + 'js/fontawesome/js/all.js" data-auto-replace-svg="nest"></script>';
         openingTag += '<script src="' + libBase + 'js/jquery/jquery.js"></script>\n' +
+            '<script src="' + libBase + 'js/jquery/jquery-htmlprefilter-compat.js"></script>\n' +
             '<script src="' + libBase + 'js/popper/popper.min.js"></script>\n' +
             '<script src="' + libBase + 'js/bootstrap/bootstrap.min.js"></script>';
         var closingTag = '</body>'+
