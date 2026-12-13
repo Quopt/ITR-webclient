@@ -31,3 +31,9 @@ a[tabindex]:not([href]):not([class]):hover { color: #0056b3; text-decoration: un
 /* Tabs: the 1px overlap that hides the line under a tab sits on the tab item, as in 4.1.1. */
 .nav-tabs .nav-item { margin-bottom: -1px; }
 .nav-tabs .nav-link { margin-bottom: 0; }
+
+/* Buttons without a Bootstrap colour (class btn-default, which Bootstrap 4 does not have, or no colour class)
+   keep the browser's own button look, as in 4.1.1. Bootstrap 4.6 makes them transparent with dark text,
+   unreadable in dark mode (for example the Close button of the message dialog). */
+.btn-default, .btn-default:hover,
+button.btn:not([class*="btn-"]), button.btn:not([class*="btn-"]):hover { color: revert; background-color: revert; }

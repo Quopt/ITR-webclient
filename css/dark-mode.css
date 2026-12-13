@@ -51,6 +51,10 @@
     box-shadow: #2f2f2f;
 }
 
+[data-theme="dark"] .nav-tabs .nav-link.active {
+    border-bottom-color: #000;
+}
+
 [data-theme="dark"] input {
     color: #eee;
     background-color: #000 !important;
