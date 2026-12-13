@@ -29,12 +29,14 @@
         window.MathJax = {
             loader: { load: [], paths: { mathjax: new URL('../../js/mathjax', location.href).href, fonts: new URL('../../js/mathjax/fonts', location.href).href } },
             startup: { typeset: false },
+            // commands of the MathLive keyboard that MathJax does not know
+            tex: { macros: { euro: '\\unicode{x20AC}', pounds: '\\unicode{xA3}', degree: '^{\\circ}', placeholder: ['#2', 2, ''] } },
             options: { enableMenu: false, enableEnrichment: false, enableSpeech: false, enableBraille: false, enableExplorer: false, enableComplexity: false },
             svg: { fontCache: 'none' }
         };
     </script>
     <script src="../../js/mathlive/mathlive.min.js"></script>
-    <script src="../../js/mathjax/mml-svg.js"></script>
+    <script src="../../js/mathjax/tex-mml-svg.js"></script>
 </head>
 <body>
 <math-field id="field" math-virtual-keyboard-policy="sandboxed"></math-field>
@@ -52,18 +54,20 @@
     window.mathVirtualKeyboard.addEventListener('geometrychange', fitFrame);
     window.addEventListener('load', fitFrame);
 
+    var EX_SIZE = 14;
+
     function toBase64(text) {
         return btoa(unescape(encodeURIComponent(text)));
     }
 
-    // MathML -> SVG. The synchronous MathJax call is used: when it needs a font file that is not loaded yet it
-    // throws an error with a retry promise; wait for that and try again (MathJax 4.1 mathml2svgPromise did
-    // not resolve in our tests).
-    function mathmlToSvg(mathml, options) {
+    // The synchronous MathJax calls are used: when one needs a file that is not loaded yet (a font, a TeX
+    // extension) it throws an error with a retry promise; wait for that and try again (MathJax 4.1
+    // mathml2svgPromise did not resolve in our tests).
+    function withRetry(call) {
         return new Promise(function (resolve, reject) {
             (function attempt(count) {
                 try {
-                    resolve(MathJax.mathml2svg(mathml, options));
+                    resolve(call());
                 } catch (error) {
                     if (error && error.retry && count < 20) {
                         error.retry.then(function () { attempt(count + 1); }, reject);
@@ -75,10 +79,35 @@
         });
     }
 
-    // MathML -> PNG data URL, drawn at twice the size for sharpness
+    // MathJax adds data-* attributes (the LaTeX of each part, speech information); only the MathML is stored
+    function plainMathml(mathml) {
+        var doc = new DOMParser().parseFromString(mathml, 'application/xml');
+        doc.querySelectorAll('*').forEach(function (element) {
+            Array.prototype.slice.call(element.attributes).forEach(function (attribute) {
+                if (attribute.name.indexOf('data-') == 0) element.removeAttribute(attribute.name);
+            });
+        });
+        return new XMLSerializer().serializeToString(doc.documentElement).replace(/>[ \t\r\n]+</g, '><');
+    }
+
+    // LaTeX -> MathML with MathJax's own TeX input. MathLive's MathML export drops \overline and \textcolor and
+    // loses spaces in text, so it is only used when MathJax cannot read the LaTeX.
+    function latexToMathml(field) {
+        var latex = field.getValue('latex-expanded');
+        return withRetry(function () { return MathJax.tex2mml(latex, { display: true }); }).then(function (mathml) {
+            // an unknown command shows as red text (mathcolor="red" with the command itself)
+            if (mathml.indexOf('<merror') < 0 && !/mathcolor="red"[^>]*>\\/.test(mathml)) return plainMathml(mathml);
+            // MathLive writes a space as &nbsp; between the elements, which is not valid MathML
+            mathml = field.getValue('math-ml').replace(/&nbsp;/g, '<mtext>&#160;</mtext>');
+            return mathml.indexOf('<math') == 0 ? mathml : '<math display="block">' + mathml + '</math>';
+        });
+    }
+
+    // MathML -> PNG data URL in display style, at about the size of the FMath formulas (FMath stored the
+    // quadratic formula as 315 x 81 px), drawn at twice the size for sharpness
     function mathmlToPng(mathml) {
-        var exSize = 8, scale = 2;
-        return mathmlToSvg(mathml, { em: 16, ex: exSize, display: false }).then(function (node) {
+        var exSize = EX_SIZE, scale = 2;
+        return withRetry(function () { return MathJax.mathml2svg(mathml, { em: 2 * exSize, ex: exSize, display: true }); }).then(function (node) {
             var svg = node.querySelector('svg');
             var width = Math.ceil(parseFloat(svg.getAttribute('width')) * exSize);
             var height = Math.ceil(parseFloat(svg.getAttribute('height')) * exSize);
@@ -115,10 +144,10 @@
             var field = document.getElementById('field');
             var latex = field.value;
             if (latex.trim() == '') return Promise.resolve(null);
-            var mathml = field.getValue('math-ml');
-            if (mathml.indexOf('<math') != 0) { mathml = '<math>' + mathml + '</math>'; }
-            return mathmlToPng(mathml).then(function (png) {
-                return { latex: latex, mathml: mathml, mathmlBase64: toBase64(mathml), src: png.src, width: png.width, height: png.height };
+            return latexToMathml(field).then(function (mathml) {
+                return mathmlToPng(mathml).then(function (png) {
+                    return { latex: latex, mathml: mathml, mathmlBase64: toBase64(mathml), src: png.src, width: png.width, height: png.height };
+                });
             });
         }
     };
