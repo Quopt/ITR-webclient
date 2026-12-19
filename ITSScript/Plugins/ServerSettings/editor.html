@@ -178,6 +178,17 @@
                        id="ServerSettingsDiv-Logging-val" onchange="ITSInstance.ServerSettingsController.changeHistoricLogFilesParameter(this.value);">
             </div>
         </div>
+        <div id="ServerSettingsDiv-LogLevelDiv" class="form-group row">
+            <label for="ServerSettingsDiv-LogLevel-val" id="ServerSettingsDivLogLevel-lbl" class="col-sm-4 col-form-label">Log level (change requires server restart; with Warning or Error the request lines are no longer logged)</label>
+            <div class="col-sm-8">
+                <select class="form-control" id="ServerSettingsDiv-LogLevel-val" onchange="ITSInstance.ServerSettingsController.changeLogLevelParameter(this.value);">
+                    <option value="DEBUG" id="ServerSettingsDiv-LogLevel-DEBUG">Debug</option>
+                    <option value="INFO" id="ServerSettingsDiv-LogLevel-INFO">Info (default)</option>
+                    <option value="WARNING" id="ServerSettingsDiv-LogLevel-WARNING">Warning</option>
+                    <option value="ERROR" id="ServerSettingsDiv-LogLevel-ERROR">Error</option>
+                </select>
+            </div>
+        </div>
     </div>
 
     <div class="bg-dark text-white well"><label id="ServerSettingsDiv-Security">Security settings (change requires server restart)</label></div>

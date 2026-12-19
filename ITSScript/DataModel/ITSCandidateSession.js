@@ -903,6 +903,7 @@ ITSCandidateSession.prototype.loadAuditTrail = function (loadSuccess, loadError)
      this.Status = 10; //10 ready, 20 in progress, 30 done
      this.CurrentPage = 0;
      this.TotalPages = 0;
+     this.Generation = 1; // CHG-005: save counter for ordered screen saves; taken over from the server when loaded
      this.PluginData = {};
      this.Scores = {}; // in fact these are always scale scores of the test. Make sure the object is empty and not derived from the object prototype which can spoil the contents
      this.Results = {}; // these are always screen values (and sometimes a bit more), meaning the full test state
@@ -937,7 +938,8 @@ ITSCandidateSession.prototype.loadAuditTrail = function (loadSuccess, loadError)
          "PluginData",
          "Results",
          "Scores",
-         "TestLanguage"
+         "TestLanguage",
+         "Generation"
      ];
 
      // process information
@@ -983,6 +985,10 @@ ITSCandidateSessionTest.prototype.saveToServer = function (OnSuccess, OnError, I
     this.newSessionTest = false;
 
     if (InTestTaking) {
+        // CHG-005: every save during test taking gets a higher Generation, so the server can ignore a save
+        // that arrives after a newer one. No wrap-around (bigint on the server, safe up to 2^53 here).
+        this.Generation = (parseInt(this.Generation, 10) || 0) + 1;
+        this.lastSavedJSON = ITSJSONStringify(this);
         this.ITSSession.genericAjaxUpdate('sessionteststaking/' + this.SessionID + "/" + this.ID, this.lastSavedJSON, OnSuccess, OnError, "N", "Y", undefined, undefined, this.SessionID + "/" + this.ID);
     }
     else {

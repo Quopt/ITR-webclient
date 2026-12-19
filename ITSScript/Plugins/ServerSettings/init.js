@@ -54,6 +54,7 @@
         this.CopyrightMessage = "";
         this.CompanyName = "";
         this.LOG_HANDLER_BACKUP_COUNT = "";
+        this.LOG_LEVEL = "";
         this.MAX_RESULTS_LIMIT = "";
         this.MAX_SCORES_LIMIT = "";
         this.MAX_PLUGINDATA_LIMIT = "";
@@ -90,6 +91,8 @@
         ITSInstance.JSONAjaxLoader('systemsettings/COMPANYNAME', this.CompanyName, this.CompanyNameLoaded.bind(this), this.ParsLoadedError.bind(this), ITSObject,
             0, 999, "", "N", "Y", "N");
         ITSInstance.JSONAjaxLoader('systemsettings/LOG_HANDLER_BACKUP_COUNT', this.LOG_HANDLER_BACKUP_COUNT, this.LogHandlerBackupCountLoaded.bind(this), this.ParsLoadedError.bind(this), ITSObject,
+            0, 999, "", "N", "Y", "N");
+        ITSInstance.JSONAjaxLoader('systemsettings/LOG_LEVEL', this.LOG_LEVEL, this.LogLevelLoaded.bind(this), this.ParsLoadedError.bind(this), ITSObject,
             0, 999, "", "N", "Y", "N");
 
         ITSInstance.JSONAjaxLoader('systemsettings/MAX_RESULTS_LIMIT', this.MAX_RESULTS_LIMIT, this.LogHandlerResultsLimitLoaded.bind(this), this.ParsLoadedError.bind(this), ITSObject,
@@ -212,6 +215,11 @@
         this.ParsLoaded();
     };
 
+    ITSServerSettingsEditor.prototype.LogLevelLoaded = function (newValue) {
+        this.LOG_LEVEL = newValue;
+        this.ParsLoaded();
+    };
+
     ITSServerSettingsEditor.prototype.LogHandlerResultsLimitLoaded = function (newValue) {
         this.MAX_RESULTS_LIMIT = newValue;
         this.ParsLoaded();
@@ -256,6 +264,9 @@
         $('#ServerSettingsDiv-MaxNumberOfConsulants-val').val(this.maxNumberOfConsultants);
 
         $('#ServerSettingsDiv-Logging-val').val(this.LOG_HANDLER_BACKUP_COUNT);
+        // empty or unknown means INFO in the API (CHG-006)
+        var logLevel = String(this.LOG_LEVEL || '').trim().toUpperCase();
+        $('#ServerSettingsDiv-LogLevel-val').val(['DEBUG', 'INFO', 'WARNING', 'ERROR'].indexOf(logLevel) >= 0 ? logLevel : 'INFO');
 
         $('#ServerSettingsDiv-CallRateLimit-val').val(this.MAX_CALL_LIMIT);
         $('#ServerSettingsDiv-ResultsLengthLimit-val').val(this.MAX_RESULTS_LIMIT);
@@ -316,6 +327,9 @@
     };
     ITSServerSettingsEditor.prototype.changeHistoricLogFilesParameter = function (newVal){
         if ($('#ServerSettingsDiv-SMTPUser-val').is(":visible"))  ITSInstance.genericAjaxUpdate('systemsettings/LOG_HANDLER_BACKUP_COUNT', newVal, function () {}, function () {}, "Y","N");
+    };
+    ITSServerSettingsEditor.prototype.changeLogLevelParameter = function (newVal){
+        if ($('#ServerSettingsDiv-LogLevel-val').is(":visible"))  ITSInstance.genericAjaxUpdate('systemsettings/LOG_LEVEL', newVal, function () {}, function () {}, "Y","N");
     };
     ITSServerSettingsEditor.prototype.changeCallRateLimitParameter = function (newVal){
         if ($('#ServerSettingsDiv-CallRateLimit-val').is(":visible"))  ITSInstance.genericAjaxUpdate('systemsettings/MAX_CALL_LIMIT', newVal, function () {}, function () {}, "Y","N");
